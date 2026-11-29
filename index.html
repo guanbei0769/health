@@ -155,7 +155,7 @@
 
     @media (max-width: 960px) {
       .layout-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
         padding: 18px 16px 72px;
       }
@@ -1239,6 +1239,13 @@
         padding: 18px 16px;
         border-radius: 18px;
         margin-bottom: 16px;
+        overflow: hidden;
+        max-width: 100%;
+      }
+      .badge {
+        max-width: 100%;
+        white-space: normal;
+        line-height: 1.4;
       }
       .section-head {
         margin: -18px -16px 16px -16px;
@@ -1372,6 +1379,15 @@
         font-weight: 600;
         background: transparent !important;
       }
+    }
+
+    /* Clean long-screenshot mode (?capture=1) */
+    body.capture-mode .mobile-tabbar,
+    body.capture-mode .coros-fab {
+      display: none !important;
+    }
+    body.capture-mode .layout-shell {
+      padding-bottom: 32px !important;
     }
 
     footer {
@@ -2182,7 +2198,11 @@
         script.remove();
         setTimeout(() => {
           refreshBtn.classList.remove('loading');
-          initDashboard(0);
+          if (new URLSearchParams(location.search).get('capture') === '1') {
+      document.body.classList.add('capture-mode');
+    }
+
+    initDashboard(0);
 
           const latestData = window.COROS_DASHBOARD_DATA;
           const latestWeek = latestData.weeks[0];
@@ -2236,6 +2256,10 @@
       };
       document.body.appendChild(script);
     });
+
+    if (new URLSearchParams(location.search).get('capture') === '1') {
+      document.body.classList.add('capture-mode');
+    }
 
     initDashboard(0);
 
