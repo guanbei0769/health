@@ -1,10 +1,10 @@
 window.COROS_DASHBOARD_DATA = {
-  updatedAt: "2026-11-29 20:26",
+  updatedAt: "2026-11-29 20:38",
   refreshLog: {
     dataCutoff: "2026-11-29",
     scheduleLabel: "每小时整点自动刷新",
-    coros: { time: "20:26", status: "success", text: "高驰 20:26 已刷新" },
-    xunji: { time: "20:26", status: "success", text: "训记 20:26 已刷新" }
+    coros: { time: "20:38", status: "success", text: "高驰 20:38 已刷新" },
+    xunji: { time: "20:38", status: "success", text: "训记 20:38 已刷新" }
   },
   weeks: [
     {
@@ -19,7 +19,7 @@ window.COROS_DASHBOARD_DATA = {
       statusLevel: "warning",
       statusBadge: "运动回升 · 睡眠偏弱 · 今日压力偏高",
       summary: {
-        updatedAt: "11-29 20:26 · Mac",
+        updatedAt: "11-29 20:38 · Mac",
         verdictLines: [
           { label: "最近睡眠", text: "偏弱且较上周略有下滑——主睡眠均长 4h 28m（-21m），凌晨 1–4 点入睡导致两晚 REM 归零。" },
           { label: "最近锻炼", text: "显著好转——完成 2 次 1 小时室内爬坡，周总负荷 180（较上周 +68%），心率稳在有氧区。" },
@@ -57,7 +57,7 @@ window.COROS_DASHBOARD_DATA = {
       dates: ["11/23", "11/24", "11/25", "11/26", "11/27", "11/28", "11/29"],
       sleep: {
         title: "睡眠评估",
-        updatedAt: "11-29 20:26 · Mac",
+        updatedAt: "11-29 20:38 · Mac",
         subtitle: "总睡眠与深睡时长走势 · 按醒来日归属",
         wowBadge: { text: "本周晚睡拖累时长与 REM → 下周前移至 00:30 前入睡", tone: "danger" },
         takeaways: [
@@ -112,7 +112,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       sport: {
         title: "运动表现",
-        updatedAt: "11-29 20:26 · Mac",
+        updatedAt: "11-29 20:38 · Mac",
         subtitle: "7 天训练日历 · 体重 BMI · 力量与负荷",
         wowBadge: { text: "本周消耗 1,617 kcal + 力量 10.4 吨 → 下周凑够一周 3 练", tone: "good" },
         takeaways: [
@@ -175,7 +175,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       status: {
         title: "综合状态",
-        updatedAt: "11-29 20:26 · Mac",
+        updatedAt: "11-29 20:38 · Mac",
         subtitle: "日间压力与静息心率走势 · 体能基线",
         wowBadge: { text: "体能满电但今日压力冲至 70 → 先轻松有氧泄压再早睡", tone: "warning" },
         takeaways: [
