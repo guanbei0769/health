@@ -2278,6 +2278,31 @@
 
     initDashboard(0);
 
+    // Auto silent-reload latest data.js whenever iOS PWA resumes to foreground
+    let lastAutoReloadTs = Date.now();
+    function silentReloadData() {
+      if (Date.now() - lastAutoReloadTs < 5000) return;
+      lastAutoReloadTs = Date.now();
+      const prevAt = currentUpdatedAt;
+      const s = document.createElement('script');
+      s.src = `./data.js?t=${Date.now()}`;
+      s.onload = () => {
+        s.remove();
+        if (window.COROS_DASHBOARD_DATA && window.COROS_DASHBOARD_DATA.updatedAt !== prevAt) {
+          initDashboard(Number(selector.value) || 0);
+          showToast(`已自动更新至 ${window.COROS_DASHBOARD_DATA.updatedAt}`);
+        }
+      };
+      s.onerror = () => s.remove();
+      document.body.appendChild(s);
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') silentReloadData();
+    });
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) silentReloadData();
+    });
+
     // Register PWA Service Worker when served via HTTP/HTTPS (skipped cleanly on file://)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});

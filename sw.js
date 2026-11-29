@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coros-health-pwa-v4';
+const CACHE_NAME = 'coros-health-pwa-v5';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -25,11 +25,18 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Network-first so data.js & HTML always stay fresh when online, with offline fallback
+// Always bypass cache for data.js so iOS Home Screen PWA gets fresh data instantly
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (url.pathname.endsWith('/data.js') || url.pathname.endsWith('data.js')) {
+    event.respondWith(
+      fetch(new Request(event.request, { cache: 'no-store' })).catch(() => caches.match(event.request))
+    );
+    return;
+  }
   event.respondWith(
-    fetch(event.request)
+    fetch(new Request(event.request, { cache: 'no-cache' }))
       .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
