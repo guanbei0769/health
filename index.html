@@ -488,6 +488,17 @@
       font-size: 12.5px;
       color: var(--text-muted);
     }
+    .module-refresh-time {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
 
     /* Pill Badges */
     .badge {
@@ -1836,7 +1847,10 @@
       document.getElementById('summary-section').innerHTML = `
         <div class="section-head">
           <div class="section-title-group">
-            <h2 class="section-title">${COROS_ICONS.summary}核心提炼与总结</h2>
+            <div class="section-title-row">
+              <h2 class="section-title">${COROS_ICONS.summary}核心提炼与总结</h2>
+              ${s.updatedAt ? `<span class="module-refresh-time">更新 ${s.updatedAt}</span>` : ''}
+            </div>
             <div class="section-sub">周期 ${w.label} · 环比 ${w.prevLabel}</div>
           </div>
           <span class="badge ${w.statusLevel}">${w.statusBadge}</span>
@@ -2054,6 +2068,7 @@
           <div class="section-title-group">
             <div class="section-title-row">
               <h2 class="section-title">${iconHtml}${mod.title}</h2>
+              ${mod.updatedAt ? `<span class="module-refresh-time">更新 ${mod.updatedAt}</span>` : ''}
               ${mod.wowBadge ? `<span class="badge ${mod.wowBadge.tone}">${mod.wowBadge.text}</span>` : ''}
             </div>
             <div class="section-sub">${mod.subtitle}</div>
@@ -2209,32 +2224,32 @@
           const meta = latestWeek.syncMeta || {};
           const hasNewUpdate = latestData.updatedAt !== prevUpdatedAt;
 
+          const moduleLines = [
+            `核心总结与文案：${(latestWeek.summary && latestWeek.summary.updatedAt) || latestData.updatedAt}`,
+            `睡眠评估（时长/深睡/REM）：${(latestWeek.sleep && latestWeek.sleep.updatedAt) || latestData.updatedAt}`,
+            `运动与体重（体重/负荷）：${(latestWeek.sport && latestWeek.sport.updatedAt) || latestData.updatedAt}`,
+            `综合状态（压力/心率/恢复）：${(latestWeek.status && latestWeek.status.updatedAt) || latestData.updatedAt}`
+          ];
+
           if (!meta.watchSyncedToday && meta.missingTodayFields && meta.missingTodayFields.length > 0) {
             openSyncModal(
               '手表未同步提醒',
               '未检测到手表最新同步数据',
               [
                 { title: '先同步手表到手机', text: '打开手机 COROS App，确认手表已连接并下拉完成同步。' },
-                { title: '扣 1 立刻刷新', text: '在 Antigravity 或微信个人管家直接扣「1」即可马上更新（否则将在下一个整点自动静默刷新）。' }
+                { title: '扣 1 立刻刷新全量', text: '在 Antigravity 或微信个人管家直接扣「1」即可马上更新全量数据。' }
               ],
-              [
-                `上一次刷新时间：${latestData.updatedAt}`,
-                `数据截止日期：${meta.latestDate || '今日'}`,
-                `缺失数据项：${meta.missingTodayFields.join('、')}`
-              ]
+              [...moduleLines, `缺失数据项：${meta.missingTodayFields.join('、')}`]
             );
           } else if (!hasNewUpdate) {
             openSyncModal(
-              '暂无更新记录',
-              '当前已是最近一次拉取的数据',
+              '分项刷新时间说明',
+              '当前各模块数据刷新状态',
               [
-                { title: '如刚同步完手表', text: '在 Antigravity 或微信个人管家直接扣「1」即可立刻拉取云端最新数据。' },
-                { title: '拉取完成后重载', text: '再次点击右下角 COROS 图标，页面会自动无刷新更新（或等待下一个整点自动刷新）。' }
+                { title: '云端 24 小时自动刷新', text: '电脑关机时，GitHub 云端每小时自动更新体重、BMI、训练负荷与恢复度。' },
+                { title: 'Mac 开机 / 扣「1」全量刷新', text: '睡眠阶段、日间压力、静息心率与总结文案由 Mac 整点自动补全，或随时扣「1」立刻刷新。' }
               ],
-              [
-                `上一次刷新时间：${latestData.updatedAt}`,
-                `当前数据周期：${latestWeek.label}`
-              ]
+              moduleLines
             );
           } else {
             showToast(`已刷新至最新数据（${latestData.updatedAt}）`);

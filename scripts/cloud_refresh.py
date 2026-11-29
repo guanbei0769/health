@@ -201,12 +201,24 @@ def main():
                 m["value"] = f"{latest_weight_val:g} kg"
                 m["ref"] = re.sub(r"BMI\s*[\d.]+", f"BMI {bmi_val:.1f}", m["ref"])
 
+    mmdd_hhmm = now.strftime("%m-%d %H:%M")
     data["updatedAt"] = now_str
     data["refreshLog"]["dataCutoff"] = today_iso
     if coros_ok:
-        data["refreshLog"]["coros"] = {"time": hhmm, "status": "success", "text": f"高驰 {hhmm} 已刷新"}
+        data["refreshLog"]["coros"] = {"time": hhmm, "status": "success", "text": f"高驰 {hhmm} 云端已刷"}
     if xunji_ok:
-        data["refreshLog"]["xunji"] = {"time": hhmm, "status": "success", "text": f"训记 {hhmm} 已刷新"}
+        data["refreshLog"]["xunji"] = {"time": hhmm, "status": "success", "text": f"训记 {hhmm} 云端已刷"}
+
+    # Only update per-module timestamps for modules actually refreshed by cloud script;
+    # keep summary & sleep timestamps untouched so user always knows their true Mac MCP sync time.
+    if coros_ok or xunji_ok:
+        w["sport"]["updatedAt"] = f"{mmdd_hhmm} · 云端(体重/负荷)"
+    if coros_ok:
+        prev_status = w["status"].get("updatedAt", "")
+        mac_part = prev_status.split(" / ")[0] if " / " in prev_status else prev_status
+        if "恢复度" in mac_part:
+            mac_part = ""
+        w["status"]["updatedAt"] = f"{mac_part} / 恢复度 {hhmm} 云端".strip(" /")
 
     save_data_js(data_path, data)
     print(json.dumps({"ok": True, "updatedAt": now_str, "coros_ok": coros_ok, "xunji_ok": xunji_ok, "weight": latest_weight_val}, ensure_ascii=False))
