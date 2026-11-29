@@ -464,6 +464,12 @@
       justify-content: center;
       flex-shrink: 0;
     }
+    .coros-icon svg,
+    .coros-icon-sm svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
     .kpi-label-left {
       display: inline-flex;
       align-items: center;
@@ -1242,6 +1248,31 @@
       .section-title {
         font-size: 16.5px;
       }
+      .section-sub {
+        font-size: 11.5px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .section-title-group {
+        min-width: 0;
+        width: 100%;
+      }
+      .sub-chart-title {
+        font-size: 11.5px;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .sub-chart-title > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        min-width: 0;
+      }
+      .sub-chart-title > span:last-child {
+        flex-shrink: 0;
+        font-weight: 500;
+      }
       .verdict-box {
         padding: 13px 14px;
         font-size: 13px;
@@ -1268,7 +1299,7 @@
         scroll-snap-align: start;
       }
       .chart-svg {
-        height: 205px;
+        height: 220px;
       }
       .kpi-grid,
       .kpi-grid.cols-3,
@@ -1325,12 +1356,21 @@
         font-weight: 500;
         padding: 4px 0;
         border-radius: 10px;
+        background: transparent !important;
         -webkit-tap-highlight-color: transparent;
         transition: color 0.15s ease;
+      }
+      .tab-item::before {
+        display: none !important;
+      }
+      .tab-item .coros-icon-sm {
+        width: 20px;
+        height: 20px;
       }
       .tab-item.active {
         color: var(--accent);
         font-weight: 600;
+        background: transparent !important;
       }
     }
 
@@ -1831,15 +1871,20 @@
       const pStats = getExtrema(p.values, p.ignorePeakValleyIndices || [], ignoreZero);
       const sStats = getExtrema(s.values, [], false);
 
-      const W = 960, H = 230;
-      const padL = 44, padR = 44, padT = 32, padB = 28;
+      const isMobile = window.innerWidth <= 640;
+      const W = isMobile ? 350 : 960, H = isMobile ? 220 : 230;
+      const padL = isMobile ? 30 : 44, padR = isMobile ? 30 : 44, padT = isMobile ? 28 : 32, padB = isMobile ? 24 : 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
-      const insetX = 36;
+      const insetX = isMobile ? 18 : 36;
       const stepX = (plotW - insetX * 2) / (dates.length - 1);
       const getX = i => padL + insetX + i * stepX;
       const getYP = v => padT + plotH * (1 - (v - p.minY) / (p.maxY - p.minY));
       const getYS = v => padT + plotH * (1 - (v - s.minY) / (s.maxY - s.minY));
+      const axisFs = isMobile ? 9.5 : 11;
+      const peakFs = isMobile ? 10 : 11.5;
+      const valFs = isMobile ? 9 : 10.5;
+      const dateFs = isMobile ? 10 : 11.5;
 
       let svg = '';
 
@@ -1848,19 +1893,19 @@
         const valP = p.maxY - ((p.maxY - p.minY) * g) / 3;
         const valS = s.maxY - ((s.maxY - s.minY) * g) / 3;
         svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
-        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${(p.unit === 'h' || p.unit === 'kg') ? valP.toFixed(1) : Math.round(valP)}</text>`;
-        svg += `<text x="${W - padR + 8}" y="${y + 4}" text-anchor="start" font-size="11" fill="var(--text-muted)">${(s.unit === 'h' || s.label === 'BMI') ? valS.toFixed(1) : Math.round(valS)}</text>`;
+        svg += `<text x="${padL - 6}" y="${y + 3.5}" text-anchor="end" font-size="${axisFs}" fill="var(--text-muted)">${(p.unit === 'h' || p.unit === 'kg') ? valP.toFixed(1) : Math.round(valP)}</text>`;
+        svg += `<text x="${W - padR + 6}" y="${y + 3.5}" text-anchor="start" font-size="${axisFs}" fill="var(--text-muted)">${(s.unit === 'h' || s.label === 'BMI') ? valS.toFixed(1) : Math.round(valS)}</text>`;
       }
 
       if (p.baseline !== undefined) {
         const by = getYP(p.baseline);
         svg += `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="${p.color}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />`;
-        svg += `<text x="${padL + 4}" y="${by - 6}" font-size="11" class="svg-label-halo" fill="${p.color}">${p.baselineLabel}</text>`;
+        svg += `<text x="${padL + 4}" y="${by - 5}" font-size="${axisFs}" class="svg-label-halo" fill="${p.color}">${p.baselineLabel}</text>`;
       }
       if (s.baseline !== undefined) {
         const by = getYS(s.baseline);
         svg += `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="${s.color}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />`;
-        svg += `<text x="${W - padR - 4}" y="${by - 6}" text-anchor="end" font-size="11" class="svg-label-halo" fill="${s.color}">${s.baselineLabel}</text>`;
+        svg += `<text x="${W - padR - 4}" y="${by - 5}" text-anchor="end" font-size="${axisFs}" class="svg-label-halo" fill="${s.color}">${s.baselineLabel}</text>`;
       }
 
       const secLabelYs = s.values.map((v, i) => {
@@ -1868,16 +1913,16 @@
         const y = getYS(v);
         const isPeak = sStats.max && sStats.max.i === i;
         const isValley = sStats.min && sStats.min.i === i && sStats.min.i !== sStats.max.i;
-        if (isPeak) return y - 12;
-        if (isValley) return Math.min(padT + plotH - 6, y + 19);
+        if (isPeak) return y - 10;
+        if (isValley) return Math.min(padT + plotH - 6, y + 17);
         return null;
       });
 
-      const barW = 36;
+      const barW = isMobile ? 20 : 36;
       p.values.forEach((v, i) => {
         const x = getX(i);
         if (v === null || v === undefined) {
-          svg += `<text x="${x}" y="${padT + plotH - 8}" text-anchor="middle" font-size="11" fill="var(--text-muted)">无数据</text>`;
+          svg += `<text x="${x}" y="${padT + plotH - 8}" text-anchor="middle" font-size="${axisFs}" fill="var(--text-muted)">${isMobile ? '–' : '无数据'}</text>`;
           return;
         }
         if (v === 0 && ignoreZero) return;
@@ -1886,18 +1931,18 @@
         const isPeak = pStats.max && pStats.max.i === i;
         const isValley = pStats.min && pStats.min.i === i && pStats.min.i !== pStats.max.i;
         const op = isPeak ? 0.88 : (p.ignorePeakValleyIndices || []).includes(i) ? 0.22 : 0.42;
-        svg += `<rect x="${x - barW / 2}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${p.color}" opacity="${op}" />`;
+        svg += `<rect x="${x - barW / 2}" y="${y}" width="${barW}" height="${h}" rx="${isMobile ? 4 : 6}" fill="${p.color}" opacity="${op}" />`;
 
         const sv = s.values[i];
         const ys = (sv !== null && sv !== undefined) ? getYS(sv) : null;
         const sly = secLabelYs[i];
         const collides = (candY) =>
-          (ys !== null && Math.abs(candY - ys) < 18) ||
-          (sly !== null && Math.abs(candY - sly) < 18);
+          (ys !== null && Math.abs(candY - ys) < 16) ||
+          (sly !== null && Math.abs(candY - sly) < 16);
 
-        let labelY = y - 8;
+        let labelY = y - 7;
         if (collides(labelY)) {
-          const candidates = [y - 24, y + 18, padT + plotH - 10, y - 34];
+          const candidates = [y - 22, y + 16, padT + plotH - 10, y - 32];
           const safe = candidates.find(cy => cy >= padT - 4 && cy <= padT + plotH - 6 && !collides(cy));
           if (safe !== undefined) labelY = safe;
         }
@@ -1906,7 +1951,7 @@
         const labelColor = isPeak ? p.color : 'var(--text-muted)';
         const labelWeight = (isPeak || isValley) ? '600' : '500';
 
-        svg += `<text x="${x}" y="${labelY}" text-anchor="middle" font-size="${isPeak || isValley ? '11.5' : '10.5'}" font-weight="${labelWeight}" class="svg-label-halo" fill="${labelColor}">${labelText}</text>`;
+        svg += `<text x="${x}" y="${labelY}" text-anchor="middle" font-size="${isPeak || isValley ? peakFs : valFs}" font-weight="${labelWeight}" class="svg-label-halo" fill="${labelColor}">${labelText}</text>`;
       });
 
       // Continuous secondary line across missing days so trends stay connected
@@ -1915,7 +1960,7 @@
         if (v !== null && v !== undefined) secPts.push(`${getX(i)},${getYS(v)}`);
       });
       if (secPts.length > 1) {
-        svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${secPts.join(' ')}" />`;
+        svg += `<polyline fill="none" stroke="${s.color}" stroke-width="${isMobile ? 2.2 : 2.4}" stroke-linecap="round" stroke-linejoin="round" points="${secPts.join(' ')}" />`;
       }
 
       s.values.forEach((v, i) => {
@@ -1924,22 +1969,23 @@
         const y = getYS(v);
         const isPeak = sStats.max && sStats.max.i === i;
         const isValley = sStats.min && sStats.min.i === i && sStats.min.i !== sStats.max.i;
-        svg += `<circle cx="${x}" cy="${y}" r="${isPeak || isValley ? 5 : 3.8}" fill="${s.color}" stroke="var(--surface)" stroke-width="2" />`;
+        svg += `<circle cx="${x}" cy="${y}" r="${isPeak || isValley ? (isMobile ? 4.2 : 5) : (isMobile ? 3.2 : 3.8)}" fill="${s.color}" stroke="var(--surface)" stroke-width="1.8" />`;
         if (isPeak) {
-          svg += `<text x="${x}" y="${secLabelYs[i]}" text-anchor="middle" font-size="11.5" font-weight="600" class="svg-label-halo" fill="${s.color}">高 ${fmtNum(v, s.unit)}</text>`;
+          svg += `<text x="${x}" y="${secLabelYs[i]}" text-anchor="middle" font-size="${peakFs}" font-weight="600" class="svg-label-halo" fill="${s.color}">高 ${fmtNum(v, s.unit)}</text>`;
         } else if (isValley) {
-          svg += `<text x="${x}" y="${secLabelYs[i]}" text-anchor="middle" font-size="11.5" font-weight="600" class="svg-label-halo" fill="${s.color}">低 ${fmtNum(v, s.unit)}</text>`;
+          svg += `<text x="${x}" y="${secLabelYs[i]}" text-anchor="middle" font-size="${peakFs}" font-weight="600" class="svg-label-halo" fill="${s.color}">低 ${fmtNum(v, s.unit)}</text>`;
         }
       });
 
       dates.forEach((d, i) => {
         const x = getX(i);
-        svg += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">${d}</text>`;
+        svg += `<text x="${x}" y="${H - 5}" text-anchor="middle" font-size="${dateFs}" fill="var(--text-muted)">${d}</text>`;
         svg += `<rect x="${x - stepX / 2}" y="${padT}" width="${stepX}" height="${plotH}" fill="transparent" style="cursor:pointer" data-idx="${i}" />`;
       });
 
       const svgEl = document.getElementById(svgId);
       const tipEl = document.getElementById(tipId);
+      svgEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
       svgEl.innerHTML = svg;
 
       svgEl.querySelectorAll('rect[data-idx]').forEach(rect => {
@@ -2007,7 +2053,7 @@
         ${preChartHtml}
 
         <div class="chart-wrap">
-          ${preChartHtml ? '<div class="sub-chart-title"><span>图 2 · 体重与 BMI 趋势</span><span>按身高 162 cm 自动计算 · 虚线为 BMI 24.0 正常上限</span></div>' : ''}
+          ${preChartHtml ? '<div class="sub-chart-title"><span>图 2 · 体重与 BMI 趋势</span><span>162cm · 上限 BMI 24.0</span></div>' : ''}
           <svg id="${svgId}" class="chart-svg" viewBox="0 0 960 230"></svg>
           <div id="${tipId}" class="tooltip"></div>
         </div>
@@ -2047,8 +2093,8 @@
       const calHtml = (w.sport.calendar && w.sport.calendar.length) ? `
         <div class="cal-block">
           <div class="sub-chart-title">
-            <span>图 1 · 近 7 天训练日历（每日项目与消耗）</span>
-            <span>本周训练 ${w.sport.calendar.filter(d => d.active).length} 天 · 累计 ${w.sport.calendar.reduce((a, b) => a + b.calories, 0).toLocaleString()} kcal</span>
+            <span>图 1 · 近 7 天训练日历</span>
+            <span>训练 ${w.sport.calendar.filter(d => d.active).length} 天 · ${w.sport.calendar.reduce((a, b) => a + b.calories, 0).toLocaleString()} kcal</span>
           </div>
           <div class="cal-grid">
             ${w.sport.calendar.map(d => `

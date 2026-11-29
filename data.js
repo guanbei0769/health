@@ -56,7 +56,7 @@ window.COROS_DASHBOARD_DATA = {
       dates: ["11/23", "11/24", "11/25", "11/26", "11/27", "11/28", "11/29"],
       sleep: {
         title: "睡眠评估",
-        subtitle: "总睡眠时长（含小睡）与深度睡眠时长走势 · 按醒来日归属",
+        subtitle: "总睡眠与深睡时长走势 · 按醒来日归属",
         wowBadge: { text: "本周晚睡拖累时长与 REM → 下周前移至 00:30 前入睡", tone: "danger" },
         takeaways: [
           "整体表现：主睡眠均长 4h 28m（较上周 -21m），均分 45.0 分偏弱。",
@@ -110,7 +110,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       sport: {
         title: "运动表现",
-        subtitle: "7 天训练日历（项目与消耗）· 体重与 BMI 趋势 · 力量与负荷核心指标",
+        subtitle: "7 天训练日历 · 体重 BMI · 力量与负荷",
         wowBadge: { text: "本周消耗 1,617 kcal + 力量 10.4 吨 → 下周凑够一周 3 练", tone: "good" },
         takeaways: [
           "训练回升：本周 2 练消耗 1,617 kcal（+178%），力量累计 10.4 吨。",
@@ -172,7 +172,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       status: {
         title: "综合状态",
-        subtitle: "日间平均压力与静息心率走势 · 体能基线快照",
+        subtitle: "日间压力与静息心率走势 · 体能基线",
         wowBadge: { text: "体能满电但今日压力冲至 69 → 先轻松有氧泄压再早睡", tone: "warning" },
         takeaways: [
           "恢复底子：今日恢复度 100%、周中静息心率降至 66 bpm，体能满电。",
