@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LAIZIHAO 个人健康管理</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="健康管理" />
+  <meta name="theme-color" content="#000000" id="theme-color-meta" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="shortcut icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #F7F8FA;
+      --border: rgba(0, 0, 0, 0.06);
+      --border-strong: rgba(0, 0, 0, 0.10);
+      --text: #191919;
+      --text-secondary: #555555;
+      --text-muted: #8C8C8C;
+      --accent: #E62334;
+      --accent-soft: rgba(230, 35, 52, 0.08);
+      --coros-teal: #17A8A8;
+      --coros-indigo: #5B6BF0;
+      --coros-gold: #D99B16;
+      --good: #E62334;
+      --good-soft: rgba(230, 35, 52, 0.08);
+      --warn: #595959;
+      --warn-soft: rgba(0, 0, 0, 0.05);
+      --danger: #00A870;
+      --danger-soft: rgba(0, 168, 112, 0.09);
+      --shadow: 0 2px 16px rgba(0, 0, 0, 0.03);
+      --shadow-float: 0 8px 28px rgba(0, 0, 0, 0.09);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #000000;
+      --surface: #151517;
+      --surface-subtle: #1D1D20;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-strong: rgba(255, 255, 255, 0.12);
+      --text: #FFFFFF;
+      --text-secondary: #A6A6B0;
+      --text-muted: #6E6E78;
+      --accent: #E62334;
+      --accent-soft: rgba(230, 35, 52, 0.14);
+      --coros-teal: #2CC5C5;
+      --coros-indigo: #6C7BFF;
+      --coros-gold: #F5C438;
+      --good: #F23B4B;
+      --good-soft: rgba(242, 59, 75, 0.14);
+      --warn: #A1A1AA;
+      --warn-soft: rgba(255, 255, 255, 0.08);
+      --danger: #18C98D;
+      --danger-soft: rgba(24, 201, 141, 0.14);
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      --shadow-float: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "MiSans", "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell with Sticky Left Nav */
+    .layout-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Left Navigation Sidebar */
+    .side-nav {
+      position: sticky;
+      top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 12px;
+      box-shadow: var(--shadow);
+    }
+    .side-nav-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      padding: 0 10px 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      position: relative;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+    .nav-link.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .nav-link.active::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: var(--accent);
+    }
+    .nav-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .nav-link.active .nav-num { color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .layout-shell {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 18px 16px 72px;
+      }
+      .side-nav {
+        position: sticky;
+        top: 10px;
+        z-index: 30;
+        padding: 8px 10px;
+        border-radius: 999px;
+        overflow-x: auto;
+      }
+      .side-nav-title { display: none; }
+      .nav-list {
+        flex-direction: row;
+        gap: 6px;
+        white-space: nowrap;
+      }
+      .nav-link {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 12.5px;
+      }
+      .nav-link.active::before { display: none; }
+    }
+
+    .main-content {
+      min-width: 0;
+    }
+
+    /* Header — Flagship COROS Hero Masthead Banner (Light & Dark Dual Theme) */
+    header {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 26px 30px 20px;
+      margin-bottom: 22px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FAFBFD 60%, #FFF0F2 100%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+    header::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -50px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230, 35, 52, 0.11) 0%, rgba(230, 35, 52, 0) 70%);
+      pointer-events: none;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #E62334 0%, #E62334 38%, rgba(230, 35, 52, 0) 100%);
+      pointer-events: none;
+    }
+    [data-theme="dark"] header {
+      background: linear-gradient(135deg, #101114 0%, #18191E 58%, #281116 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      color: #FFFFFF;
+    }
+    [data-theme="dark"] header::before {
+      background: radial-gradient(circle, rgba(230, 35, 52, 0.24) 0%, rgba(230, 35, 52, 0) 70%);
+    }
+    .header-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+    [data-theme="dark"] .brand-logo-box {
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .brand-logo-box img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    header .controls select,
+    header .controls .btn {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      backdrop-filter: blur(8px);
+    }
+    [data-theme="dark"] header .controls select,
+    [data-theme="dark"] header .controls .btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    [data-theme="dark"] header .controls select option {
+      background: #18191E;
+      color: #FFFFFF;
+    }
+    header .controls select:hover,
+    header .controls .btn:hover {
+      border-color: var(--accent);
+    }
+    [data-theme="dark"] header .controls select:hover,
+    [data-theme="dark"] header .controls .btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(242, 59, 75, 0.65);
+    }
+    .header-status-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .header-status-left strong {
+      color: var(--text);
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .header-status-right {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .header-source-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    [data-theme="dark"] .header-status-bar {
+      border-top-color: rgba(255, 255, 255, 0.09);
+      color: rgba(255, 255, 255, 0.62);
+    }
+    [data-theme="dark"] .header-status-left strong { color: #FFFFFF; }
+    [data-theme="dark"] .header-status-right { color: rgba(255, 255, 255, 0.82); }
+    .header-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #18C98D;
+      flex-shrink: 0;
+    }
+    .header-status-dot.partial { background: #F5C438; }
+    .header-status-dot.failed { background: #F23B4B; }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    select, .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    select:hover, .btn:hover { border-color: var(--accent); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      scroll-margin-top: 24px;
+      overflow: hidden;
+    }
+    @media (max-width: 640px) {
+      .card { padding: 20px 18px; scroll-margin-top: 68px; }
+    }
+
+    /* Section Header — Prominent Mini-Banner (小版头，顶线+主题轻染底色，无左侧重复竖条) */
+    .section-head {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: -28px -30px 24px -30px;
+      padding: 20px 30px 18px;
+      background: linear-gradient(120deg, var(--module-bg-light, #FDECEE) 0%, #F4F5F8 62%, #F8F9FB 100%);
+      border-top: 2.5px solid var(--module-accent, var(--accent));
+      border-bottom: 1px solid var(--border);
+    }
+    [data-theme="dark"] .section-head {
+      background: linear-gradient(120deg, var(--module-bg-dark, rgba(230, 35, 52, 0.16)) 0%, #1B1C21 58%, #16171B 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #summary-section {
+      --module-accent: #E62334;
+      --module-bg-light: #FCECEF;
+      --module-bg-dark: rgba(230, 35, 52, 0.16);
+    }
+    #sleep-section {
+      --module-accent: #5B6BF0;
+      --module-bg-light: #EEF0FD;
+      --module-bg-dark: rgba(108, 123, 255, 0.16);
+    }
+    #sport-section {
+      --module-accent: #17A8A8;
+      --module-bg-light: #E8F7F7;
+      --module-bg-dark: rgba(44, 197, 197, 0.15);
+    }
+    #status-section {
+      --module-accent: #E62334;
+      --module-bg-light: #FCECEF;
+      --module-bg-dark: rgba(230, 35, 52, 0.16);
+    }
+    #advice-section {
+      --module-accent: #D99B16;
+      --module-bg-light: #FDF6E6;
+      --module-bg-dark: rgba(245, 196, 56, 0.14);
+    }
+    @media (max-width: 640px) {
+      .section-head {
+        margin: -20px -18px 18px -18px;
+        padding: 16px 18px 14px;
+      }
+    }
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .section-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .coros-icon {
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .coros-icon-sm {
+      width: 15px;
+      height: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .kpi-label-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Pill Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .badge.good { background: var(--good-soft); color: var(--good); }
+    .badge.warning { background: var(--warn-soft); color: var(--warn); }
+    .badge.danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Module 3-Line Takeaways */
+    .module-takeaways {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--module-accent, var(--accent));
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin: -4px 0 18px;
+      display: grid;
+      gap: 6px;
+    }
+    .takeaway-item {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .takeaway-label {
+      flex-shrink: 0;
+      font-weight: 600;
+      color: var(--module-accent, var(--accent));
+    }
+
+    /* Verdict & Executive Summary */
+    .verdict-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .verdict-line {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      align-items: baseline;
+    }
+    .verdict-line-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .verdict-line:last-child .verdict-line-label {
+      color: var(--accent);
+    }
+    .verdict-line.is-advice {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .verdict-bullets {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+    .verdict-bullets li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.55;
+    }
+    .advice-tag {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 1px 9px;
+      border-radius: 999px;
+      line-height: 1.6;
+    }
+    .verdict-bullets li {
+      line-height: 1.55;
+    }
+
+    .summary-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 720px) {
+      .summary-bullets { grid-template-columns: 1fr; }
+    }
+    .bullet-item {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .bullet-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    .bullet-tag.good { color: var(--good); }
+    .bullet-tag.danger { color: var(--danger); }
+    .bullet-tag.primary { color: var(--accent); }
+    .bullet-tag.neutral { color: var(--text); }
+
+    /* KPI Strip & Module 4-Metric Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px 12px;
+    }
+    .kpi-grid.cols-3 .kpi {
+      padding: 11px 15px;
+    }
+    .kpi-grid.cols-3 .kpi-value-row {
+      margin: 3px 0 2px;
+    }
+    .kpi-grid.cols-3 .kpi-value {
+      font-size: 21px;
+    }
+    .kpi-grid.cols-3 .kpi-ref {
+      margin-top: 1px;
+    }
+    .kpi-grid.cols-5 {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .kpi-grid.cols-5 .kpi {
+      padding: 14px 14px;
+    }
+    .kpi-grid.cols-5 .kpi-value {
+      font-size: 21px;
+    }
+    @media (max-width: 900px) {
+      .kpi-grid.cols-5, .kpi-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .kpi > *:not(.kpi-sparkline) {
+      position: relative;
+      z-index: 1;
+    }
+    .kpi-sparkline {
+      display: block;
+      width: 100%;
+      height: 34px;
+      margin-top: 10px;
+      pointer-events: none;
+      opacity: 0.82;
+      transition: opacity 0.2s ease;
+    }
+    .kpi:hover .kpi-sparkline {
+      opacity: 1;
+    }
+    .kpi.has-tip {
+      cursor: help;
+    }
+    .kpi.has-tip:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .kpi-help-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .kpi.has-tip:hover .kpi-help-icon {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .metric-popover {
+      position: fixed;
+      z-index: 80;
+      width: 280px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .metric-popover.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .metric-popover-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .metric-popover-row {
+      font-size: 12.2px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .metric-popover-row + .metric-popover-row {
+      margin-top: 6px;
+    }
+    .metric-popover-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin: 6px 0 4px;
+    }
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .kpi-unit {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .kpi-delta {
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .kpi-delta.good { color: var(--good); }
+    .kpi-delta.danger { color: var(--danger); }
+    .kpi-delta.warning { color: var(--warn); }
+    .kpi-delta.neutral { color: var(--text-secondary); }
+    .kpi-ref {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Legend & Chart */
+    .legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      margin: 6px 0 22px;
+    }
+    .chart-svg {
+      width: 100%;
+      height: 230px;
+      display: block;
+      overflow: visible;
+    }
+    .svg-label-halo {
+      paint-order: stroke;
+      stroke: var(--surface);
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+    .tooltip {
+      position: absolute;
+      display: none;
+      pointer-events: none;
+      z-index: 20;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      max-width: 280px;
+    }
+
+    /* 7-Day Training Calendar (图1: 每日运动与大卡消耗) */
+    .cal-block {
+      margin: 4px 0 22px;
+    }
+    .sub-chart-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 780px) {
+      .cal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .cal-day {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .cal-day.active {
+      background: linear-gradient(160deg, rgba(44, 197, 197, 0.13) 0%, var(--surface-subtle) 100%);
+      border-color: rgba(44, 197, 197, 0.42);
+    }
+    .cal-day.active:hover {
+      transform: translateY(-2px);
+      border-color: var(--coros-teal);
+    }
+    .cal-day-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .cal-day-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cal-day.active .cal-day-status {
+      color: var(--text);
+    }
+    .cal-day-kcal {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+    }
+    .cal-day.active .cal-day-kcal {
+      color: var(--accent);
+    }
+    .cal-day-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Workout Table */
+    .workout-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 18px 0 20px;
+    }
+    .workout-table th, .workout-table td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .workout-table th {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .workout-table td {
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .workout-table td strong { color: var(--text); font-weight: 600; }
+
+    /* 2-Step Narrative Flow */
+    .step-flow {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .step-row {
+      display: grid;
+      grid-template-columns: 116px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      font-size: 13.8px;
+      color: var(--text-secondary);
+    }
+    @media (max-width: 640px) {
+      .step-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+    .step-row.step-advice {
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .step-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      padding-top: 2px;
+    }
+    .step-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .step-advice .step-tag,
+    .step-advice .step-index {
+      color: var(--accent);
+    }
+
+    /* Advice Section */
+    .advice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .advice-grid { grid-template-columns: 1fr; }
+    }
+    .advice-box {
+      background: var(--surface-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .advice-box h3 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .advice-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .advice-box li { margin-bottom: 8px; }
+    .advice-box li:last-child { margin-bottom: 0; }
+
+    /* Right Floating COROS Logo Button (Logo-only + Hover Micro-interaction) */
+    .coros-fab {
+      position: fixed;
+      right: 28px;
+      bottom: 32px;
+      z-index: 40;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-float);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s ease,
+                  border-color 0.24s ease;
+    }
+    .coros-fab:hover {
+      transform: translateY(-3px) scale(1.06);
+      border-color: rgba(235, 36, 56, 0.45);
+      box-shadow: 0 12px 30px rgba(235, 36, 56, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .coros-fab:active {
+      transform: translateY(-1px) scale(0.98);
+    }
+    .coros-fab-img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .coros-fab:hover .coros-fab-img {
+      transform: rotate(60deg);
+    }
+    .coros-fab.loading .coros-fab-img {
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .coros-fab-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: var(--good);
+    }
+    .coros-fab-dot.unsynced { background: var(--warn); }
+    .coros-fab-tip {
+      position: absolute;
+      right: calc(100% + 12px);
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      background: var(--text);
+      color: var(--surface);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .coros-fab:hover .coros-fab-tip {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    /* Modal Dialog (Xiaomi HyperOS minimalist modal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 26px 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+    }
+    .modal-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--warn);
+      margin-bottom: 6px;
+    }
+    .modal-title {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: grid;
+      gap: 8px;
+    }
+    .modal-step {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+    }
+    .modal-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .modal-step strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .modal-meta {
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+    .modal-meta div + div { margin-top: 4px; }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+
+    /* Subtle Toast */
+    .toast {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      z-index: 70;
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: all 0.2s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Native iOS Bottom Tab Bar (Mobile PWA) */
+    .mobile-tabbar {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .side-nav {
+        display: none;
+      }
+      .layout-shell {
+        padding: calc(14px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+        gap: 0;
+      }
+      header {
+        padding: 18px 18px 14px;
+        margin-bottom: 16px;
+        border-radius: 18px;
+      }
+      .brand h1 {
+        font-size: 20px;
+      }
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .controls select {
+        flex: 1;
+        min-width: 0;
+      }
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+        margin-bottom: 16px;
+      }
+      .section-head {
+        margin: -18px -16px 16px -16px;
+        padding: 14px 16px 12px;
+        gap: 8px;
+      }
+      .section-title {
+        font-size: 16.5px;
+      }
+      .verdict-box {
+        padding: 13px 14px;
+        font-size: 13px;
+      }
+      .verdict-line {
+        grid-template-columns: 1fr;
+        gap: 3px;
+      }
+      .module-takeaways {
+        padding: 10px 12px;
+        margin: -2px 0 14px;
+      }
+      .takeaway-item {
+        font-size: 12.5px;
+      }
+      .cal-grid {
+        grid-template-columns: repeat(7, minmax(92px, 1fr));
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+        scroll-snap-type: x proximity;
+      }
+      .cal-day {
+        scroll-snap-align: start;
+      }
+      .chart-svg {
+        height: 205px;
+      }
+      .kpi-grid,
+      .kpi-grid.cols-3,
+      .kpi-grid.cols-5 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .kpi {
+        padding: 12px 13px;
+      }
+      .kpi-value {
+        font-size: 20px;
+      }
+      .coros-fab {
+        right: 16px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        width: 46px;
+        height: 46px;
+      }
+      .coros-fab-img {
+        width: 24px;
+        height: 24px;
+      }
+      .coros-fab-tip {
+        display: none;
+      }
+      .mobile-tabbar {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.86);
+        border-top: 1px solid var(--border);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+      }
+      [data-theme="dark"] .mobile-tabbar {
+        background: rgba(21, 21, 23, 0.86);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .tab-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        text-decoration: none;
+        color: var(--text-muted);
+        font-size: 10.5px;
+        font-weight: 500;
+        padding: 4px 0;
+        border-radius: 10px;
+        -webkit-tap-highlight-color: transparent;
+        transition: color 0.15s ease;
+      }
+      .tab-item.active {
+        color: var(--accent);
+        font-weight: 600;
+      }
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 26px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-brand::before,
+    .footer-brand::after {
+      content: "";
+      width: 36px;
+      height: 1px;
+      background: var(--border-strong);
+    }
+    .footer-logo-svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .footer-brand-text {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+    .footer-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-shell">
+    <!-- Sticky Left Navigation -->
+    <aside class="side-nav" aria-label="页面导航">
+      <div class="side-nav-title">目录</div>
+      <ul class="nav-list">
+        <li><a class="nav-link active" href="#summary-section" data-target="summary-section"><span class="coros-icon-sm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5" stroke-dasharray="32 10"/><path d="M10.8 5.8L7.4 10.6h3l-.9 3.6 3.5-4.8h-3l.8-3.6z" fill="currentColor" stroke="none"/></svg></span>核心总结</a></li>
+        <li><a class="nav-link" href="#sleep-section" data-target="sleep-section"><span class="coros-icon-sm" style="color:var(--coros-indigo)"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M14.8 12.6A6.4 6.4 0 0 1 7.4 5.2a6.5 6.5 0 1 0 7.4 7.4z"/></svg></span>睡眠评估</a></li>
+        <li><a class="nav-link" href="#sport-section" data-target="sport-section"><span class="coros-icon-sm" style="color:var(--coros-teal)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5l4-4 3 2.5 5.5-6.5"/><path d="M12.5 6.5H16v3.5"/></svg></span>运动表现</a></li>
+        <li><a class="nav-link" href="#status-section" data-target="status-section"><span class="coros-icon-sm" style="color:var(--accent)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5h3l1.8-4.5 2.7 8 2.1-5.2 1.4 1.7h4"/></svg></span>综合状态</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header>
+        <div class="header-top">
+          <div class="brand">
+            <div>
+              <div class="brand-eyebrow">LAIZIHAO · PERSONAL HEALTH</div>
+              <h1>LAIZIHAO 个人健康管理</h1>
+            </div>
+          </div>
+          <div class="controls">
+            <select id="week-selector" aria-label="选择周次"></select>
+            <button class="btn" id="theme-toggle">浅色模式</button>
+          </div>
+        </div>
+        <div class="header-status-bar" id="header-meta"></div>
+      </header>
+
+      <section class="card" id="summary-section"></section>
+      <section class="card" id="sleep-section"></section>
+      <section class="card" id="sport-section"></section>
+      <section class="card" id="status-section"></section>
+
+      <footer>
+        <div class="footer-brand">
+          <svg class="footer-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.5L20 7.1v9.8L12 21.5 4 16.9V7.1L12 2.5z"/>
+            <path d="M15.4 8.6L12 6.6 7.4 9.3v5.4l4.6 2.7 3.4-2" stroke-width="1.8" opacity="0.85"/>
+          </svg>
+          <span class="footer-brand-text">COROS · PERSONAL HEALTH REPORT</span>
+        </div>
+        <div class="footer-sub">每小时整点静默自动刷新</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile iOS Bottom Tab Bar -->
+  <nav class="mobile-tabbar" aria-label="手机底部导航">
+    <a class="tab-item nav-link active" href="#summary-section" data-target="summary-section">
+      <span class="coros-icon-sm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.5" stroke-dasharray="32 10"/><path d="M10.8 5.8L7.4 10.6h3l-.9 3.6 3.5-4.8h-3l.8-3.6z" fill="currentColor" stroke="none"/></svg></span>
+      <span>总结</span>
+    </a>
+    <a class="tab-item nav-link" href="#sleep-section" data-target="sleep-section">
+      <span class="coros-icon-sm"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M14.8 12.6A6.4 6.4 0 0 1 7.4 5.2a6.5 6.5 0 1 0 7.4 7.4z"/></svg></span>
+      <span>睡眠</span>
+    </a>
+    <a class="tab-item nav-link" href="#sport-section" data-target="sport-section">
+      <span class="coros-icon-sm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5l4-4 3 2.5 5.5-6.5"/><path d="M12.5 6.5H16v3.5"/></svg></span>
+      <span>运动</span>
+    </a>
+    <a class="tab-item nav-link" href="#status-section" data-target="status-section">
+      <span class="coros-icon-sm"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5h3l1.8-4.5 2.7 8 2.1-5.2 1.4 1.7h4"/></svg></span>
+      <span>状态</span>
+    </a>
+  </nav>
+
+  <!-- Right Floating COROS Logo Button -->
+  <button class="coros-fab" id="coros-refresh-btn" aria-label="刷新最新数据">
+    <span class="coros-fab-dot" id="sync-status-dot"></span>
+    <img class="coros-fab-img" src="./coros-logo.png" alt="COROS" />
+    <span class="coros-fab-tip">刷新最新数据</span>
+  </button>
+
+  <!-- Sync Warning Modal -->
+  <div class="modal-backdrop" id="sync-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-eyebrow" id="modal-eyebrow">数据同步提示</div>
+      <h3 class="modal-title" id="modal-title">暂未获取到手表最新数据</h3>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-actions">
+        <button class="btn" id="modal-copy-btn">复制「1」</button>
+        <button class="btn-primary" id="modal-close-btn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="metric-popover" id="metric-popover" role="tooltip"></div>
+
+  <script src="./data.js"></script>
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('theme-toggle');
+    // Default to COROS App authentic OLED dark theme
+    const savedTheme = localStorage.getItem('coros-theme-v2') || 'dark';
+
+    const themeColorMeta = document.getElementById('theme-color-meta');
+    function applyTheme(t) {
+      root.setAttribute('data-theme', t);
+      themeBtn.textContent = t === 'dark' ? '浅色模式' : '深色模式';
+      if (themeColorMeta) themeColorMeta.setAttribute('content', t === 'dark' ? '#000000' : '#F5F5F7');
+    }
+    applyTheme(savedTheme);
+
+    themeBtn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('coros-theme-v2', next);
+    });
+
+    // COROS App inspired crisp vector SVG icons
+    const COROS_ICONS = {
+      summary: `<span class="coros-icon" style="color:var(--accent)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="7.5" stroke-dasharray="32 10"/><path d="M10.8 5.6L7.3 10.6h3l-.9 3.8 3.6-5h-3l.8-3.8z" fill="currentColor" stroke="none"/></svg></span>`,
+      sleep: `<span class="coros-icon" style="color:var(--coros-indigo)"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M14.8 12.6A6.4 6.4 0 0 1 7.4 5.2a6.5 6.5 0 1 0 7.4 7.4z"/><path d="M12.5 5.2h3.2l-3 3h3.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`,
+      sport: `<span class="coros-icon" style="color:var(--coros-teal)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 14.5l4-4 3 2.5 5.5-6.5"/><path d="M12.5 6.5H16v3.5"/></svg></span>`,
+      status: `<span class="coros-icon" style="color:var(--accent)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10.5h3l1.8-4.5 2.7 8 2.1-5.2 1.4 1.7h4"/></svg></span>`,
+      advice: `<span class="coros-icon" style="color:var(--coros-gold)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 6.5v4l2.6 1.5"/></svg></span>`,
+      recovery: `<span class="coros-icon-sm" style="color:var(--coros-teal)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6"/><path d="M16.5 3.8v3.2h-3.2"/><path d="M10 7v3.2l2.1 1.4"/></svg></span>`,
+      load: `<span class="coros-icon-sm" style="color:var(--accent)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="11" width="2.8" height="5.5" rx="1" fill="currentColor" stroke="none"/><rect x="8.6" y="7.5" width="2.8" height="9" rx="1" fill="currentColor" stroke="none"/><rect x="13.7" y="4" width="2.8" height="12.5" rx="1" fill="currentColor" stroke="none"/></svg></span>`,
+      moon: `<span class="coros-icon-sm" style="color:var(--coros-indigo)"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M14.8 12.6A6.4 6.4 0 0 1 7.4 5.2a6.5 6.5 0 1 0 7.4 7.4z"/></svg></span>`,
+      stress: `<span class="coros-icon-sm" style="color:var(--coros-gold)"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 2.8a6.2 6.2 0 0 0-3.7 11.2v1.7a1.5 1.5 0 0 0 1.5 1.5h4.4a1.5 1.5 0 0 0 1.5-1.5V14A6.2 6.2 0 0 0 10 2.8zm.8 3.2L8.3 10h2.2l-.7 3.2 2.7-4.2h-2.1l.4-3z"/></svg></span>`,
+      heart: `<span class="coros-icon-sm" style="color:var(--accent)"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 16.8l-1.1-1C4.8 12.1 2.5 10 2.5 7.2A3.9 3.9 0 0 1 6.4 3.3c1.4 0 2.7.7 3.6 1.8.9-1.1 2.2-1.8 3.6-1.8a3.9 3.9 0 0 1 3.9 3.9c0 2.8-2.3 4.9-6.4 8.6l-1.1 1z"/></svg></span>`,
+      scale: `<span class="coros-icon-sm" style="color:var(--coros-teal)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="14" height="13" rx="3"/><path d="M6.8 9.2a3.8 3.8 0 0 1 6.4 0"/><path d="M10 9.5l1.6-2.2"/></svg></span>`,
+      flame: `<span class="coros-icon-sm" style="color:var(--accent)"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.8 2.6c.4 2.4-1.3 3.7-2.2 4.8-1 1.2-1.8 2.4-1.8 4.1a3.8 3.8 0 0 0 7.6 0c0-2.5-1.6-4.5-2.1-5.8-.3 1-.9 1.6-1.5 1.9.7-1.6.9-3.4 0-5z"/></svg></span>`,
+      dumbbell: `<span class="coros-icon-sm" style="color:var(--coros-teal)"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7v6M6.5 5.5v9M13.5 5.5v9M16 7v6M6.5 10h7"/></svg></span>`
+    };
+    const KPI_ICON_MAP = {
+      "7日平均睡眠评分": COROS_ICONS.moon,
+      "平均睡眠评分": COROS_ICONS.moon,
+      "7日平均 HRV": COROS_ICONS.recovery,
+      "当前恢复度": COROS_ICONS.recovery,
+      "当前体重": COROS_ICONS.scale,
+      "本周消耗卡路里": COROS_ICONS.flame,
+      "7日运动卡路里": COROS_ICONS.flame,
+      "7日运动时长": COROS_ICONS.load,
+      "本周力量总负重": COROS_ICONS.dumbbell,
+      "7日日均负荷": COROS_ICONS.load,
+      "周总训练负荷": COROS_ICONS.load,
+      "7日平均主睡眠": COROS_ICONS.moon,
+      "平均主睡眠": COROS_ICONS.moon,
+      "平均主睡眠时长": COROS_ICONS.moon,
+      "7日平均压力": COROS_ICONS.stress,
+      "今日平均压力": COROS_ICONS.stress,
+      "日均压力指数": COROS_ICONS.stress,
+      "平均运动心率": COROS_ICONS.heart,
+      "平均静息心率": COROS_ICONS.heart
+    };
+
+    const selector = document.getElementById('week-selector');
+    let currentUpdatedAt = '';
+
+    function initDashboard(selectedIndex = 0) {
+      const data = window.COROS_DASHBOARD_DATA;
+      currentUpdatedAt = data.updatedAt;
+      const rl = data.refreshLog || {};
+      const corosItem = rl.coros
+        ? `<span class="header-source-item"><span class="header-status-dot ${rl.coros.status || 'success'}"></span>${rl.coros.text}</span>`
+        : '';
+      const xunjiItem = rl.xunji
+        ? `<span class="header-source-item"><span class="header-status-dot ${rl.xunji.status || 'success'}"></span>${rl.xunji.text}</span>`
+        : '';
+      const fallbackItem = (!corosItem && !xunjiItem)
+        ? `<span class="header-source-item"><span class="header-status-dot ${rl.status || 'success'}"></span>${rl.statusText || `更新于 ${data.updatedAt}`}</span>`
+        : '';
+      document.getElementById('header-meta').innerHTML = `
+        <span class="header-status-left">数据截止<strong>${rl.dataCutoff || data.updatedAt}</strong></span>
+        <span class="header-status-right">${corosItem}${xunjiItem}${fallbackItem}</span>
+      `;
+
+      selector.innerHTML = '';
+      data.weeks.forEach((w, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = w.label;
+        selector.appendChild(opt);
+      });
+      selector.value = String(selectedIndex);
+
+      const week = data.weeks[selectedIndex];
+      const dot = document.getElementById('sync-status-dot');
+      if (week.syncMeta && !week.syncMeta.watchSyncedToday) {
+        dot.classList.add('unsynced');
+      } else {
+        dot.classList.remove('unsynced');
+      }
+      renderWeek(week);
+      bindMetricPopovers();
+    }
+
+    selector.addEventListener('change', () => {
+      renderWeek(window.COROS_DASHBOARD_DATA.weeks[Number(selector.value)]);
+      bindMetricPopovers();
+    });
+
+    function fmtNum(v, unit) {
+      if (v === null || v === undefined) return '无数据';
+      const s = Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/\.?0+$/, '');
+      return unit ? `${s}${unit}` : s;
+    }
+
+    function getExtrema(values, ignoreIndices = [], ignoreZero = false) {
+      const valid = values
+        .map((v, i) => ({ v, i }))
+        .filter(d => d.v !== null && d.v !== undefined && !ignoreIndices.includes(d.i) && (!ignoreZero || d.v > 0));
+      if (!valid.length) return { max: null, min: null };
+      let max = valid[0], min = valid[0];
+      for (const d of valid) {
+        if (d.v > max.v) max = d;
+        if (d.v < min.v) min = d;
+      }
+      return { max, min };
+    }
+
+    // Plain-language glossary for every metric card
+    const METRIC_GLOSSARY = {
+      "7日平均睡眠评分": {
+        what: "过去 7 天高驰根据睡眠时长、深睡/REM 比例、清醒次数和入睡规律综合打出的 0–100 分均分。",
+        how: "80 分以上算睡得很好，60–80 分一般，低于 60 分说明这周睡眠时长或结构明显有欠账。"
+      },
+      "平均睡眠评分": {
+        what: "高驰根据睡眠时长、深睡/REM 比例、清醒次数和入睡规律综合打出的 0–100 分成绩单。",
+        how: "80 分以上算睡得很好，60–80 分一般，低于 60 分说明这晚睡眠时长或结构明显有欠账。"
+      },
+      "7日平均 HRV": {
+        what: "过去 7 天夜间睡眠期间的心率变异性均值（ms），是衡量身体恢复好坏最敏感的指标。",
+        how: "高于个人基线说明身体恢复弹性好、扛得住训练；连续几天明显低于基线，往往说明太累、熬夜或压力过大。"
+      },
+      "7日日均负荷": {
+        what: "过去 7 天所有运动总负荷除以 7 得到的每天平均训练量（TL/天）。",
+        how: "比单看某一天更客观，方便直接和上周、近 30 天对比：稳步比上周涨 10%–20% 最健康。"
+      },
+      "7日平均主睡眠": {
+        what: "过去 7 天里夜间最主要那一段连续睡着时间的平均值（不含清醒和白天打盹）。",
+        how: "成年人建议 7–8 小时；长期低于 6 小时，哪怕白天补觉也很难把身体真正修好。"
+      },
+      "7日运动时长": {
+        what: "过去 7 天累计的有效运动总时长。",
+        how: "保持每周 150 分钟以上中高强度运动最利于心肺和减脂，重点看每周是否规律达标。"
+      },
+      "7日运动卡路里": {
+        what: "过去 7 天高驰有氧与训记力量累计消耗的运动总热量（kcal）。",
+        how: "反映这周实际制造的运动热量缺口，和体重变化对照着看减脂效率最直观。"
+      },
+      "7日平均压力": {
+        what: "过去 7 天白天身心紧张程度的平均值（0–100 分，越高越紧绷）。",
+        how: "稳定在 50 以下最放松，50–60 偏紧，超过 60 说明这周整体精神或生活耗电偏高。"
+      },
+      "当前恢复度": {
+        what: "高驰根据你最近训练量、睡眠和心率算出来的“身体剩余电量”（0–100%）。",
+        how: "80% 以上说明精力充沛，适合正常练或上点强度；50% 以下说明还比较累，建议休息或轻松活动。"
+      },
+      "当前体重": {
+        what: "从高驰 App 体型管理同步的最新体重（kg）。",
+        how: "建议每天早上起床排空后同一时间称重并记在高驰里；单天上下 0.5 kg 都是正常水分波动，重点看按周变化趋势。"
+      },
+      "本周消耗卡路里": {
+        what: "过去 7 天高驰有氧训练与训记力量训练累计消耗的运动总热量（kcal）。",
+        how: "用来直观衡量这周实际制造的运动热量缺口，搭配体重变化一起看减脂效率最准。"
+      },
+      "本周力量总负重": {
+        what: "过去 7 天在训记记录的所有力量训练有效组「重量 × 次数」之和（总容量，kg）。",
+        how: "力量增肌看的就是渐进超负荷——总负重按周稳步往上走，说明肌肉刺激在持续进步。"
+      },
+      "周总训练负荷": {
+        what: "把这周所有运动的时长和心率强度折算成一个总分（TL），用来衡量“这周练得够不够狠”。",
+        how: "单看数字没意义，要跟自己上周比：每周比上周涨 10%–20% 最稳，突然翻倍容易受伤，太低则体能会掉。"
+      },
+      "平均主睡眠": {
+        what: "夜间最主要那一段连续睡着的时间（不含清醒和白天零星打盹）。",
+        how: "成年人一般建议 7–8 小时；长期低于 6 小时，哪怕白天补觉也很难把身体真正修好。"
+      },
+      "平均主睡眠时长": {
+        what: "夜间最主要那一段连续睡着的时间（不含清醒和白天零星打盹）。",
+        how: "成年人一般建议 7–8 小时；长期低于 6 小时，哪怕白天补觉也很难把身体真正修好。"
+      },
+      "今日平均压力": {
+        what: "手表通过心率变异性估算你白天的身心紧张程度（0–100 分，越高越紧绷）。",
+        how: "0–40 算放松，40–60 正常，超过 70 说明今天工作、情绪或没睡好让身体很耗电，需要刻意放松。"
+      },
+      "日均压力指数": {
+        what: "过去 7 天每天白天身心紧张程度的平均值（0–100 分，越低越放松）。",
+        how: "稳定在 50 以下最理想；如果某天突然飙到 70 以上，哪怕没运动，身体也在暗中消耗精力。"
+      },
+      "平均深睡比例": {
+        what: "深睡占整晚睡眠的比例，是肌肉修复、消除身体疲劳最关键的阶段。",
+        how: "一般 15%–25% 比较理想；偏低往往跟入睡太晚、睡前看手机或喝酒有关。"
+      },
+      "平均 REM 比例": {
+        what: "快速眼动睡眠（做梦期）的比例，主要负责大脑恢复、记忆整理和情绪调节。",
+        how: "正常在 20%–25% 左右，多集中在后半夜；睡得太短或凌晨才睡，最容易把 REM 直接砍掉。"
+      },
+      "平均入睡时间": {
+        what: "这周每晚真正睡着的平均时间点。",
+        how: "比总时长同样重要——尽量固定在 23:00–00:30 之间；入睡越晚、越不规律，深睡和 REM 越容易碎片化。"
+      },
+      "平均起床时间": {
+        what: "这周每天主睡眠结束醒来的平均时间点。",
+        how: "固定起床时间是稳住生物钟最有效的方法——哪怕前一晚睡晚了，起床波动尽量控制在 30 分钟以内。"
+      },
+      "周总运动时长": {
+        what: "过去 7 天所有有效训练的累计时间。",
+        how: "普通人保持健康建议每周累计 150 分钟以上中高强度有氧，重点是每周尽量规律，别猛练一天歇一周。"
+      },
+      "平均运动心率": {
+        what: "这周所有运动期间的平均每分钟心跳次数（bpm）。",
+        how: "130–150 bpm 通常是高效燃脂和打有氧基础的黄金区间；心率长期飙太高说明强度偏大，恢复会变慢。"
+      },
+      "当前负荷比": {
+        what: "最近 7 天疲劳（短期负荷）除以过去 6 周底子（长期负荷）的比值。",
+        how: "0.8–1.3 是既涨体能又不易受伤的黄金区；低于 0.8 说明练得偏少在掉状态，高于 1.5 说明练太猛要防伤病。"
+      },
+      "平均静息心率": {
+        what: "夜间熟睡或完全安静时每分钟的最低稳态心跳（bpm）。",
+        how: "通常越低代表心肺底子越好；如果某几天突然比平时高出 4–5 bpm，往往是熬夜、疲劳或快感冒的早期信号。"
+      },
+      "体能评估基线": {
+        what: "综合反映你心肺上限和耐力水平的几个硬核指标（VO2max 越高心肺越强，阈值配速越快耐力越强）。",
+        how: "这类指标变化较慢，不用天天盯，重点看按月、按季是不是在稳步往上涨。"
+      }
+    };
+
+    const popoverEl = document.getElementById('metric-popover');
+    function bindMetricPopovers() {
+      document.querySelectorAll('.kpi[data-metric]').forEach(card => {
+        const key = card.getAttribute('data-metric');
+        const info = METRIC_GLOSSARY[key];
+        if (!info) return;
+
+        card.addEventListener('mouseenter', () => {
+          popoverEl.innerHTML = `
+            <div class="metric-popover-title">${key}</div>
+            <div class="metric-popover-row"><strong>是什么：</strong>${info.what}</div>
+            <div class="metric-popover-row"><strong>怎么看：</strong>${info.how}</div>
+          `;
+          popoverEl.classList.add('show');
+          const rect = card.getBoundingClientRect();
+          const popW = 280;
+          const popH = popoverEl.offsetHeight || 130;
+          let left = rect.left + (rect.width - popW) / 2;
+          left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+          let top = rect.top - popH - 10;
+          if (top < 12) top = rect.bottom + 10;
+          popoverEl.style.left = `${left}px`;
+          popoverEl.style.top = `${top}px`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          popoverEl.classList.remove('show');
+        });
+      });
+    }
+
+    function buildSparklineSvg(values, color, uid) {
+      if (!Array.isArray(values)) return '';
+      const pts = values
+        .map((v, i) => (v !== null && v !== undefined ? { i, v } : null))
+        .filter(Boolean);
+      if (pts.length < 2) return '';
+      const minV = Math.min(...pts.map(p => p.v));
+      const maxV = Math.max(...pts.map(p => p.v));
+      const span = maxV - minV || 1;
+      const W = 200, H = 64, padY = 10;
+      const maxIdx = Math.max(values.length - 1, 1);
+
+      const coords = pts.map(p => ({
+        x: (p.i / maxIdx) * W,
+        y: H - padY - ((p.v - minV) / span) * (H - padY * 2)
+      }));
+
+      // Smooth cubic Bezier path for organic watermark look
+      let lineD = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+      for (let i = 1; i < coords.length; i++) {
+        const prev = coords[i - 1];
+        const curr = coords[i];
+        const cx = ((prev.x + curr.x) / 2).toFixed(1);
+        lineD += ` C ${cx} ${prev.y.toFixed(1)}, ${cx} ${curr.y.toFixed(1)}, ${curr.x.toFixed(1)} ${curr.y.toFixed(1)}`;
+      }
+      const areaD = `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} ${H} L ${coords[0].x.toFixed(1)} ${H} Z`;
+
+      const last = coords[coords.length - 1];
+      return `
+        <svg class="kpi-sparkline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="spark-grad-${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${color}" stop-opacity="0.24" />
+              <stop offset="100%" stop-color="${color}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          <path d="${areaD}" fill="url(#spark-grad-${uid})" />
+          <path d="${lineD}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" />
+          <circle cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="3.5" fill="${color}" />
+        </svg>
+      `;
+    }
+
+    function renderSummary(w) {
+      const s = w.summary;
+      document.getElementById('summary-section').innerHTML = `
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 class="section-title">${COROS_ICONS.summary}核心提炼与总结</h2>
+            <div class="section-sub">周期 ${w.label} · 环比 ${w.prevLabel}</div>
+          </div>
+          <span class="badge ${w.statusLevel}">${w.statusBadge}</span>
+        </div>
+        <div class="verdict-box">
+          ${s.verdictLines.map(line => `
+            <div class="verdict-line ${line.items ? 'is-advice' : ''}">
+              <span class="verdict-line-label">${line.label}</span>
+              ${line.items
+                ? `<ul class="verdict-bullets">${line.items.map(it => {
+                    const idx = it.indexOf('：');
+                    const tag = idx > 0 ? it.slice(0, idx) : '';
+                    const body = idx > 0 ? it.slice(idx + 1) : it;
+                    return `<li>${tag ? `<span class="advice-tag">${tag}</span>` : ''}<span>${body}</span></li>`;
+                  }).join('')}</ul>`
+                : `<span>${line.text}</span>`}
+            </div>
+          `).join('')}
+        </div>
+        <div class="summary-bullets">
+          ${s.bullets.map(b => `
+            <div class="bullet-item">
+              <div class="bullet-tag ${b.tone}">${b.tag}</div>
+              <div><strong style="color:var(--text);font-weight:600;">${b.lead}</strong> ${b.text}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="kpi-grid">
+          ${s.kpis.map((k, idx) => `
+            <div class="kpi has-tip" data-metric="${k.label}">
+              <div class="kpi-label"><span class="kpi-label-left">${KPI_ICON_MAP[k.label] || ''}${k.label}</span><span class="kpi-help-icon">?</span></div>
+              <div class="kpi-value-row">
+                <span class="kpi-value">${k.value}</span>
+                ${k.unit ? `<span class="kpi-unit">${k.unit}</span>` : ''}
+              </div>
+              <div class="kpi-delta ${k.tone}">${k.delta}</div>
+              ${k.sparkline ? buildSparklineSvg(k.sparkline, k.sparkColor || '#E62334', idx) : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderChart(svgId, tipId, dates, chartCfg) {
+      const p = chartCfg.primary;
+      const s = chartCfg.secondary;
+      const ignoreZero = p.unit === 'TL';
+      const pStats = getExtrema(p.values, p.ignorePeakValleyIndices || [], ignoreZero);
+      const sStats = getExtrema(s.values, [], false);
+
+      const W = 960, H = 230;
+      const padL = 44, padR = 44, padT = 32, padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const insetX = 36;
+      const stepX = (plotW - insetX * 2) / (dates.length - 1);
+      const getX = i => padL + insetX + i * stepX;
+      const getYP = v => padT + plotH * (1 - (v - p.minY) / (p.maxY - p.minY));
+      const getYS = v => padT + plotH * (1 - (v - s.minY) / (s.maxY - s.minY));
+
+      let svg = '';
+
+      for (let g = 0; g <= 3; g++) {
+        const y = padT + (plotH * g) / 3;
+        const valP = p.maxY - ((p.maxY - p.minY) * g) / 3;
+        const valS = s.maxY - ((s.maxY - s.minY) * g) / 3;
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--text-muted)">${(p.unit === 'h' || p.unit === 'kg') ? valP.toFixed(1) : Math.round(valP)}</text>`;
+        svg += `<text x="${W - padR + 8}" y="${y + 4}" text-anchor="start" font-size="11" fill="var(--text-muted)">${(s.unit === 'h' || s.label === 'BMI') ? valS.toFixed(1) : Math.round(valS)}</text>`;
+      }
+
+      if (p.baseline !== undefined) {
+        const by = getYP(p.baseline);
+        svg += `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="${p.color}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.65" />`;
+        svg += `<text x="${padL + 4}" y="${by - 6}" font-size="11" class="svg-label-halo" fill="${p.color}">${p.baselineLabel}</text>`;
+      }
+      if (s.baseline !== undefined) {
+        const by = getYS(s.baseline);
+        svg += `<line x1="${padL}" y1="${by}" x2="${W - padR}" y2="${by}" stroke="${s.color}" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />`;
+        svg += `<text x="${W - padR - 4}" y="${by - 6}" text-anchor="end" font-size="11" class="svg-label-halo" fill="${s.color}">${s.baselineLabel}</text>`;
+      }
+
+      const secLabelYs = s.values.map((v, i) => {
+        if (v === null || v === undefined) return null;
+        const y = getYS(v);
+        const isPeak = sStats.max && sStats.max.i === i;
+        const isValley = sStats.min && sStats.min.i === i && sStats.min.i !== sStats.max.i;
+        if (isPeak) return y - 12;
+        if (isValley) return Math.min(padT + plotH - 6, y + 19);
+        return null;
+      });
+
+      const barW = 36;
+      p.values.forEach((v, i) => {
+        const x = getX(i);
+        if (v === null || v === undefined) {
+          svg += `<text x="${x}" y="${padT + plotH - 8}" text-anchor="middle" font-size="11" fill="var(--text-muted)">无数据</text>`;
+          return;
+        }
+        if (v === 0 && ignoreZero) return;
+        const y = getYP(v);
+        const h = Math.max(2, padT + plotH - y);
+        const isPeak = pStats.max && pStats.max.i === i;
+        const isValley = pStats.min && pStats.min.i === i && pStats.min.i !== pStats.max.i;
+        const op = isPeak ? 0.88 : (p.ignorePeakValleyIndices || []).includes(i) ? 0.22 : 0.42;
+        svg += `<rect x="${x - barW / 2}" y="${y}" width="${barW}" height="${h}" rx="6" fill="${p.color}" opacity="${op}" />`;
+
+        const sv = s.values[i];
+        const ys = (sv !== null && sv !== undefined) ? getYS(sv) : null;
+        const sly = secLabelYs[i];
+        const collides = (candY) =>
+          (ys !== null && Math.abs(candY - ys) < 18) ||
+          (sly !== null && Math.abs(candY - sly) < 18);
+
+        let labelY = y - 8;
+        if (collides(labelY)) {
+          const candidates = [y - 24, y + 18, padT + plotH - 10, y - 34];
+          const safe = candidates.find(cy => cy >= padT - 4 && cy <= padT + plotH - 6 && !collides(cy));
+          if (safe !== undefined) labelY = safe;
+        }
+
+        const labelText = isPeak ? `高 ${fmtNum(v, p.unit)}` : isValley ? `低 ${fmtNum(v, p.unit)}` : fmtNum(v, p.unit);
+        const labelColor = isPeak ? p.color : 'var(--text-muted)';
+        const labelWeight = (isPeak || isValley) ? '600' : '500';
+
+        svg += `<text x="${x}" y="${labelY}" text-anchor="middle" font-size="${isPeak || isValley ? '11.5' : '10.5'}" font-weight="${labelWeight}" class="svg-label-halo" fill="${labelColor}">${labelText}</text>`;
+      });
+
+      // Continuous secondary line across missing days so trends stay connected
+      const secPts = [];
+      s.values.forEach((v, i) => {
+        if (v !== null && v !== undefined) secPts.push(`${getX(i)},${getYS(v)}`);
+      });
+      if (secPts.length > 1) {
+        svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${secPts.join(' ')}" />`;
+      }
+
+      s.values.forEach((v, i) => {
+        if (v === null || v === undefined) return;
+        const x = getX(i);
+        const y = getYS(v);
+        const isPeak = sStats.max && sStats.max.i === i;
+        const isValley = sStats.min && sStats.min.i === i && sStats.min.i !== sStats.max.i;
+        svg += `<circle cx="${x}" cy="${y}" r="${isPeak || isValley ? 5 : 3.8}" fill="${s.color}" stroke="var(--surface)" stroke-width="2" />`;
+        if (isPeak) {
+          svg += `<text x="${x}" y="${secLabelYs[i]}" text-anchor="middle" font-size="11.5" font-weight="600" class="svg-label-halo" fill="${s.color}">高 ${fmtNum(v, s.unit)}</text>`;
+        } else if (isValley) {
+          svg += `<text x="${x}" y="${secLabelYs[i]}" text-anchor="middle" font-size="11.5" font-weight="600" class="svg-label-halo" fill="${s.color}">低 ${fmtNum(v, s.unit)}</text>`;
+        }
+      });
+
+      dates.forEach((d, i) => {
+        const x = getX(i);
+        svg += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">${d}</text>`;
+        svg += `<rect x="${x - stepX / 2}" y="${padT}" width="${stepX}" height="${plotH}" fill="transparent" style="cursor:pointer" data-idx="${i}" />`;
+      });
+
+      const svgEl = document.getElementById(svgId);
+      const tipEl = document.getElementById(tipId);
+      svgEl.innerHTML = svg;
+
+      svgEl.querySelectorAll('rect[data-idx]').forEach(rect => {
+        rect.addEventListener('mouseenter', (e) => {
+          const i = Number(rect.getAttribute('data-idx'));
+          tipEl.innerHTML = `
+            <div style="font-weight:600;margin-bottom:6px;color:var(--text);">${dates[i]}</div>
+            <div style="display:flex;justify-content:space-between;gap:14px;margin-bottom:2px;">
+              <span style="color:${p.color}">${p.label}</span><strong>${fmtNum(p.values[i], p.unit)}</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:14px;margin-bottom:6px;">
+              <span style="color:${s.color}">${s.label}</span><strong>${fmtNum(s.values[i], s.unit)}</strong>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:6px;">
+              ${chartCfg.details[i] || ''}
+            </div>
+          `;
+          tipEl.style.display = 'block';
+          const box = svgEl.getBoundingClientRect();
+          const left = Math.min(Math.max(8, e.clientX - box.left - 110), box.width - 260);
+          tipEl.style.left = left + 'px';
+          tipEl.style.top = '8px';
+        });
+        rect.addEventListener('mouseleave', () => { tipEl.style.display = 'none'; });
+      });
+    }
+
+    function renderModule(sectionId, iconHtml, mod, dates, extraHtml = '', preChartHtml = '') {
+      const svgId = `${sectionId}-svg`;
+      const tipId = `${sectionId}-tip`;
+      const p = mod.chart.primary;
+      const s = mod.chart.secondary;
+
+      const takeawaysHtml = (mod.takeaways && mod.takeaways.length) ? `
+        <div class="module-takeaways">
+          ${mod.takeaways.map(line => {
+            const idx = line.indexOf('：');
+            if (idx > 0) {
+              const label = line.slice(0, idx + 1);
+              const body = line.slice(idx + 1);
+              return `<div class="takeaway-item"><span class="takeaway-label">${label}</span><span>${body}</span></div>`;
+            }
+            return `<div class="takeaway-item"><span>${line}</span></div>`;
+          }).join('')}
+        </div>
+      ` : '';
+
+      document.getElementById(sectionId).innerHTML = `
+        <div class="section-head">
+          <div class="section-title-group">
+            <div class="section-title-row">
+              <h2 class="section-title">${iconHtml}${mod.title}</h2>
+              ${mod.wowBadge ? `<span class="badge ${mod.wowBadge.tone}">${mod.wowBadge.text}</span>` : ''}
+            </div>
+            <div class="section-sub">${mod.subtitle}</div>
+          </div>
+          <div class="legend">
+            <span><span class="legend-dot" style="background:${p.color}"></span>${p.label}</span>
+            <span><span class="legend-dot" style="background:${s.color};border-radius:50%"></span>${s.label}</span>
+          </div>
+        </div>
+
+        ${takeawaysHtml}
+
+        ${preChartHtml}
+
+        <div class="chart-wrap">
+          ${preChartHtml ? '<div class="sub-chart-title"><span>图 2 · 体重与 BMI 趋势</span><span>按身高 162 cm 自动计算 · 虚线为 BMI 24.0 正常上限</span></div>' : ''}
+          <svg id="${svgId}" class="chart-svg" viewBox="0 0 960 230"></svg>
+          <div id="${tipId}" class="tooltip"></div>
+        </div>
+
+        <div class="kpi-grid ${mod.metrics.length === 6 ? 'cols-3' : mod.metrics.length === 5 ? 'cols-5' : ''}">
+          ${mod.metrics.map(m => `
+            <div class="kpi has-tip" data-metric="${m.label}">
+              <div class="kpi-label"><span class="kpi-label-left">${KPI_ICON_MAP[m.label] || ''}${m.label}</span><span class="kpi-help-icon">?</span></div>
+              <div class="kpi-value-row"><span class="kpi-value">${m.value}</span></div>
+              <div class="kpi-delta ${m.tone}">${m.delta}</div>
+              <div class="kpi-ref">${m.ref}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        ${extraHtml}
+
+        <div class="step-flow">
+          <div class="step-row">
+            <div class="step-tag"><span class="step-index">01</span>现状与判断</div>
+            <div><strong style="color:var(--text);font-weight:600;">${mod.steps.analysisLead}</strong> ${mod.steps.analysisDetail}</div>
+          </div>
+          <div class="step-row step-advice">
+            <div class="step-tag"><span class="step-index">02</span>改进建议</div>
+            <div><strong style="color:var(--text);font-weight:600;">${mod.steps.adviceLead}</strong> ${mod.steps.adviceDetail}</div>
+          </div>
+        </div>
+      `;
+
+      renderChart(svgId, tipId, dates, mod.chart);
+    }
+
+    function renderWeek(w) {
+      renderSummary(w);
+      renderModule('sleep-section', COROS_ICONS.sleep, w.sleep, w.dates);
+
+      const calHtml = (w.sport.calendar && w.sport.calendar.length) ? `
+        <div class="cal-block">
+          <div class="sub-chart-title">
+            <span>图 1 · 近 7 天训练日历（每日项目与消耗）</span>
+            <span>本周训练 ${w.sport.calendar.filter(d => d.active).length} 天 · 累计 ${w.sport.calendar.reduce((a, b) => a + b.calories, 0).toLocaleString()} kcal</span>
+          </div>
+          <div class="cal-grid">
+            ${w.sport.calendar.map(d => `
+              <div class="cal-day ${d.active ? 'active' : ''}">
+                <div class="cal-day-top"><span>${d.date}</span><span>${d.weekday}</span></div>
+                <div class="cal-day-status">${d.label}</div>
+                <div class="cal-day-kcal">${d.active ? d.calories + ' kcal' : '—'}</div>
+                <div class="cal-day-note">${d.note}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+      renderModule('sport-section', COROS_ICONS.sport, w.sport, w.dates, '', calHtml);
+
+      renderModule('status-section', COROS_ICONS.status, w.status, w.dates);
+    }
+
+    // Left Navigation & Mobile Bottom Tab Bar Scroll Spy
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const sections = Array.from(new Set(navLinks.map(a => document.getElementById(a.dataset.target)).filter(Boolean)));
+
+    function setActiveNav(id) {
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.target === id));
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length) setActiveNav(visible[0].target.id);
+    }, { rootMargin: '-18% 0px -60% 0px', threshold: [0.1, 0.4] });
+
+    sections.forEach(sec => observer.observe(sec));
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => setActiveNav(link.dataset.target));
+    });
+
+    // Toast & Modal helpers
+    const toastEl = document.getElementById('toast');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    const modalEl = document.getElementById('sync-modal');
+    function openSyncModal(eyebrow, title, steps, metaLines) {
+      document.getElementById('modal-eyebrow').textContent = eyebrow;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-desc').innerHTML = steps.map((st, idx) => `
+        <div class="modal-step">
+          <span class="modal-step-num">${idx + 1}</span>
+          <div><strong>${st.title}</strong><span>${st.text}</span></div>
+        </div>
+      `).join('');
+      document.getElementById('modal-meta').innerHTML = metaLines.map(l => `<div>${l}</div>`).join('');
+      modalEl.classList.add('open');
+    }
+
+    document.getElementById('modal-close-btn').addEventListener('click', () => modalEl.classList.remove('open'));
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) modalEl.classList.remove('open');
+    });
+    document.getElementById('modal-copy-btn').addEventListener('click', async () => {
+      const cmd = '1';
+      try {
+        await navigator.clipboard.writeText(cmd);
+        showToast('已复制快捷指令「1」，发给 Antigravity 即可刷新');
+      } catch {
+        showToast('请在 Antigravity 中发送：1');
+      }
+    });
+
+    // COROS Logo Live Refresh Button (hot-reloads data.js & checks watch sync status)
+    const refreshBtn = document.getElementById('coros-refresh-btn');
+    refreshBtn.addEventListener('click', () => {
+      if (refreshBtn.classList.contains('loading')) return;
+      refreshBtn.classList.add('loading');
+
+      const prevUpdatedAt = currentUpdatedAt;
+      const script = document.createElement('script');
+      script.src = `./data.js?t=${Date.now()}`;
+      script.onload = () => {
+        script.remove();
+        setTimeout(() => {
+          refreshBtn.classList.remove('loading');
+          initDashboard(0);
+
+          const latestData = window.COROS_DASHBOARD_DATA;
+          const latestWeek = latestData.weeks[0];
+          const meta = latestWeek.syncMeta || {};
+          const hasNewUpdate = latestData.updatedAt !== prevUpdatedAt;
+
+          if (!meta.watchSyncedToday && meta.missingTodayFields && meta.missingTodayFields.length > 0) {
+            openSyncModal(
+              '手表未同步提醒',
+              '未检测到手表最新同步数据',
+              [
+                { title: '先同步手表到手机', text: '打开手机 COROS App，确认手表已连接并下拉完成同步。' },
+                { title: '扣 1 立刻刷新', text: '在 Antigravity 或微信个人管家直接扣「1」即可马上更新（否则将在下一个整点自动静默刷新）。' }
+              ],
+              [
+                `上一次刷新时间：${latestData.updatedAt}`,
+                `数据截止日期：${meta.latestDate || '今日'}`,
+                `缺失数据项：${meta.missingTodayFields.join('、')}`
+              ]
+            );
+          } else if (!hasNewUpdate) {
+            openSyncModal(
+              '暂无更新记录',
+              '当前已是最近一次拉取的数据',
+              [
+                { title: '如刚同步完手表', text: '在 Antigravity 或微信个人管家直接扣「1」即可立刻拉取云端最新数据。' },
+                { title: '拉取完成后重载', text: '再次点击右下角 COROS 图标，页面会自动无刷新更新（或等待下一个整点自动刷新）。' }
+              ],
+              [
+                `上一次刷新时间：${latestData.updatedAt}`,
+                `当前数据周期：${latestWeek.label}`
+              ]
+            );
+          } else {
+            showToast(`已刷新至最新数据（${latestData.updatedAt}）`);
+          }
+        }, 380);
+      };
+      script.onerror = () => {
+        script.remove();
+        refreshBtn.classList.remove('loading');
+        openSyncModal(
+          '读取失败',
+          '无法读取本地数据文件',
+          [
+            { title: '检查本地文件', text: '确认 data.js 位于 coros-dashboard 同级目录中。' },
+            { title: '重新刷新页面', text: '按 Cmd+R 刷新整个浏览器标签页后再试。' }
+          ],
+          [`数据路径：./data.js`]
+        );
+      };
+      document.body.appendChild(script);
+    });
+
+    initDashboard(0);
+
+    // Register PWA Service Worker when served via HTTP/HTTPS (skipped cleanly on file://)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
