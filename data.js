@@ -1,10 +1,10 @@
 window.COROS_DASHBOARD_DATA = {
-  updatedAt: "2026-11-29 19:52",
+  updatedAt: "2026-11-29 20:26",
   refreshLog: {
     dataCutoff: "2026-11-29",
     scheduleLabel: "每小时整点自动刷新",
-    coros: { time: "19:52", status: "success", text: "高驰 19:52 已刷新" },
-    xunji: { time: "19:52", status: "success", text: "训记 19:52 已刷新" }
+    coros: { time: "20:26", status: "success", text: "高驰 20:26 已刷新" },
+    xunji: { time: "20:26", status: "success", text: "训记 20:26 已刷新" }
   },
   weeks: [
     {
@@ -19,11 +19,11 @@ window.COROS_DASHBOARD_DATA = {
       statusLevel: "warning",
       statusBadge: "运动回升 · 睡眠偏弱 · 今日压力偏高",
       summary: {
-        updatedAt: "11-29 19:52 · Mac",
+        updatedAt: "11-29 20:26 · Mac",
         verdictLines: [
           { label: "最近睡眠", text: "偏弱且较上周略有下滑——主睡眠均长 4h 28m（-21m），凌晨 1–4 点入睡导致两晚 REM 归零。" },
           { label: "最近锻炼", text: "显著好转——完成 2 次 1 小时室内爬坡，周总负荷 180（较上周 +68%），心率稳在有氧区。" },
-          { label: "整体状态", text: "体能满电但压力冲高——今日恢复度 100%、周中静息心率降至 66 bpm，但今日压力升至 69。" },
+          { label: "整体状态", text: "体能满电但压力冲高——今日恢复度 100%、周中静息心率降至 66 bpm，但今日压力升至 70。" },
           {
             label: "关键建议",
             items: [
@@ -57,7 +57,7 @@ window.COROS_DASHBOARD_DATA = {
       dates: ["11/23", "11/24", "11/25", "11/26", "11/27", "11/28", "11/29"],
       sleep: {
         title: "睡眠评估",
-        updatedAt: "11-29 19:52 · Mac",
+        updatedAt: "11-29 20:26 · Mac",
         subtitle: "总睡眠与深睡时长走势 · 按醒来日归属",
         wowBadge: { text: "本周晚睡拖累时长与 REM → 下周前移至 00:30 前入睡", tone: "danger" },
         takeaways: [
@@ -112,7 +112,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       sport: {
         title: "运动表现",
-        updatedAt: "11-29 19:52 · Mac",
+        updatedAt: "11-29 20:26 · Mac",
         subtitle: "7 天训练日历 · 体重 BMI · 力量与负荷",
         wowBadge: { text: "本周消耗 1,617 kcal + 力量 10.4 吨 → 下周凑够一周 3 练", tone: "good" },
         takeaways: [
@@ -175,12 +175,12 @@ window.COROS_DASHBOARD_DATA = {
       },
       status: {
         title: "综合状态",
-        updatedAt: "11-29 19:52 · Mac",
+        updatedAt: "11-29 20:26 · Mac",
         subtitle: "日间压力与静息心率走势 · 体能基线",
-        wowBadge: { text: "体能满电但今日压力冲至 69 → 先轻松有氧泄压再早睡", tone: "warning" },
+        wowBadge: { text: "体能满电但今日压力冲至 70 → 先轻松有氧泄压再早睡", tone: "warning" },
         takeaways: [
           "恢复底子：今日恢复度 100%、周中静息心率降至 66 bpm，体能满电。",
-          "压力波动：昨日压力刚回落至 36，今日骤升至 69，明显偏高。",
+          "压力波动：昨日压力刚回落至 36，今日骤升至 70，明显偏高。",
           "应对建议：高压日做 45 分钟轻松有氧或散步泄压，今晚早睡观察回落。"
         ],
         chart: {
@@ -188,11 +188,11 @@ window.COROS_DASHBOARD_DATA = {
             label: "日间平均压力",
             unit: "",
             color: "#F5C438",
-            values: [70, 62, 64, 54, 54, 36, 69],
+            values: [70, 62, 64, 54, 54, 36, 70],
             minY: 0,
             maxY: 90,
-            baseline: 58.4,
-            baselineLabel: "7天压力均值 58.4"
+            baseline: 58.6,
+            baselineLabel: "7天压力均值 58.6"
           },
           secondary: {
             label: "静息心率 (bpm)",
@@ -209,18 +209,18 @@ window.COROS_DASHBOARD_DATA = {
             "压力 54 · 静息心率 69 bpm（开始回落）",
             "压力 54 · 静息心率无记录",
             "压力 36（本周最低）· 静息心率 66 bpm（本周最低）",
-            "压力 69（偏高）· 恢复度 100% · 静息心率无记录"
+            "压力 70（偏高）· 恢复度 100% · 静息心率无记录"
           ]
         },
         metrics: [
           { label: "当前恢复度", value: "100%", delta: "Fresh · 完全恢复 0h", tone: "good", ref: "近30天长期负荷 CTL 38–40" },
           { label: "平均静息心率", value: "69.3 bpm", delta: "较上周 68.1 (+1.2)", tone: "neutral", ref: "近30天均 67.7 bpm (+1.6)" },
-          { label: "日均压力指数", value: "58.4", delta: "较上周 59.4 (-1.0)", tone: "warning", ref: "近30天均 56.4 (+2.0)" },
+          { label: "日均压力指数", value: "58.6", delta: "较上周 59.4 (-0.8)", tone: "warning", ref: "近30天均 56.4 (+2.2)" },
           { label: "体能评估基线", value: "VO2max 44", delta: "跑力 73 · 阈值 5:15/km", tone: "neutral", ref: "半马 1:59:29 · 全马 4:14:21" }
         ],
         steps: {
           analysisLead: "身体已经完全歇过来了，但今天压力突然飙高，大概率不是练累的。",
-          analysisDetail: "今天恢复度 100%，静息心率周中也一路降到 66 bpm，说明没有练过头；反常的是压力大起大落——昨天刚降到 36，今天直接冲到 69（偏高），更像是生活工作或没睡好导致的。",
+          analysisDetail: "今天恢复度 100%，静息心率周中也一路降到 66 bpm，说明没有练过头；反常的是压力大起大落——昨天刚降到 36，今天直接冲到 70（偏高），更像是生活工作或没睡好导致的。",
           adviceLead: "今天别上高强度，去轻松动一动出出汗、把压力散掉就行。",
           adviceDetail: "做个 45 分钟轻松有氧（心率 135–145 bpm）或者散步拉伸最合适，今晚早点睡，明天看看压力能不能回落到 55 以下。"
         }
