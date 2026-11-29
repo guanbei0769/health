@@ -1,10 +1,10 @@
 window.COROS_DASHBOARD_DATA = {
-  updatedAt: "2026-11-29 18:38",
+  updatedAt: "2026-11-29 19:52",
   refreshLog: {
     dataCutoff: "2026-11-29",
     scheduleLabel: "每小时整点自动刷新",
-    coros: { time: "18:38", status: "success", text: "高驰 18:38 已刷新" },
-    xunji: { time: "18:37", status: "success", text: "训记 18:37 已刷新" }
+    coros: { time: "19:52", status: "success", text: "高驰 19:52 已刷新" },
+    xunji: { time: "19:52", status: "success", text: "训记 19:52 已刷新" }
   },
   weeks: [
     {
@@ -27,7 +27,7 @@ window.COROS_DASHBOARD_DATA = {
             label: "关键建议",
             items: [
               "睡眠作息：下周先把入睡前移到 00:30 前，拉回 7 小时完整主睡眠。",
-              "运动减脂：下周凑够一周 3 练，体重已三连降（71.05 kg），继续稳步下探。",
+              "运动减脂：下周凑够一周 3 练，体重已三连降（71.1 kg），继续稳步下探。",
               "压力管理：高压日优先 45 分钟轻松有氧或散步泄压，不上高强度间歇。"
             ]
           }
@@ -114,7 +114,7 @@ window.COROS_DASHBOARD_DATA = {
         wowBadge: { text: "本周消耗 1,617 kcal + 力量 10.4 吨 → 下周凑够一周 3 练", tone: "good" },
         takeaways: [
           "训练回升：本周 2 练消耗 1,617 kcal（+178%），力量累计 10.4 吨。",
-          "体重趋势：体重已三连降至 71.05 kg（较上周 -0.50 kg），稳步下探。",
+          "体重趋势：体重已三连降至 71.1 kg（较上周 -0.45 kg），稳步下探。",
           "下周重点：保持「力量 + 爬坡」节奏，把频次从 2 练加到一周 3 练。"
         ],
         calendar: [
@@ -131,7 +131,7 @@ window.COROS_DASHBOARD_DATA = {
             label: "体重 (kg)",
             unit: "kg",
             color: "#2CC5C5",
-            values: [null, null, 71.25, null, null, 71.15, 71.05],
+            values: [null, null, 71.25, null, null, 71.15, 71.1],
             minY: 69,
             maxY: 73
           },
@@ -139,7 +139,7 @@ window.COROS_DASHBOARD_DATA = {
             label: "BMI",
             unit: "",
             color: "#E62334",
-            values: [null, null, 27.15, null, null, 27.11, 27.07],
+            values: [null, null, 27.15, null, null, 27.11, 27.09],
             minY: 23.5,
             maxY: 28.0,
             baseline: 24.0,
@@ -152,11 +152,11 @@ window.COROS_DASHBOARD_DATA = {
             "当日无体重记录",
             "当日无体重记录",
             "体重 71.15 kg（较 11/25 -0.10 kg）· BMI 27.11",
-            "体重 71.05 kg（三连降 · 较上周 -0.50 kg）· BMI 27.07"
+            "体重 71.1 kg（三连降 · 较上周 -0.45 kg）· BMI 27.09"
           ]
         },
         metrics: [
-          { label: "当前体重", value: "71.05 kg", delta: "较上周 71.55 (-0.50 kg)", tone: "good", ref: "近30天均 71.36 (-0.31) · BMI 27.1" },
+          { label: "当前体重", value: "71.1 kg", delta: "较上周 71.55 (-0.45 kg)", tone: "good", ref: "近30天均 71.36 (-0.26) · BMI 27.1" },
           { label: "周总运动时长", value: "4h 04m", delta: "较上周 1h 12m (+240%)", tone: "good", ref: "有氧 2h 04m + 力量 2h 00m（已去重）" },
           { label: "本周消耗卡路里", value: "1,617 kcal", delta: "较上周 582 (+178%)", tone: "good", ref: "有氧 1,003 + 力量 614 kcal" },
           { label: "本周力量总负重", value: "10,398 kg", delta: "较上周 0 kg (新增 44 组)", tone: "good", ref: "11/24 6,282 kg · 11/27 4,116 kg" },
