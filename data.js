@@ -1,320 +1,715 @@
 window.COROS_DASHBOARD_DATA = {
-  updatedAt: "2026-12-02 17:20",
-  refreshLog: {
-    dataCutoff: "2026-12-02",
-    scheduleLabel: "手动/云端按需刷新",
-    coros: { time: "17:20", status: "success", text: "高驰 17:20 已刷新" },
-    xunji: { time: "17:20", status: "success", text: "训记 17:20 已刷新" }
+  "updatedAt": "2026-12-03 06:17",
+  "refreshLog": {
+    "dataCutoff": "2026-12-03",
+    "scheduleLabel": "手动/云端按需刷新",
+    "coros": {
+      "time": "06:17",
+      "status": "success",
+      "text": "高驰 06:17 云端已刷"
+    },
+    "xunji": {
+      "time": "06:17",
+      "status": "success",
+      "text": "训记 06:17 云端已刷"
+    }
   },
-  weeks: [
+  "weeks": [
     {
-      id: "2026-11-26_2026-12-02",
-      label: "2026.11.26 — 12.02（近 7 天）",
-      prevLabel: "2026.11.19 — 11.25",
-      syncMeta: {
-        latestDate: "2026-12-02",
-        watchSyncedToday: true,
-        missingTodayFields: []
+      "id": "2026-11-27_2026-12-03",
+      "label": "2026.11.27 — 12.03（近 7 天）",
+      "prevLabel": "2026.11.20 — 11.26",
+      "syncMeta": {
+        "latestDate": "2026-12-03",
+        "watchSyncedToday": true,
+        "missingTodayFields": []
       },
-      statusLevel: "good",
-      statusBadge: "体重破 70 · 满血 100% · 睡眠连续 3 天站稳高分",
-      summary: {
-        updatedAt: "12-02 17:20 · Mac",
-        verdictLines: [
-          { label: "最近睡眠", text: "稳步回暖——连续 3 天拿到 64–76 分，昨晚 00:57 入睡 + 今日午睡 1h 05m，总睡 6h 42m 拿下 68 分。" },
-          { label: "最近锻炼", text: "休整到位——近 7 天 3 练累计 2,186 kcal（+71%），体重正式跌破 70 大关来到 69.9 kg（较上周 -1.35 kg）。" },
-          { label: "整体状态", text: "满血待发——休整两天后恢复度回满 100%（Fresh），今日压力降到 46、静息心率 64 bpm，状态极佳。" },
+      "statusLevel": "good",
+      "statusBadge": "体重破 70 · 满血 100% · 睡眠连续 3 天站稳高分",
+      "summary": {
+        "updatedAt": "12-02 17:20 · Mac",
+        "verdictLines": [
           {
-            label: "关键建议",
-            items: [
+            "label": "最近睡眠",
+            "text": "稳步回暖——连续 3 天拿到 64–76 分，昨晚 00:57 入睡 + 今日午睡 1h 05m，总睡 6h 42m 拿下 68 分。"
+          },
+          {
+            "label": "最近锻炼",
+            "text": "休整到位——近 7 天 3 练累计 2,186 kcal（+71%），体重正式跌破 70 大关来到 69.9 kg（较上周 -1.35 kg）。"
+          },
+          {
+            "label": "整体状态",
+            "text": "满血待发——休整两天后恢复度回满 100%（Fresh），今日压力降到 46、静息心率 64 bpm，状态极佳。"
+          },
+          {
+            "label": "关键建议",
+            "items": [
               "重启训练：已连休两天且满血 100%，今晚或明天开练「力量 + 爬坡」保住 0.8+ 负荷比。",
               "睡眠深睡：总睡时长已稳住，继续守住 00:30 前入睡把深睡比例从 8.4% 拉回 12%+。",
               "巩固减脂：刚破 70 kg 大关（69.9 kg），这周稳住饮食和一周 3–4 练别反弹。"
             ]
           }
         ],
-        bullets: [
+        "bullets": [
           {
-            tag: "整体定调",
-            tone: "good",
-            lead: "体重正式破 70（69.9 kg），且休整两天后身体已 100% 满血。",
-            text: "前面一波高强度加这两天按计划休息效果直接兑现：体重较上周降了 1.35 kg，静息心率压到 64 bpm、今日压力仅 46，正好适合今晚或明天开启下一轮训练。"
+            "tag": "整体定调",
+            "tone": "good",
+            "lead": "体重正式破 70（69.9 kg），且休整两天后身体已 100% 满血。",
+            "text": "前面一波高强度加这两天按计划休息效果直接兑现：体重较上周降了 1.35 kg，静息心率压到 64 bpm、今日压力仅 46，正好适合今晚或明天开启下一轮训练。"
           },
           {
-            tag: "核心亮点",
-            tone: "good",
-            lead: "睡眠、压力、心率三条线同时变好，恢复底子明显比上周厚实。",
-            text: "近 3 天睡眠评分连续稳在 64–76 分，7 日均压大降 8.9 分到 52.7，平均静息心率降到 65.8 bpm（-3.9），说明身体已经完全消化完上周的训练量。"
+            "tag": "核心亮点",
+            "tone": "good",
+            "lead": "睡眠、压力、心率三条线同时变好，恢复底子明显比上周厚实。",
+            "text": "近 3 天睡眠评分连续稳在 64–76 分，7 日均压大降 8.9 分到 52.7，平均静息心率降到 65.8 bpm（-3.9），说明身体已经完全消化完上周的训练量。"
           }
         ],
-        kpis: [
-          { label: "7日平均主睡眠", value: "5h 19m", unit: "", delta: "较上周 +23m", tone: "good", sparkline: [4.53, 1.65, 5.78, null, 7.75, 6.08, 6.7], sparkColor: "#E62334" },
-          { label: "7日平均睡眠评分", value: "56.6", unit: "分", delta: "较上周 54.7 (+1.9)", tone: "good", sparkline: [24, null, 51, null, 76, 64, 68], sparkColor: "#E62334" },
-          { label: "7日运动时长", value: "5h 07m", unit: "", delta: "较上周 3h 07m (+64%)", tone: "good", sparkline: [0, 129, 0, 60, 118, 0, 0], sparkColor: "#E62334" },
-          { label: "7日运动卡路里", value: "2,186", unit: "kcal", delta: "较上周 1,279 (+71%)", tone: "good", sparkline: [0, 920, 0, 523, 743, 0, 0], sparkColor: "#E62334" }
+        "kpis": [
+          {
+            "label": "7日平均主睡眠",
+            "value": "5h 19m",
+            "unit": "",
+            "delta": "较上周 +23m",
+            "tone": "good",
+            "sparkline": [
+              4.53,
+              1.65,
+              5.78,
+              null,
+              7.75,
+              6.08,
+              6.7
+            ],
+            "sparkColor": "#E62334"
+          },
+          {
+            "label": "7日平均睡眠评分",
+            "value": "56.6",
+            "unit": "分",
+            "delta": "较上周 54.7 (+1.9)",
+            "tone": "good",
+            "sparkline": [
+              24,
+              null,
+              51,
+              null,
+              76,
+              64,
+              68
+            ],
+            "sparkColor": "#E62334"
+          },
+          {
+            "label": "7日运动时长",
+            "value": "5h 05m",
+            "unit": "",
+            "delta": "较上周 3h 07m (+64%)",
+            "tone": "good",
+            "sparkline": [
+              124,
+              0,
+              60,
+              120,
+              0,
+              0,
+              0
+            ],
+            "sparkColor": "#E62334"
+          },
+          {
+            "label": "7日运动卡路里",
+            "value": "2,186",
+            "unit": "kcal",
+            "delta": "较上周 1,279 (+71%)",
+            "tone": "good",
+            "sparkline": [
+              920,
+              0,
+              523,
+              743,
+              0,
+              0,
+              0
+            ],
+            "sparkColor": "#E62334"
+          }
         ]
       },
-      dates: ["11/26", "11/27", "11/28", "11/29", "11/30", "12/01", "12/02"],
-      sleep: {
-        title: "睡眠评估",
-        updatedAt: "12-02 17:20 · Mac",
-        subtitle: "总睡眠与深睡时长走势 · 按醒来日归属",
-        wowBadge: { text: "连续 3 天站稳 64–76 分高分 → 再把深睡占比拉回 12%+", tone: "good" },
-        takeaways: [
+      "dates": [
+        "11/27",
+        "11/28",
+        "11/29",
+        "11/30",
+        "12/01",
+        "12/02",
+        "12/03"
+      ],
+      "sleep": {
+        "title": "睡眠评估",
+        "updatedAt": "12-02 17:20 · Mac",
+        "subtitle": "总睡眠与深睡时长走势 · 按醒来日归属",
+        "wowBadge": {
+          "text": "连续 3 天站稳 64–76 分高分 → 再把深睡占比拉回 12%+",
+          "tone": "good"
+        },
+        "takeaways": [
           "三连高分：11/30 至 12/02 连续拿下 76、64、68 分，7 日均分升至 56.6。",
           "今日表现：昨晚 00:57 入睡零长醒，加午睡 1h 05m 总睡 6h 42m 拿 68 分。",
           "唯一短板：本周平均深睡仅 8.4%（-3.1%），把入睡再提前半小时最见效。"
         ],
-        chart: {
-          primary: {
-            label: "总睡眠时长 (h)",
-            unit: "h",
-            color: "#6C7BFF",
-            values: [4.53, 1.65, 5.78, null, 7.75, 6.08, 6.7],
-            minY: 0,
-            maxY: 8.5,
-            ignorePeakValleyIndices: [1]
+        "chart": {
+          "primary": {
+            "label": "总睡眠时长 (h)",
+            "unit": "h",
+            "color": "#6C7BFF",
+            "values": [
+              1.65,
+              5.78,
+              null,
+              7.75,
+              6.08,
+              6.7,
+              null
+            ],
+            "minY": 0,
+            "maxY": 8.5,
+            "ignorePeakValleyIndices": [
+              1
+            ]
           },
-          secondary: {
-            label: "深度睡眠时长 (h)",
-            unit: "h",
-            color: "#2CC5C5",
-            values: [0.25, null, 0.72, null, 0.61, 0.48, 0.61],
-            minY: 0,
-            maxY: 2.0,
-            baseline: 1.0,
-            baselineLabel: "深睡参考 1.0h"
+          "secondary": {
+            "label": "深度睡眠时长 (h)",
+            "unit": "h",
+            "color": "#2CC5C5",
+            "values": [
+              null,
+              0.72,
+              null,
+              0.61,
+              0.48,
+              0.61,
+              null
+            ],
+            "minY": 0,
+            "maxY": 2,
+            "baseline": 1,
+            "baselineLabel": "深睡参考 1.0h"
           },
-          details: [
-            "评分 24 · 主睡 2h36m (04:49–08:27) + 小睡 1h56m · 深睡 7% / REM 0% / 清醒 28%",
+          "details": [
             "仅记录早晨小睡 1h39m (06:54–08:58)，无主睡眠",
             "评分 51 · 主睡 5h47m (01:07–08:20) · 深睡 10% / REM 6% / 清醒 1h26m",
             "夜间未佩戴手表，无睡眠记录",
             "评分 76（近30天最高）· 主睡 6h29m (00:32–07:22) + 午睡 1h16m · 深睡 9% / REM 33%",
             "评分 64 · 主睡 6h05m (01:48–09:45) · 深睡 6% / REM 14% / 清醒 1h52m",
-            "评分 68 · 主睡 5h37m (00:57–07:03) + 午睡 1h05m · 深睡 10% / REM 8% / 零长醒"
+            "评分 68 · 主睡 5h37m (00:57–07:03) + 午睡 1h05m · 深睡 10% / REM 8% / 零长醒",
+            "等待 Mac 同步最新数据"
           ]
         },
-        metrics: [
-          { label: "平均睡眠评分", value: "56.6 分", delta: "较上周 54.7 (+1.9)", tone: "good", ref: "近30天均 53.3 (+3.3)" },
-          { label: "平均深睡比例", value: "8.4%", delta: "较上周 11.5% (-3.1%)", tone: "danger", ref: "近30天均 10.4% (-2.0%)" },
-          { label: "平均 REM 比例", value: "12.2%", delta: "较上周 10.7% (+1.5%)", tone: "good", ref: "近30天均 10.7% (+1.5%)" },
-          { label: "平均主睡眠时长", value: "5h 19m", delta: "较上周 4h 56m (+23m)", tone: "good", ref: "近30天均 5h 20m (-1m)" },
-          { label: "平均入睡时间", value: "01:51", delta: "较上周 01:57 (早 6m)", tone: "good", ref: "近30天均 01:50 (晚 1m)" },
-          { label: "平均起床时间", value: "08:11", delta: "较上周 07:17 (晚 54m)", tone: "neutral", ref: "近30天均 07:52 (晚 19m)" }
+        "metrics": [
+          {
+            "label": "平均睡眠评分",
+            "value": "56.6 分",
+            "delta": "较上周 54.7 (+1.9)",
+            "tone": "good",
+            "ref": "近30天均 53.3 (+3.3)"
+          },
+          {
+            "label": "平均深睡比例",
+            "value": "8.4%",
+            "delta": "较上周 11.5% (-3.1%)",
+            "tone": "danger",
+            "ref": "近30天均 10.4% (-2.0%)"
+          },
+          {
+            "label": "平均 REM 比例",
+            "value": "12.2%",
+            "delta": "较上周 10.7% (+1.5%)",
+            "tone": "good",
+            "ref": "近30天均 10.7% (+1.5%)"
+          },
+          {
+            "label": "平均主睡眠时长",
+            "value": "5h 19m",
+            "delta": "较上周 4h 56m (+23m)",
+            "tone": "good",
+            "ref": "近30天均 5h 20m (-1m)"
+          },
+          {
+            "label": "平均入睡时间",
+            "value": "01:51",
+            "delta": "较上周 01:57 (早 6m)",
+            "tone": "good",
+            "ref": "近30天均 01:50 (晚 1m)"
+          },
+          {
+            "label": "平均起床时间",
+            "value": "08:11",
+            "delta": "较上周 07:17 (晚 54m)",
+            "tone": "neutral",
+            "ref": "近30天均 07:52 (晚 19m)"
+          }
         ],
-        steps: {
-          analysisLead: "近三天睡眠彻底走出低谷，连续站稳 64–76 分，但深睡占比还偏低。",
-          analysisDetail: "甩开上周四凌晨 4:49 熬夜的拖累后，11/30 到今天连续 3 天主睡眠都在 5.5–6.5 小时，今天零长醒加上 1 小时午睡拿到 68 分；唯一偏弱的是深睡占比均值只有 8.4%（单日深睡都在 0.5–0.7h，离 1h 还有距离）。",
-          adviceLead: "把入睡从 01:00–01:48 往前挪半小时到 00:30 前，深睡就会明显往上走。",
-          adviceDetail: "睡前 1 小时少刷手机、尽量别在凌晨 1 点半以后才睡（比如 12/01 凌晨 1:48 睡导致深睡只剩 6%），稳住 00:30 前入睡就能把深睡拉回 12%–15%。"
+        "steps": {
+          "analysisLead": "近三天睡眠彻底走出低谷，连续站稳 64–76 分，但深睡占比还偏低。",
+          "analysisDetail": "甩开上周四凌晨 4:49 熬夜的拖累后，11/30 到今天连续 3 天主睡眠都在 5.5–6.5 小时，今天零长醒加上 1 小时午睡拿到 68 分；唯一偏弱的是深睡占比均值只有 8.4%（单日深睡都在 0.5–0.7h，离 1h 还有距离）。",
+          "adviceLead": "把入睡从 01:00–01:48 往前挪半小时到 00:30 前，深睡就会明显往上走。",
+          "adviceDetail": "睡前 1 小时少刷手机、尽量别在凌晨 1 点半以后才睡（比如 12/01 凌晨 1:48 睡导致深睡只剩 6%），稳住 00:30 前入睡就能把深睡拉回 12%–15%。"
         }
       },
-      sport: {
-        title: "运动表现",
-        updatedAt: "12-02 17:20 · Mac",
-        subtitle: "7 天训练日历 · 体重 BMI · 力量与负荷",
-        wowBadge: { text: "体重正式破 70（69.9 kg）· 已连休两天 → 今晚或明天开练", tone: "good" },
-        takeaways: [
-          "体重破关：今日最新体重 69.9 kg（BMI 26.6），较上周大降 1.35 kg 跌破 70。",
-          "周量扎实：近 7 天 3 练累计 2,186 kcal（+71%）、力量 10.8 吨、负荷 262 TL。",
-          "开练时机：已休整两天，负荷比回落到 0.72，今晚或明天开练刚好接上节奏。"
+      "sport": {
+        "title": "运动表现",
+        "updatedAt": "12-03 06:17 · 云端全量",
+        "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
+        "wowBadge": {
+          "text": "近 7 天 3 练消耗 2,186 kcal + 负荷 262 TL → 稳住一周 3 练",
+          "tone": "good"
+        },
+        "takeaways": [
+          "训练进度：近 7 天共 3 练，累计消耗 2,186 kcal、力量 10.8 吨。",
+          "负荷体重：周负荷 262 TL（负荷比 0.64），当前体重 69.9 kg。",
+          "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
         ],
-        calendar: [
-          { date: "11/26", weekday: "周四", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/27", weekday: "周五", active: true, label: "力量 + 爬坡", calories: 920, note: "爬坡 502 + 力量 418 kcal · 4,116 kg" },
-          { date: "11/28", weekday: "周六", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/29", weekday: "周日", active: true, label: "室内爬坡", calories: 523, note: "1h 00m · 均心率 142 · 负荷 84" },
-          { date: "11/30", weekday: "周一", active: true, label: "力量 + 爬坡", calories: 743, note: "爬坡 531 + 力量 212 kcal · 6,722 kg" },
-          { date: "12/01", weekday: "周二", active: false, label: "休息", calories: 0, note: "练后主动休整" },
-          { date: "12/02", weekday: "周三", active: false, label: "待训练", calories: 0, note: "截至 17:20 暂未训练" }
+        "calendar": [
+          {
+            "date": "11/27",
+            "weekday": "周五",
+            "active": true,
+            "label": "力量 + 爬坡",
+            "calories": 920,
+            "note": "爬坡 502 + 力量 418 kcal · 4,116 kg"
+          },
+          {
+            "date": "11/28",
+            "weekday": "周六",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/29",
+            "weekday": "周日",
+            "active": true,
+            "label": "室内爬坡",
+            "calories": 523,
+            "note": "1h 00m · 均心率 142 · 负荷 84"
+          },
+          {
+            "date": "11/30",
+            "weekday": "周一",
+            "active": true,
+            "label": "力量 + 爬坡",
+            "calories": 743,
+            "note": "爬坡 531 + 力量 212 kcal · 6,722 kg"
+          },
+          {
+            "date": "12/01",
+            "weekday": "周二",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/02",
+            "weekday": "周三",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/03",
+            "weekday": "周四",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          }
         ],
-        chart: {
-          primary: {
-            label: "体重 (kg)",
-            unit: "kg",
-            color: "#2CC5C5",
-            values: [null, null, 71.15, 71.1, null, null, 69.9],
-            minY: 68.5,
-            maxY: 72.5
+        "chart": {
+          "primary": {
+            "label": "体重 (kg)",
+            "unit": "kg",
+            "color": "#2CC5C5",
+            "values": [
+              null,
+              71.15,
+              71.1,
+              null,
+              69.9,
+              69.9,
+              null
+            ],
+            "minY": 68.5,
+            "maxY": 72.5
           },
-          secondary: {
-            label: "BMI",
-            unit: "",
-            color: "#E62334",
-            values: [null, null, 27.11, 27.09, null, null, 26.63],
-            minY: 23.5,
-            maxY: 28.0,
-            baseline: 24.0,
-            baselineLabel: "正常上限 BMI 24.0 (63.0kg)"
+          "secondary": {
+            "label": "BMI",
+            "unit": "",
+            "color": "#E62334",
+            "values": [
+              null,
+              27.11,
+              27.09,
+              null,
+              26.63,
+              26.63,
+              null
+            ],
+            "minY": 23.5,
+            "maxY": 28,
+            "baseline": 24,
+            "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
           },
-          details: [
-            "当日无体重记录（11/25 体重 71.25 kg）",
+          "details": [
             "当日无体重记录",
-            "体重 71.15 kg（较 11/25 -0.10 kg）· BMI 27.11",
-            "体重 71.1 kg（较上周 -0.45 kg）· BMI 27.09",
+            "体重 71.15 kg · BMI 27.11",
+            "体重 71.1 kg · BMI 27.09",
             "当日无体重记录",
-            "当日无体重记录",
-            "体重 69.9 kg（跌破 70 大关 · 较上周 -1.35 kg）· BMI 26.63"
+            "体重 69.9 kg · BMI 26.63",
+            "体重 69.9 kg · BMI 26.63",
+            "当日无体重记录"
           ]
         },
-        metrics: [
-          { label: "当前体重", value: "69.9 kg", delta: "较上周 71.25 (-1.35 kg)", tone: "good", ref: "近30天均 70.99 (-1.09) · BMI 26.6" },
-          { label: "周总运动时长", value: "5h 07m", delta: "较上周 3h 07m (+64%)", tone: "good", ref: "有氧 3h 03m + 力量 2h 04m（已去重）" },
-          { label: "本周消耗卡路里", value: "2,186 kcal", delta: "较上周 1,279 (+71%)", tone: "good", ref: "有氧 1,556 + 力量 630 kcal" },
-          { label: "本周力量总负重", value: "10,838 kg", delta: "较上周 6,282 (+73%)", tone: "good", ref: "近 7 天 2 次力量共 45 组" },
-          { label: "周总训练负荷", value: "262 TL", delta: "较上周 198 TL (+32%)", tone: "good", ref: "近30天周均 144 TL (+82%)" },
-          { label: "当前负荷比", value: "0.72", delta: "较 11/30 0.95 (-0.23)", tone: "neutral", ref: "Performance 满血态 · CTL 40" }
+        "metrics": [
+          {
+            "label": "当前体重",
+            "value": "69.9 kg",
+            "delta": "较上周 71.25 (-1.35 kg)",
+            "tone": "good",
+            "ref": "近30天均 70.99 (-1.09) · BMI 26.6"
+          },
+          {
+            "label": "周总运动时长",
+            "value": "5h 05m",
+            "delta": "较上周 3h 07m (+64%)",
+            "tone": "good",
+            "ref": "有氧 3h 05m + 力量 2h 00m（云端合并）"
+          },
+          {
+            "label": "本周消耗卡路里",
+            "value": "2,186 kcal",
+            "delta": "较上周 1,279 (+71%)",
+            "tone": "good",
+            "ref": "有氧 1,556 + 力量 630 kcal"
+          },
+          {
+            "label": "本周力量总负重",
+            "value": "10,838 kg",
+            "delta": "较上周 6,282 (+73%)",
+            "tone": "good",
+            "ref": "近 7 天 2 次力量共 45 组"
+          },
+          {
+            "label": "周总训练负荷",
+            "value": "262 TL",
+            "delta": "较上周 198 TL (+32%)",
+            "tone": "good",
+            "ref": "近30天周均 144 TL (+82%)"
+          },
+          {
+            "label": "当前负荷比",
+            "value": "0.64",
+            "delta": "较 11/30 0.95 (-0.23)",
+            "tone": "neutral",
+            "ref": "长期体能 CTL 39"
+          }
         ],
-        steps: {
-          analysisLead: "减脂正式迎来里程碑，体重一举跌破 70 kg，现在正好到了该重启下一练的节点。",
-          analysisDetail: "11/27–11/30 那波密集「力量 + 爬坡」的消耗已经彻底体现在体重上（从 71.15 → 71.1 → 69.9 kg 四连降，BMI 降至 26.6）。连休两天后短期负荷降到 29、负荷比 0.72（Performance 状态），长期体能 CTL 仍稳在 40。",
-          adviceLead: "今晚或明天安排一次「力量 + 45–60 分钟爬坡」，把负荷比拉回 0.85+ 黄金区。",
-          adviceDetail: "顺手打开一下「训记」App 让 69.9 kg 体重也同步过去；接下来继续保持隔天一练的节奏，12 月完全有机会把体重稳在 68–69 kg 区间。"
+        "steps": {
+          "analysisLead": "减脂正式迎来里程碑，体重一举跌破 70 kg，现在正好到了该重启下一练的节点。",
+          "analysisDetail": "11/27–11/30 那波密集「力量 + 爬坡」的消耗已经彻底体现在体重上（从 71.15 → 71.1 → 69.9 kg 四连降，BMI 降至 26.6）。连休两天后短期负荷降到 29、负荷比 0.72（Performance 状态），长期体能 CTL 仍稳在 40。",
+          "adviceLead": "今晚或明天安排一次「力量 + 45–60 分钟爬坡」，把负荷比拉回 0.85+ 黄金区。",
+          "adviceDetail": "顺手打开一下「训记」App 让 69.9 kg 体重也同步过去；接下来继续保持隔天一练的节奏，12 月完全有机会把体重稳在 68–69 kg 区间。"
         }
       },
-      status: {
-        title: "综合状态",
-        updatedAt: "12-02 17:20 · Mac",
-        subtitle: "日间压力与静息心率走势 · 体能基线",
-        wowBadge: { text: "恢复度 100% + 压力 46 + 心率 64 → 全指标满血，随时可开练", tone: "good" },
-        takeaways: [
+      "status": {
+        "title": "综合状态",
+        "updatedAt": "12-02 17:20 · Mac / 恢复度 06:17 云端",
+        "subtitle": "日间压力与静息心率走势 · 体能基线",
+        "wowBadge": {
+          "text": "恢复度 100% + 压力 46 + 心率 64 → 全指标满血，随时可开练",
+          "tone": "good"
+        },
+        "takeaways": [
           "满血恢复：当前恢复度 100%（Fresh），预计恢复 0h，身体完全没疲劳。",
           "压力大降：今日平均压力 46，7 日均值降至 52.7（较上周大降 8.9）。",
           "心率探底：今日静息心率 64 bpm，7 日均值降到 65.8 bpm（-3.9）。"
         ],
-        chart: {
-          primary: {
-            label: "日间平均压力",
-            unit: "",
-            color: "#F5C438",
-            values: [54, 54, 36, 71, 54, 54, 46],
-            minY: 0,
-            maxY: 90,
-            baseline: 52.7,
-            baselineLabel: "7天压力均值 52.7"
+        "chart": {
+          "primary": {
+            "label": "日间平均压力",
+            "unit": "",
+            "color": "#F5C438",
+            "values": [
+              54,
+              36,
+              71,
+              54,
+              54,
+              46,
+              null
+            ],
+            "minY": 0,
+            "maxY": 90,
+            "baseline": 52.7,
+            "baselineLabel": "7天压力均值 52.7"
           },
-          secondary: {
-            label: "静息心率 (bpm)",
-            unit: "bpm",
-            color: "#E62334",
-            values: [69, null, 66, null, 62, 68, 64],
-            minY: 58,
-            maxY: 76
+          "secondary": {
+            "label": "静息心率 (bpm)",
+            "unit": "bpm",
+            "color": "#E62334",
+            "values": [
+              null,
+              66,
+              null,
+              62,
+              68,
+              64,
+              null
+            ],
+            "minY": 58,
+            "maxY": 76
           },
-          details: [
-            "压力 54 · 静息心率 69 bpm",
+          "details": [
             "压力 54 · 静息心率无记录",
             "压力 36（本周最低）· 静息心率 66 bpm",
             "压力 71（偏高）· 晚间 1 小时爬坡泄压",
             "压力 54 · 静息心率 62 bpm（近月最低）",
             "压力 54 · 静息心率 68 bpm（练后休整日）",
-            "压力 46（放松偏低）· 静息心率 64 bpm · 恢复度 100%"
+            "压力 46（放松偏低）· 静息心率 64 bpm · 恢复度 100%",
+            "等待 Mac 同步最新数据"
           ]
         },
-        metrics: [
-          { label: "当前恢复度", value: "100%", delta: "Fresh · 完全恢复 0h", tone: "good", ref: "长期负荷 CTL 稳在 40" },
-          { label: "平均静息心率", value: "65.8 bpm", delta: "较上周 69.7 (-3.9)", tone: "good", ref: "近30天均 67.5 bpm (-1.7)" },
-          { label: "日均压力指数", value: "52.7", delta: "较上周 61.6 (-8.9)", tone: "good", ref: "近30天均 56.0 (-3.3)" },
-          { label: "体能评估基线", value: "VO2max 44", delta: "跑力 73 · 阈值 5:15/km", tone: "neutral", ref: "半马 1:59:29 · 全马 4:14:21" }
+        "metrics": [
+          {
+            "label": "当前恢复度",
+            "value": "100%",
+            "delta": "Fresh · 完全恢复 0h",
+            "tone": "good",
+            "ref": "长期负荷 CTL 39"
+          },
+          {
+            "label": "平均静息心率",
+            "value": "65.8 bpm",
+            "delta": "较上周 69.7 (-3.9)",
+            "tone": "good",
+            "ref": "近30天均 67.5 bpm (-1.7)"
+          },
+          {
+            "label": "日均压力指数",
+            "value": "52.7",
+            "delta": "较上周 61.6 (-8.9)",
+            "tone": "good",
+            "ref": "近30天均 56.0 (-3.3)"
+          },
+          {
+            "label": "体能评估基线",
+            "value": "VO2max 44",
+            "delta": "跑力 73 · 阈值 5:15/km",
+            "tone": "neutral",
+            "ref": "半马 1:59:29 · 全马 4:14:21"
+          }
         ],
-        steps: {
-          analysisLead: "恢复度、静息心率、日间压力三项全绿，是最近一个月身体最轻松满电的一天。",
-          analysisDetail: "11/30 大练后休整了两天，今天恢复度直接回满 100%（Fresh），静息心率从昨天 68 回落到 64 bpm，全天压力更是降到了 46（7 日均值比上周直降 8.9），疲劳已经彻底清零。",
-          adviceLead: "趁现在满电状态直接上高质量训练，别让体能白白掉下去。",
-          adviceDetail: "今晚或明天开练，练完继续保持 00:30 前睡，就能把「高强度训练 + 快速满血恢复」的良性循环彻底滚起来。"
+        "steps": {
+          "analysisLead": "恢复度、静息心率、日间压力三项全绿，是最近一个月身体最轻松满电的一天。",
+          "analysisDetail": "11/30 大练后休整了两天，今天恢复度直接回满 100%（Fresh），静息心率从昨天 68 回落到 64 bpm，全天压力更是降到了 46（7 日均值比上周直降 8.9），疲劳已经彻底清零。",
+          "adviceLead": "趁现在满电状态直接上高质量训练，别让体能白白掉下去。",
+          "adviceDetail": "今晚或明天开练，练完继续保持 00:30 前睡，就能把「高强度训练 + 快速满血恢复」的良性循环彻底滚起来。"
         }
       },
-      advice: {
-        training: [
+      "advice": {
+        "training": [
           "已连休两天且恢复度满格 100%，今晚或明天安排一次「力量 + 爬坡」，把负荷比从 0.72 拉回 0.85+ 黄金区。",
           "体重刚刚跌破 70 大关（69.9 kg），本周保持隔天一练的节奏最容易巩固减脂战果。"
         ],
-        recovery: [
+        "recovery": [
           "近 3 天睡眠评分已连续站稳 64–76 分，接下来把入睡从 01:00–01:48 前移到 00:30 前，拉高深睡占比。",
           "顺手打开一下训记 App，让最新 69.9 kg 体重同步到训记端保持两端一致。"
         ]
       }
     },
     {
-      id: "2026-11-24_2026-11-30",
-      label: "2026.11.24 — 11.30（近 7 天）",
-      prevLabel: "2026.11.17 — 11.23",
-      syncMeta: {
-        latestDate: "2026-11-30",
-        watchSyncedToday: true,
-        missingTodayFields: []
+      "id": "2026-11-24_2026-11-30",
+      "label": "2026.11.24 — 11.30（近 7 天）",
+      "prevLabel": "2026.11.17 — 11.23",
+      "syncMeta": {
+        "latestDate": "2026-11-30",
+        "watchSyncedToday": true,
+        "missingTodayFields": []
       },
-      statusLevel: "good",
-      statusBadge: "火力全开 · 7 天 4 练 · 负荷比冲进 0.95 黄金区",
-      summary: {
-        updatedAt: "11-30 19:46 · Mac",
-        verdictLines: [
-          { label: "最近睡眠", text: "强势回升——昨晚 00:32 入睡 + 今日午睡 1h 16m，总睡 7h 45m 拿下 76 分（近 30 天最高）。" },
-          { label: "最近锻炼", text: "彻底起飞——今天再干一场「力量 6.7 吨 + 爬坡 531 kcal」，7 天 4 练累计 2,883 kcal（+395%）。" },
-          { label: "整体状态", text: "状态极佳——负荷比跃升至 0.95 黄金区、长期体能 CTL 涨到 42，今日压力 48、恢复度 82%。" },
+      "statusLevel": "good",
+      "statusBadge": "火力全开 · 7 天 4 练 · 负荷比冲进 0.95 黄金区",
+      "summary": {
+        "updatedAt": "11-30 19:46 · Mac",
+        "verdictLines": [
           {
-            label: "关键建议",
-            items: [
+            "label": "最近睡眠",
+            "text": "强势回升——昨晚 00:32 入睡 + 今日午睡 1h 16m，总睡 7h 45m 拿下 76 分（近 30 天最高）。"
+          },
+          {
+            "label": "最近锻炼",
+            "text": "彻底起飞——今天再干一场「力量 6.7 吨 + 爬坡 531 kcal」，7 天 4 练累计 2,883 kcal（+395%）。"
+          },
+          {
+            "label": "整体状态",
+            "text": "状态极佳——负荷比跃升至 0.95 黄金区、长期体能 CTL 涨到 42，今日压力 48、恢复度 82%。"
+          },
+          {
+            "label": "关键建议",
+            "items": [
               "恢复休整：连续两天高强度后，明天（周二）安排纯休息日，让恢复度回满 100%。",
               "睡眠作息：继续死守 00:30 前入睡，把 76 分的高质量睡眠稳成日常习惯。",
               "体重管理：近两天狂烧 1,266 kcal，明早空腹在体重小本称重验收减脂成果。"
             ]
           }
         ],
-        bullets: [
+        "bullets": [
           {
-            tag: "整体定调",
-            tone: "good",
-            lead: "这波状态直接拉满！7 天 4 练把长期体能 CTL 推到了 42。",
-            text: "今天「力量 6,722 kg + 爬坡 531 kcal」直接把负荷比顶进 0.95 黄金维持区，而且昨晚早睡 + 今天午睡把睡眠评分刷到了近 30 天最高的 76 分。"
+            "tag": "整体定调",
+            "tone": "good",
+            "lead": "这波状态直接拉满！7 天 4 练把长期体能 CTL 推到了 42。",
+            "text": "今天「力量 6,722 kg + 爬坡 531 kcal」直接把负荷比顶进 0.95 黄金维持区，而且昨晚早睡 + 今天午睡把睡眠评分刷到了近 30 天最高的 76 分。"
           },
           {
-            tag: "核心亮点",
-            tone: "good",
-            lead: "练得猛但没练垮，压力和心率都稳稳压在健康区间。",
-            text: "7 天总消耗飙到 2,883 kcal（较上周翻了近 4 倍）、力量累计 17.1 吨；即便刚练完 2 小时，今日压力也只有 48、静息心率 62 bpm，恢复底子非常扎实。"
+            "tag": "核心亮点",
+            "tone": "good",
+            "lead": "练得猛但没练垮，压力和心率都稳稳压在健康区间。",
+            "text": "7 天总消耗飙到 2,883 kcal（较上周翻了近 4 倍）、力量累计 17.1 吨；即便刚练完 2 小时，今日压力也只有 48、静息心率 62 bpm，恢复底子非常扎实。"
           }
         ],
-        kpis: [
-          { label: "7日平均主睡眠", value: "4h 52m", unit: "", delta: "较上周 +23m", tone: "good", sparkline: [6.68, 3.88, 4.53, 1.65, 5.78, null, 7.75], sparkColor: "#E62334" },
-          { label: "7日平均睡眠评分", value: "51.2", unit: "分", delta: "较上周 48.0 (+3.2)", tone: "good", sparkline: [68, 37, 24, null, 51, null, 76], sparkColor: "#E62334" },
-          { label: "7日运动时长", value: "7h 02m", unit: "", delta: "较上周 1h 12m (+486%)", tone: "good", sparkline: [115, 0, 0, 129, 0, 60, 118], sparkColor: "#E62334" },
-          { label: "7日运动卡路里", value: "2,883", unit: "kcal", delta: "较上周 582 (+395%)", tone: "good", sparkline: [697, 0, 0, 920, 0, 523, 743], sparkColor: "#E62334" }
+        "kpis": [
+          {
+            "label": "7日平均主睡眠",
+            "value": "4h 52m",
+            "unit": "",
+            "delta": "较上周 +23m",
+            "tone": "good",
+            "sparkline": [
+              6.68,
+              3.88,
+              4.53,
+              1.65,
+              5.78,
+              null,
+              7.75
+            ],
+            "sparkColor": "#E62334"
+          },
+          {
+            "label": "7日平均睡眠评分",
+            "value": "51.2",
+            "unit": "分",
+            "delta": "较上周 48.0 (+3.2)",
+            "tone": "good",
+            "sparkline": [
+              68,
+              37,
+              24,
+              null,
+              51,
+              null,
+              76
+            ],
+            "sparkColor": "#E62334"
+          },
+          {
+            "label": "7日运动时长",
+            "value": "7h 02m",
+            "unit": "",
+            "delta": "较上周 1h 12m (+486%)",
+            "tone": "good",
+            "sparkline": [
+              115,
+              0,
+              0,
+              129,
+              0,
+              60,
+              118
+            ],
+            "sparkColor": "#E62334"
+          },
+          {
+            "label": "7日运动卡路里",
+            "value": "2,883",
+            "unit": "kcal",
+            "delta": "较上周 582 (+395%)",
+            "tone": "good",
+            "sparkline": [
+              697,
+              0,
+              0,
+              920,
+              0,
+              523,
+              743
+            ],
+            "sparkColor": "#E62334"
+          }
         ]
       },
-      dates: ["11/24", "11/25", "11/26", "11/27", "11/28", "11/29", "11/30"],
-      sleep: {
-        title: "睡眠评估",
-        updatedAt: "11-30 19:46 · Mac",
-        subtitle: "总睡眠与深睡时长走势 · 按醒来日归属",
-        wowBadge: { text: "昨晚早睡 + 今日午睡冲至 76 分新高 → 继续守住 00:30 睡前线", tone: "good" },
-        takeaways: [
+      "dates": [
+        "11/24",
+        "11/25",
+        "11/26",
+        "11/27",
+        "11/28",
+        "11/29",
+        "11/30"
+      ],
+      "sleep": {
+        "title": "睡眠评估",
+        "updatedAt": "11-30 19:46 · Mac",
+        "subtitle": "总睡眠与深睡时长走势 · 按醒来日归属",
+        "wowBadge": {
+          "text": "昨晚早睡 + 今日午睡冲至 76 分新高 → 继续守住 00:30 睡前线",
+          "tone": "good"
+        },
+        "takeaways": [
           "整体反弹：近 7 天均分升至 51.2（+3.2），主睡眠均长 4h 52m（+23m）。",
           "今日高光：00:32 入睡 + 午睡 1h 16m，总睡 7h 45m 拿到近 30 天最高 76 分。",
           "下周重点：别让熬夜返潮，连续守住 00:30 前入睡把深睡占比拉回 15%。"
         ],
-        chart: {
-          primary: {
-            label: "总睡眠时长 (h)",
-            unit: "h",
-            color: "#6C7BFF",
-            values: [6.68, 3.88, 4.53, 1.65, 5.78, null, 7.75],
-            minY: 0,
-            maxY: 8.5,
-            ignorePeakValleyIndices: [3]
+        "chart": {
+          "primary": {
+            "label": "总睡眠时长 (h)",
+            "unit": "h",
+            "color": "#6C7BFF",
+            "values": [
+              6.68,
+              3.88,
+              4.53,
+              1.65,
+              5.78,
+              null,
+              7.75
+            ],
+            "minY": 0,
+            "maxY": 8.5,
+            "ignorePeakValleyIndices": [
+              3
+            ]
           },
-          secondary: {
-            label: "深度睡眠时长 (h)",
-            unit: "h",
-            color: "#2CC5C5",
-            values: [1.01, 0.35, 0.25, null, 0.72, null, 0.61],
-            minY: 0,
-            maxY: 2.0,
-            baseline: 1.0,
-            baselineLabel: "深睡参考 1.0h"
+          "secondary": {
+            "label": "深度睡眠时长 (h)",
+            "unit": "h",
+            "color": "#2CC5C5",
+            "values": [
+              1.01,
+              0.35,
+              0.25,
+              null,
+              0.72,
+              null,
+              0.61
+            ],
+            "minY": 0,
+            "maxY": 2,
+            "baseline": 1,
+            "baselineLabel": "深睡参考 1.0h"
           },
-          details: [
+          "details": [
             "评分 68 · 主睡 5h37m (01:46–07:41) + 小睡 1h04m · 深睡 17% / REM 14%",
             "评分 37 · 主睡 3h53m (02:29–06:50) · 深睡 8% / REM 0%",
             "评分 24 · 主睡 2h36m (04:49–08:27) + 小睡 1h56m · 深睡 7% / REM 0% / 清醒 28%",
@@ -324,60 +719,164 @@ window.COROS_DASHBOARD_DATA = {
             "评分 76（近30天最高）· 主睡 6h29m (00:32–07:22) + 午睡 1h16m · 深睡 9% / REM 33%"
           ]
         },
-        metrics: [
-          { label: "平均睡眠评分", value: "51.2 分", delta: "较上周 48.0 (+3.2)", tone: "good", ref: "近30天均 52.6 (-1.4)" },
-          { label: "平均深睡比例", value: "10.2%", delta: "较上周 9.8% (+0.4%)", tone: "good", ref: "近30天均 11.3% (-1.1%)" },
-          { label: "平均 REM 比例", value: "10.6%", delta: "较上周 9.3% (+1.3%)", tone: "good", ref: "近30天均 11.0% (-0.4%)" },
-          { label: "平均主睡眠时长", value: "4h 52m", delta: "较上周 4h 29m (+23m)", tone: "good", ref: "近30天均 5h 19m (-27m)" },
-          { label: "平均入睡时间", value: "02:09", delta: "较上周 02:28 (早 19m)", tone: "good", ref: "近30天均 01:48 (晚 21m)" },
-          { label: "平均起床时间", value: "07:44", delta: "较上周 07:40 (晚 4m)", tone: "neutral", ref: "近30天均 07:46 (早 2m)" }
+        "metrics": [
+          {
+            "label": "平均睡眠评分",
+            "value": "51.2 分",
+            "delta": "较上周 48.0 (+3.2)",
+            "tone": "good",
+            "ref": "近30天均 52.6 (-1.4)"
+          },
+          {
+            "label": "平均深睡比例",
+            "value": "10.2%",
+            "delta": "较上周 9.8% (+0.4%)",
+            "tone": "good",
+            "ref": "近30天均 11.3% (-1.1%)"
+          },
+          {
+            "label": "平均 REM 比例",
+            "value": "10.6%",
+            "delta": "较上周 9.3% (+1.3%)",
+            "tone": "good",
+            "ref": "近30天均 11.0% (-0.4%)"
+          },
+          {
+            "label": "平均主睡眠时长",
+            "value": "4h 52m",
+            "delta": "较上周 4h 29m (+23m)",
+            "tone": "good",
+            "ref": "近30天均 5h 19m (-27m)"
+          },
+          {
+            "label": "平均入睡时间",
+            "value": "02:09",
+            "delta": "较上周 02:28 (早 19m)",
+            "tone": "good",
+            "ref": "近30天均 01:48 (晚 21m)"
+          },
+          {
+            "label": "平均起床时间",
+            "value": "07:44",
+            "delta": "较上周 07:40 (晚 4m)",
+            "tone": "neutral",
+            "ref": "近30天均 07:46 (早 2m)"
+          }
         ],
-        steps: {
-          analysisLead: "昨晚早睡加上今天 1 小时午睡，直接把睡眠状态拉到近一个月巅峰。",
-          analysisDetail: "昨晚 00:32 入睡拿到 6h 29m 完整主睡眠（REM 33% 且零长醒），中午又补了 1h 16m 午睡，今日总睡 7h 45m、评分飙至 76 分（近 30 天最高），也给下午 2 小时高强度训练打足了底。",
-          adviceLead: "今晚刚练完高强度，继续守住 00:30 前入睡加速肌肉修复。",
-          adviceDetail: "连续早睡 3 晚左右，深睡比例就会自然回到 15% 以上，高负荷后的酸痛恢复也会快很多。"
+        "steps": {
+          "analysisLead": "昨晚早睡加上今天 1 小时午睡，直接把睡眠状态拉到近一个月巅峰。",
+          "analysisDetail": "昨晚 00:32 入睡拿到 6h 29m 完整主睡眠（REM 33% 且零长醒），中午又补了 1h 16m 午睡，今日总睡 7h 45m、评分飙至 76 分（近 30 天最高），也给下午 2 小时高强度训练打足了底。",
+          "adviceLead": "今晚刚练完高强度，继续守住 00:30 前入睡加速肌肉修复。",
+          "adviceDetail": "连续早睡 3 晚左右，深睡比例就会自然回到 15% 以上，高负荷后的酸痛恢复也会快很多。"
         }
       },
-      sport: {
-        title: "运动表现",
-        updatedAt: "11-30 19:46 · Mac",
-        subtitle: "7 天训练日历 · 体重 BMI · 力量与负荷",
-        wowBadge: { text: "7 天 4 练狂烧 2,883 kcal + 力量 17.1 吨 → 明天休息防过度", tone: "good" },
-        takeaways: [
+      "sport": {
+        "title": "运动表现",
+        "updatedAt": "11-30 19:46 · Mac",
+        "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
+        "wowBadge": {
+          "text": "7 天 4 练狂烧 2,883 kcal + 力量 17.1 吨 → 明天休息防过度",
+          "tone": "good"
+        },
+        "takeaways": [
           "连续开火：今天再练「力量 6.7 吨 + 爬坡 531 kcal」，7 天 4 练累计 2,883 kcal。",
           "负荷突破：周总负荷飙至 353 TL（+230%），负荷比 0.95 进黄金区、CTL 升至 42。",
           "下步节奏：已连续两天高负荷，明天安排纯休息日，明早空腹称重验收。"
         ],
-        calendar: [
-          { date: "11/24", weekday: "周二", active: true, label: "力量 + 爬坡", calories: 697, note: "爬坡 501 + 力量 196 kcal · 6,282 kg" },
-          { date: "11/25", weekday: "周三", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/26", weekday: "周四", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/27", weekday: "周五", active: true, label: "力量 + 爬坡", calories: 920, note: "爬坡 502 + 力量 418 kcal · 4,116 kg" },
-          { date: "11/28", weekday: "周六", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/29", weekday: "周日", active: true, label: "室内爬坡", calories: 523, note: "1h 00m · 均心率 142 · 负荷 84" },
-          { date: "11/30", weekday: "周一", active: true, label: "力量 + 爬坡", calories: 743, note: "爬坡 531 + 力量 212 kcal · 6,722 kg" }
+        "calendar": [
+          {
+            "date": "11/24",
+            "weekday": "周二",
+            "active": true,
+            "label": "力量 + 爬坡",
+            "calories": 697,
+            "note": "爬坡 501 + 力量 196 kcal · 6,282 kg"
+          },
+          {
+            "date": "11/25",
+            "weekday": "周三",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/26",
+            "weekday": "周四",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/27",
+            "weekday": "周五",
+            "active": true,
+            "label": "力量 + 爬坡",
+            "calories": 920,
+            "note": "爬坡 502 + 力量 418 kcal · 4,116 kg"
+          },
+          {
+            "date": "11/28",
+            "weekday": "周六",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/29",
+            "weekday": "周日",
+            "active": true,
+            "label": "室内爬坡",
+            "calories": 523,
+            "note": "1h 00m · 均心率 142 · 负荷 84"
+          },
+          {
+            "date": "11/30",
+            "weekday": "周一",
+            "active": true,
+            "label": "力量 + 爬坡",
+            "calories": 743,
+            "note": "爬坡 531 + 力量 212 kcal · 6,722 kg"
+          }
         ],
-        chart: {
-          primary: {
-            label: "体重 (kg)",
-            unit: "kg",
-            color: "#2CC5C5",
-            values: [null, 71.25, null, null, 71.15, 71.1, null],
-            minY: 69,
-            maxY: 73
+        "chart": {
+          "primary": {
+            "label": "体重 (kg)",
+            "unit": "kg",
+            "color": "#2CC5C5",
+            "values": [
+              null,
+              71.25,
+              null,
+              null,
+              71.15,
+              71.1,
+              null
+            ],
+            "minY": 69,
+            "maxY": 73
           },
-          secondary: {
-            label: "BMI",
-            unit: "",
-            color: "#E62334",
-            values: [null, 27.15, null, null, 27.11, 27.09, null],
-            minY: 23.5,
-            maxY: 28.0,
-            baseline: 24.0,
-            baselineLabel: "正常上限 BMI 24.0 (63.0kg)"
+          "secondary": {
+            "label": "BMI",
+            "unit": "",
+            "color": "#E62334",
+            "values": [
+              null,
+              27.15,
+              null,
+              null,
+              27.11,
+              27.09,
+              null
+            ],
+            "minY": 23.5,
+            "maxY": 28,
+            "baseline": 24,
+            "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
           },
-          details: [
+          "details": [
             "当日无体重记录（11/21 体重 71.55 kg）",
             "体重 71.25 kg（较 11/21 -0.30 kg）· BMI 27.15",
             "当日无体重记录",
@@ -387,51 +886,106 @@ window.COROS_DASHBOARD_DATA = {
             "今日暂未在体重小本记录"
           ]
         },
-        metrics: [
-          { label: "当前体重", value: "71.1 kg", delta: "较上周 71.55 (-0.45 kg)", tone: "good", ref: "近30天均 71.36 (-0.26) · BMI 27.1" },
-          { label: "周总运动时长", value: "7h 02m", delta: "较上周 1h 12m (+486%)", tone: "good", ref: "有氧 4h 04m + 力量 2h 58m（已去重）" },
-          { label: "本周消耗卡路里", value: "2,883 kcal", delta: "较上周 582 (+395%)", tone: "good", ref: "有氧 2,057 + 力量 826 kcal" },
-          { label: "本周力量总负重", value: "17,120 kg", delta: "较上周 0 kg (新增 65 组)", tone: "good", ref: "今日单次 6,722 kg 创本周新高" },
-          { label: "周总训练负荷", value: "353 TL", delta: "较上周 107 TL (+230%)", tone: "good", ref: "近30天周均 144 TL (+145%)" },
-          { label: "当前负荷比", value: "0.95", delta: "较上周日 0.28 (+0.67)", tone: "good", ref: "Maintaining 黄金区 · CTL 升至 42" }
+        "metrics": [
+          {
+            "label": "当前体重",
+            "value": "71.1 kg",
+            "delta": "较上周 71.55 (-0.45 kg)",
+            "tone": "good",
+            "ref": "近30天均 71.36 (-0.26) · BMI 27.1"
+          },
+          {
+            "label": "周总运动时长",
+            "value": "7h 02m",
+            "delta": "较上周 1h 12m (+486%)",
+            "tone": "good",
+            "ref": "有氧 4h 04m + 力量 2h 58m（已去重）"
+          },
+          {
+            "label": "本周消耗卡路里",
+            "value": "2,883 kcal",
+            "delta": "较上周 582 (+395%)",
+            "tone": "good",
+            "ref": "有氧 2,057 + 力量 826 kcal"
+          },
+          {
+            "label": "本周力量总负重",
+            "value": "17,120 kg",
+            "delta": "较上周 0 kg (新增 65 组)",
+            "tone": "good",
+            "ref": "今日单次 6,722 kg 创本周新高"
+          },
+          {
+            "label": "周总训练负荷",
+            "value": "353 TL",
+            "delta": "较上周 107 TL (+230%)",
+            "tone": "good",
+            "ref": "近30天周均 144 TL (+145%)"
+          },
+          {
+            "label": "当前负荷比",
+            "value": "0.95",
+            "delta": "较上周日 0.28 (+0.67)",
+            "tone": "good",
+            "ref": "Maintaining 黄金区 · CTL 升至 42"
+          }
         ],
-        steps: {
-          analysisLead: "今天这波背胸力量 + 1 小时爬坡直接把整周训练数据拉爆，长期体能正式往上涨了。",
-          analysisDetail: "今天训记推起 6,722 kg（本周单次最高）紧接着爬坡 1 小时再烧 531 kcal（负荷 89），把近 7 天总消耗推到 2,883 kcal、总负荷 353 TL，负荷比一举站上 0.95 黄金区间，长期体能 CTL 也终于从 38–40 区间突破到了 42。",
-          adviceLead: "连续两天背靠背高负荷后，明天务必休整一天别硬顶。",
-          adviceDetail: "周二纯休息 + 拉伸补蛋白质，周三/周四再开练最容易出超量恢复效果；明早空腹在体重小本记一次，大概率能看到新低。"
+        "steps": {
+          "analysisLead": "今天这波背胸力量 + 1 小时爬坡直接把整周训练数据拉爆，长期体能正式往上涨了。",
+          "analysisDetail": "今天训记推起 6,722 kg（本周单次最高）紧接着爬坡 1 小时再烧 531 kcal（负荷 89），把近 7 天总消耗推到 2,883 kcal、总负荷 353 TL，负荷比一举站上 0.95 黄金区间，长期体能 CTL 也终于从 38–40 区间突破到了 42。",
+          "adviceLead": "连续两天背靠背高负荷后，明天务必休整一天别硬顶。",
+          "adviceDetail": "周二纯休息 + 拉伸补蛋白质，周三/周四再开练最容易出超量恢复效果；明早空腹在体重小本记一次，大概率能看到新低。"
         }
       },
-      status: {
-        title: "综合状态",
-        updatedAt: "11-30 19:46 · Mac",
-        subtitle: "日间压力与静息心率走势 · 体能基线",
-        wowBadge: { text: "今日大练后恢复度 82% + 压力 48 → 明天休整 20h 回满电", tone: "good" },
-        takeaways: [
+      "status": {
+        "title": "综合状态",
+        "updatedAt": "11-30 19:46 · Mac",
+        "subtitle": "日间压力与静息心率走势 · 体能基线",
+        "wowBadge": {
+          "text": "今日大练后恢复度 82% + 压力 48 → 明天休整 20h 回满电",
+          "tone": "good"
+        },
+        "takeaways": [
           "练后恢复：连练两天后恢复度 82%（Normal），预计 20 小时完全回满。",
           "压力回落：今日平均压力 48（较昨日 71 大降），7 日均值降至 55.6（-6.0）。",
           "节奏建议：静息心率 62 bpm 底子极佳，今晚早睡 + 明天休息即可满血。"
         ],
-        chart: {
-          primary: {
-            label: "日间平均压力",
-            unit: "",
-            color: "#F5C438",
-            values: [62, 64, 54, 54, 36, 71, 48],
-            minY: 0,
-            maxY: 90,
-            baseline: 55.6,
-            baselineLabel: "7天压力均值 55.6"
+        "chart": {
+          "primary": {
+            "label": "日间平均压力",
+            "unit": "",
+            "color": "#F5C438",
+            "values": [
+              62,
+              64,
+              54,
+              54,
+              36,
+              71,
+              48
+            ],
+            "minY": 0,
+            "maxY": 90,
+            "baseline": 55.6,
+            "baselineLabel": "7天压力均值 55.6"
           },
-          secondary: {
-            label: "静息心率 (bpm)",
-            unit: "bpm",
-            color: "#E62334",
-            values: [71, 71, 69, null, 66, null, 62],
-            minY: 58,
-            maxY: 76
+          "secondary": {
+            "label": "静息心率 (bpm)",
+            "unit": "bpm",
+            "color": "#E62334",
+            "values": [
+              71,
+              71,
+              69,
+              null,
+              66,
+              null,
+              62
+            ],
+            "minY": 58,
+            "maxY": 76
           },
-          details: [
+          "details": [
             "压力 62 · 静息心率 71 bpm（本周最高）",
             "压力 64 · 静息心率 71 bpm（本周最高）",
             "压力 54 · 静息心率 69 bpm（开始回落）",
@@ -441,109 +995,236 @@ window.COROS_DASHBOARD_DATA = {
             "压力 48（正常偏低）· 静息心率 62 bpm（近月最低）· 恢复度 82%"
           ]
         },
-        metrics: [
-          { label: "当前恢复度", value: "82%", delta: "Normal · 完全恢复 20h", tone: "good", ref: "长期负荷 CTL 突破至 42" },
-          { label: "平均静息心率", value: "67.8 bpm", delta: "较上周 68.3 (-0.5)", tone: "good", ref: "近30天均 67.5 bpm (+0.3)" },
-          { label: "日均压力指数", value: "55.6", delta: "较上周 61.6 (-6.0)", tone: "good", ref: "近30天均 56.2 (-0.6)" },
-          { label: "体能评估基线", value: "VO2max 44", delta: "跑力 73 · 阈值 5:15/km", tone: "neutral", ref: "半马 1:59:29 · 全马 4:14:21" }
+        "metrics": [
+          {
+            "label": "当前恢复度",
+            "value": "82%",
+            "delta": "Normal · 完全恢复 20h",
+            "tone": "good",
+            "ref": "长期负荷 CTL 突破至 42"
+          },
+          {
+            "label": "平均静息心率",
+            "value": "67.8 bpm",
+            "delta": "较上周 68.3 (-0.5)",
+            "tone": "good",
+            "ref": "近30天均 67.5 bpm (+0.3)"
+          },
+          {
+            "label": "日均压力指数",
+            "value": "55.6",
+            "delta": "较上周 61.6 (-6.0)",
+            "tone": "good",
+            "ref": "近30天均 56.2 (-0.6)"
+          },
+          {
+            "label": "体能评估基线",
+            "value": "VO2max 44",
+            "delta": "跑力 73 · 阈值 5:15/km",
+            "tone": "neutral",
+            "ref": "半马 1:59:29 · 全马 4:14:21"
+          }
         ],
-        steps: {
-          analysisLead: "今天干了 2 小时高强度，但压力和心率表现都很稳，身体扛负荷的能力明显变强了。",
-          analysisDetail: "昨夜早睡让今早静息心率落到 62 bpm（近月最低），即使下午叠加了力量 6.7 吨 + 爬坡 1 小时，全天平均压力仍稳在 48（远低于昨天的 71），当前恢复度 82% 属于健康的正常疲劳区间。",
-          adviceLead: "高驰预计 20 小时完全恢复，今晚早睡 + 明天纯休息刚好满血。",
-          adviceDetail: "明天别加练，多喝水、正常吃够蛋白质，周三早上起来就能以 100% 恢复度迎接下一练。"
+        "steps": {
+          "analysisLead": "今天干了 2 小时高强度，但压力和心率表现都很稳，身体扛负荷的能力明显变强了。",
+          "analysisDetail": "昨夜早睡让今早静息心率落到 62 bpm（近月最低），即使下午叠加了力量 6.7 吨 + 爬坡 1 小时，全天平均压力仍稳在 48（远低于昨天的 71），当前恢复度 82% 属于健康的正常疲劳区间。",
+          "adviceLead": "高驰预计 20 小时完全恢复，今晚早睡 + 明天纯休息刚好满血。",
+          "adviceDetail": "明天别加练，多喝水、正常吃够蛋白质，周三早上起来就能以 100% 恢复度迎接下一练。"
         }
       },
-      advice: {
-        training: [
+      "advice": {
+        "training": [
           "已连续两天完成高负荷训练（负荷比 0.95、CTL 升至 42），明天（周二）安排纯休息日，周三或周四再开练。",
           "本周已领先节奏，后续保持隔天一练的稳定频率即可持续推动减脂与体能上涨。"
         ],
-        recovery: [
+        "recovery": [
           "今晚练后早睡（00:30 前），配合高驰 20 小时恢复窗口加速肌肉超量恢复。",
           "明早空腹在体重小本记一次体重，验收连续两天 1,266 kcal 高消耗后的体重变化。"
         ]
       }
     },
     {
-      id: "2026-11-23_2026-11-29",
-      label: "2026.11.23 — 11.29（近 7 天）",
-      prevLabel: "2026.11.16 — 11.22",
-      syncMeta: {
-        latestDate: "2026-11-29",
-        watchSyncedToday: true,
-        missingTodayFields: []
+      "id": "2026-11-23_2026-11-29",
+      "label": "2026.11.23 — 11.29（近 7 天）",
+      "prevLabel": "2026.11.16 — 11.22",
+      "syncMeta": {
+        "latestDate": "2026-11-29",
+        "watchSyncedToday": true,
+        "missingTodayFields": []
       },
-      statusLevel: "warning",
-      statusBadge: "运动回升 · 睡眠偏弱 · 今日压力偏高",
-      summary: {
-        updatedAt: "11-29 20:38 · Mac",
-        verdictLines: [
-          { label: "最近睡眠", text: "偏弱且较上周略有下滑——主睡眠均长 4h 28m（-21m），凌晨 1–4 点入睡导致两晚 REM 归零。" },
-          { label: "最近锻炼", text: "显著好转——完成 2 次 1 小时室内爬坡，周总负荷 180（较上周 +68%），心率稳在有氧区。" },
-          { label: "整体状态", text: "体能满电但压力冲高——今日恢复度 100%、周中静息心率降至 66 bpm，但今日压力升至 70。" },
+      "statusLevel": "warning",
+      "statusBadge": "运动回升 · 睡眠偏弱 · 今日压力偏高",
+      "summary": {
+        "updatedAt": "11-29 20:38 · Mac",
+        "verdictLines": [
           {
-            label: "关键建议",
-            items: [
+            "label": "最近睡眠",
+            "text": "偏弱且较上周略有下滑——主睡眠均长 4h 28m（-21m），凌晨 1–4 点入睡导致两晚 REM 归零。"
+          },
+          {
+            "label": "最近锻炼",
+            "text": "显著好转——完成 2 次 1 小时室内爬坡，周总负荷 180（较上周 +68%），心率稳在有氧区。"
+          },
+          {
+            "label": "整体状态",
+            "text": "体能满电但压力冲高——今日恢复度 100%、周中静息心率降至 66 bpm，但今日压力升至 70。"
+          },
+          {
+            "label": "关键建议",
+            "items": [
               "睡眠作息：下周先把入睡前移到 00:30 前，拉回 7 小时完整主睡眠。",
               "运动减脂：下周凑够一周 3 练，体重已三连降（71.1 kg），继续稳步下探。",
               "压力管理：高压日优先 45 分钟轻松有氧或散步泄压，不上高强度间歇。"
             ]
           }
         ],
-        bullets: [
+        "bullets": [
           {
-            tag: "整体定调",
-            tone: "neutral",
-            lead: "这周练得比上周好，但睡得还是太晚，今天压力也有点大。",
-            text: "运动时长比上周多了七成，体能正在往上走；但有 3 晚没完整记到睡眠，熬夜已经明显拖慢了恢复。"
+            "tag": "整体定调",
+            "tone": "neutral",
+            "lead": "这周练得比上周好，但睡得还是太晚，今天压力也有点大。",
+            "text": "运动时长比上周多了七成，体能正在往上走；但有 3 晚没完整记到睡眠，熬夜已经明显拖慢了恢复。"
           },
           {
-            tag: "核心亮点",
-            tone: "good",
-            lead: "两次爬坡练得很扎实，身体恢复底子也不错。",
-            text: "本周训练量涨了 68% 到 180；11/28 只要稍微睡好一点，HRV 就冲到 56 ms、静息心率降到 66 bpm、压力降到 36，说明身体缓得很快。"
+            "tag": "核心亮点",
+            "tone": "good",
+            "lead": "两次爬坡练得很扎实，身体恢复底子也不错。",
+            "text": "本周训练量涨了 68% 到 180；11/28 只要稍微睡好一点，HRV 就冲到 56 ms、静息心率降到 66 bpm、压力降到 36，说明身体缓得很快。"
           }
         ],
-        kpis: [
-          { label: "7日平均主睡眠", value: "4h 28m", unit: "", delta: "较上周 -21m", tone: "danger", sparkline: [0.37, 6.68, 3.88, 4.53, 1.65, 5.78, null], sparkColor: "#00A870" },
-          { label: "7日平均睡眠评分", value: "45.0", unit: "分", delta: "较上周 46.9 (-1.9)", tone: "danger", sparkline: [null, 68, 37, 24, null, 51, null], sparkColor: "#00A870" },
-          { label: "7日运动时长", value: "4h 04m", unit: "", delta: "较上周 1h 12m (+240%)", tone: "good", sparkline: [0, 115, 0, 0, 129, 0, 0], sparkColor: "#E62334" },
-          { label: "7日运动卡路里", value: "1,617", unit: "kcal", delta: "较上周 582 (+178%)", tone: "good", sparkline: [0, 697, 0, 0, 920, 0, 0], sparkColor: "#E62334" }
+        "kpis": [
+          {
+            "label": "7日平均主睡眠",
+            "value": "4h 28m",
+            "unit": "",
+            "delta": "较上周 -21m",
+            "tone": "danger",
+            "sparkline": [
+              0.37,
+              6.68,
+              3.88,
+              4.53,
+              1.65,
+              5.78,
+              null
+            ],
+            "sparkColor": "#00A870"
+          },
+          {
+            "label": "7日平均睡眠评分",
+            "value": "45.0",
+            "unit": "分",
+            "delta": "较上周 46.9 (-1.9)",
+            "tone": "danger",
+            "sparkline": [
+              null,
+              68,
+              37,
+              24,
+              null,
+              51,
+              null
+            ],
+            "sparkColor": "#00A870"
+          },
+          {
+            "label": "7日运动时长",
+            "value": "4h 04m",
+            "unit": "",
+            "delta": "较上周 1h 12m (+240%)",
+            "tone": "good",
+            "sparkline": [
+              0,
+              115,
+              0,
+              0,
+              129,
+              0,
+              0
+            ],
+            "sparkColor": "#E62334"
+          },
+          {
+            "label": "7日运动卡路里",
+            "value": "1,617",
+            "unit": "kcal",
+            "delta": "较上周 582 (+178%)",
+            "tone": "good",
+            "sparkline": [
+              0,
+              697,
+              0,
+              0,
+              920,
+              0,
+              0
+            ],
+            "sparkColor": "#E62334"
+          }
         ]
       },
-      dates: ["11/23", "11/24", "11/25", "11/26", "11/27", "11/28", "11/29"],
-      sleep: {
-        title: "睡眠评估",
-        updatedAt: "11-29 20:38 · Mac",
-        subtitle: "总睡眠与深睡时长走势 · 按醒来日归属",
-        wowBadge: { text: "本周晚睡拖累时长与 REM → 下周前移至 00:30 前入睡", tone: "danger" },
-        takeaways: [
+      "dates": [
+        "11/23",
+        "11/24",
+        "11/25",
+        "11/26",
+        "11/27",
+        "11/28",
+        "11/29"
+      ],
+      "sleep": {
+        "title": "睡眠评估",
+        "updatedAt": "11-29 20:38 · Mac",
+        "subtitle": "总睡眠与深睡时长走势 · 按醒来日归属",
+        "wowBadge": {
+          "text": "本周晚睡拖累时长与 REM → 下周前移至 00:30 前入睡",
+          "tone": "danger"
+        },
+        "takeaways": [
           "整体表现：主睡眠均长 4h 28m（较上周 -21m），均分 45.0 分偏弱。",
           "核心原因：平均入睡延后至 02:33，导致两晚 REM 归零、深睡不足。",
           "下周重点：先把入睡前移至 00:30 前，拉回 7 小时完整主睡眠。"
         ],
-        chart: {
-          primary: {
-            label: "总睡眠时长 (h)",
-            unit: "h",
-            color: "#6C7BFF",
-            values: [0.37, 6.68, 3.88, 4.53, 1.65, 5.78, null],
-            minY: 0,
-            maxY: 8.5,
-            ignorePeakValleyIndices: [0, 4]
+        "chart": {
+          "primary": {
+            "label": "总睡眠时长 (h)",
+            "unit": "h",
+            "color": "#6C7BFF",
+            "values": [
+              0.37,
+              6.68,
+              3.88,
+              4.53,
+              1.65,
+              5.78,
+              null
+            ],
+            "minY": 0,
+            "maxY": 8.5,
+            "ignorePeakValleyIndices": [
+              0,
+              4
+            ]
           },
-          secondary: {
-            label: "深度睡眠时长 (h)",
-            unit: "h",
-            color: "#2CC5C5",
-            values: [null, 1.01, 0.35, 0.25, null, 0.72, null],
-            minY: 0,
-            maxY: 2.0,
-            baseline: 1.0,
-            baselineLabel: "深睡参考 1.0h"
+          "secondary": {
+            "label": "深度睡眠时长 (h)",
+            "unit": "h",
+            "color": "#2CC5C5",
+            "values": [
+              null,
+              1.01,
+              0.35,
+              0.25,
+              null,
+              0.72,
+              null
+            ],
+            "minY": 0,
+            "maxY": 2,
+            "baseline": 1,
+            "baselineLabel": "深睡参考 1.0h"
           },
-          details: [
+          "details": [
             "仅记录晚间小睡 22m（20:50–21:16），无主睡眠",
             "评分 68 · 主睡 5h37m (01:46–07:41) + 小睡 1h04m · 深睡 17% / REM 14%",
             "评分 37 · 主睡 3h53m (02:29–06:50) · 深睡 8% / REM 0%",
@@ -553,60 +1234,164 @@ window.COROS_DASHBOARD_DATA = {
             "今日睡眠数据尚未同步或未佩戴"
           ]
         },
-        metrics: [
-          { label: "平均睡眠评分", value: "45.0 分", delta: "较上周 46.9 (-1.9)", tone: "danger", ref: "近30天均 51.7 (-6.7)" },
-          { label: "平均深睡比例", value: "10.5%", delta: "较上周 9.1% (+1.4%)", tone: "good", ref: "近30天均 11.5% (-1.0%)" },
-          { label: "平均 REM 比例", value: "5.0%", delta: "较上周 8.3% (-3.3%)", tone: "danger", ref: "近30天均 10.6% (-5.6%)" },
-          { label: "平均主睡眠时长", value: "4h 28m", delta: "较上周 4h 49m (-21m)", tone: "danger", ref: "近30天均 5h 14m (-46m)" },
-          { label: "平均入睡时间", value: "02:33", delta: "较上周 02:20 (晚 13m)", tone: "danger", ref: "近30天均 01:53 (晚 40m)" },
-          { label: "平均起床时间", value: "07:50", delta: "较上周 08:00 (早 10m)", tone: "neutral", ref: "近30天均 07:46 (晚 4m)" }
+        "metrics": [
+          {
+            "label": "平均睡眠评分",
+            "value": "45.0 分",
+            "delta": "较上周 46.9 (-1.9)",
+            "tone": "danger",
+            "ref": "近30天均 51.7 (-6.7)"
+          },
+          {
+            "label": "平均深睡比例",
+            "value": "10.5%",
+            "delta": "较上周 9.1% (+1.4%)",
+            "tone": "good",
+            "ref": "近30天均 11.5% (-1.0%)"
+          },
+          {
+            "label": "平均 REM 比例",
+            "value": "5.0%",
+            "delta": "较上周 8.3% (-3.3%)",
+            "tone": "danger",
+            "ref": "近30天均 10.6% (-5.6%)"
+          },
+          {
+            "label": "平均主睡眠时长",
+            "value": "4h 28m",
+            "delta": "较上周 4h 49m (-21m)",
+            "tone": "danger",
+            "ref": "近30天均 5h 14m (-46m)"
+          },
+          {
+            "label": "平均入睡时间",
+            "value": "02:33",
+            "delta": "较上周 02:20 (晚 13m)",
+            "tone": "danger",
+            "ref": "近30天均 01:53 (晚 40m)"
+          },
+          {
+            "label": "平均起床时间",
+            "value": "07:50",
+            "delta": "较上周 08:00 (早 10m)",
+            "tone": "neutral",
+            "ref": "近30天均 07:46 (晚 4m)"
+          }
         ],
-        steps: {
-          analysisLead: "这周睡得比上周还差，主要就是熬夜太晚，好在身体底子还扛得住。",
-          analysisDetail: "平均主睡眠又少了 21 分钟，凌晨 1–4 点才睡导致 11/25–26 连续两晚没有 REM 睡眠、评分最低掉到 24 分；好在有记录的 4 晚 HRV 都在 45–56 ms（高于 41 ms 基线），11/28 已经反弹到 56 ms。",
-          adviceLead: "下周就抓一件事：尽量在 00:30 前上床睡觉。",
-          adviceDetail: "先把每晚连续睡眠拉回 7 小时以上，把缺掉的深度修复补回来；晚上睡觉记得扣紧手表，别漏记数据。"
+        "steps": {
+          "analysisLead": "这周睡得比上周还差，主要就是熬夜太晚，好在身体底子还扛得住。",
+          "analysisDetail": "平均主睡眠又少了 21 分钟，凌晨 1–4 点才睡导致 11/25–26 连续两晚没有 REM 睡眠、评分最低掉到 24 分；好在有记录的 4 晚 HRV 都在 45–56 ms（高于 41 ms 基线），11/28 已经反弹到 56 ms。",
+          "adviceLead": "下周就抓一件事：尽量在 00:30 前上床睡觉。",
+          "adviceDetail": "先把每晚连续睡眠拉回 7 小时以上，把缺掉的深度修复补回来；晚上睡觉记得扣紧手表，别漏记数据。"
         }
       },
-      sport: {
-        title: "运动表现",
-        updatedAt: "11-29 20:38 · Mac",
-        subtitle: "7 天训练日历 · 体重 BMI · 力量与负荷",
-        wowBadge: { text: "本周消耗 1,617 kcal + 力量 10.4 吨 → 下周凑够一周 3 练", tone: "good" },
-        takeaways: [
+      "sport": {
+        "title": "运动表现",
+        "updatedAt": "11-29 20:38 · Mac",
+        "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
+        "wowBadge": {
+          "text": "本周消耗 1,617 kcal + 力量 10.4 吨 → 下周凑够一周 3 练",
+          "tone": "good"
+        },
+        "takeaways": [
           "训练回升：本周 2 练消耗 1,617 kcal（+178%），力量累计 10.4 吨。",
           "体重趋势：体重已三连降至 71.1 kg（较上周 -0.45 kg），稳步下探。",
           "下周重点：保持「力量 + 爬坡」节奏，把频次从 2 练加到一周 3 练。"
         ],
-        calendar: [
-          { date: "11/23", weekday: "周一", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/24", weekday: "周二", active: true, label: "力量 + 爬坡", calories: 697, note: "爬坡 501 + 力量 196 kcal · 6,282 kg" },
-          { date: "11/25", weekday: "周三", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/26", weekday: "周四", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/27", weekday: "周五", active: true, label: "力量 + 爬坡", calories: 920, note: "爬坡 502 + 力量 418 kcal · 4,116 kg" },
-          { date: "11/28", weekday: "周六", active: false, label: "休息", calories: 0, note: "无训练记录" },
-          { date: "11/29", weekday: "周日", active: false, label: "休息", calories: 0, note: "无训练记录" }
+        "calendar": [
+          {
+            "date": "11/23",
+            "weekday": "周一",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/24",
+            "weekday": "周二",
+            "active": true,
+            "label": "力量 + 爬坡",
+            "calories": 697,
+            "note": "爬坡 501 + 力量 196 kcal · 6,282 kg"
+          },
+          {
+            "date": "11/25",
+            "weekday": "周三",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/26",
+            "weekday": "周四",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/27",
+            "weekday": "周五",
+            "active": true,
+            "label": "力量 + 爬坡",
+            "calories": 920,
+            "note": "爬坡 502 + 力量 418 kcal · 4,116 kg"
+          },
+          {
+            "date": "11/28",
+            "weekday": "周六",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "11/29",
+            "weekday": "周日",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          }
         ],
-        chart: {
-          primary: {
-            label: "体重 (kg)",
-            unit: "kg",
-            color: "#2CC5C5",
-            values: [null, null, 71.25, null, null, 71.15, 71.1],
-            minY: 69,
-            maxY: 73
+        "chart": {
+          "primary": {
+            "label": "体重 (kg)",
+            "unit": "kg",
+            "color": "#2CC5C5",
+            "values": [
+              null,
+              null,
+              71.25,
+              null,
+              null,
+              71.15,
+              71.1
+            ],
+            "minY": 69,
+            "maxY": 73
           },
-          secondary: {
-            label: "BMI",
-            unit: "",
-            color: "#E62334",
-            values: [null, null, 27.15, null, null, 27.11, 27.09],
-            minY: 23.5,
-            maxY: 28.0,
-            baseline: 24.0,
-            baselineLabel: "正常上限 BMI 24.0 (63.0kg)"
+          "secondary": {
+            "label": "BMI",
+            "unit": "",
+            "color": "#E62334",
+            "values": [
+              null,
+              null,
+              27.15,
+              null,
+              null,
+              27.11,
+              27.09
+            ],
+            "minY": 23.5,
+            "maxY": 28,
+            "baseline": 24,
+            "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
           },
-          details: [
+          "details": [
             "当日无体重记录",
             "当日无体重记录（11/21 体重 71.55 kg）",
             "体重 71.25 kg（较 11/21 -0.30 kg）· BMI 27.15",
@@ -616,51 +1401,106 @@ window.COROS_DASHBOARD_DATA = {
             "体重 71.1 kg（三连降 · 较上周 -0.45 kg）· BMI 27.09"
           ]
         },
-        metrics: [
-          { label: "当前体重", value: "71.1 kg", delta: "较上周 71.55 (-0.45 kg)", tone: "good", ref: "近30天均 71.36 (-0.26) · BMI 27.1" },
-          { label: "周总运动时长", value: "4h 04m", delta: "较上周 1h 12m (+240%)", tone: "good", ref: "有氧 2h 04m + 力量 2h 00m（已去重）" },
-          { label: "本周消耗卡路里", value: "1,617 kcal", delta: "较上周 582 (+178%)", tone: "good", ref: "有氧 1,003 + 力量 614 kcal" },
-          { label: "本周力量总负重", value: "10,398 kg", delta: "较上周 0 kg (新增 44 组)", tone: "good", ref: "11/24 6,282 kg · 11/27 4,116 kg" },
-          { label: "周总训练负荷", value: "180 TL", delta: "较上周 107 TL (+68%)", tone: "good", ref: "近30天周均 104 TL (+73%)" },
-          { label: "当前负荷比", value: "0.52", delta: "较上周日 0.31 (+0.21)", tone: "good", ref: "近30天均 0.33 (+0.19)" }
+        "metrics": [
+          {
+            "label": "当前体重",
+            "value": "71.1 kg",
+            "delta": "较上周 71.55 (-0.45 kg)",
+            "tone": "good",
+            "ref": "近30天均 71.36 (-0.26) · BMI 27.1"
+          },
+          {
+            "label": "周总运动时长",
+            "value": "4h 04m",
+            "delta": "较上周 1h 12m (+240%)",
+            "tone": "good",
+            "ref": "有氧 2h 04m + 力量 2h 00m（已去重）"
+          },
+          {
+            "label": "本周消耗卡路里",
+            "value": "1,617 kcal",
+            "delta": "较上周 582 (+178%)",
+            "tone": "good",
+            "ref": "有氧 1,003 + 力量 614 kcal"
+          },
+          {
+            "label": "本周力量总负重",
+            "value": "10,398 kg",
+            "delta": "较上周 0 kg (新增 44 组)",
+            "tone": "good",
+            "ref": "11/24 6,282 kg · 11/27 4,116 kg"
+          },
+          {
+            "label": "周总训练负荷",
+            "value": "180 TL",
+            "delta": "较上周 107 TL (+68%)",
+            "tone": "good",
+            "ref": "近30天周均 104 TL (+73%)"
+          },
+          {
+            "label": "当前负荷比",
+            "value": "0.52",
+            "delta": "较上周日 0.31 (+0.21)",
+            "tone": "good",
+            "ref": "近30天均 0.33 (+0.19)"
+          }
         ],
-        steps: {
-          analysisLead: "这周锻炼进步很明显，每次都是「力量 + 爬坡」练到位了，就是一周只练两次有点少。",
-          analysisDetail: "总消耗冲到 1,617 kcal（较上周大涨 178%），新增 2 次全身力量训练共推起 10.4 吨；有氧负荷也比上周涨了 68%，但因为只练了两次，负荷比 0.52 仍偏低，体能暂时还停在原地。",
-          adviceLead: "保持「力量 + 有氧」的扎实节奏，下周多加一次，凑够一周 3 练。",
-          adviceDetail: "把周总负荷拉到 240–270（比如周二、周四、周日各练一次），配合每天早晨在训记记录体重，下周就能看出减脂和力量同步变化。"
+        "steps": {
+          "analysisLead": "这周锻炼进步很明显，每次都是「力量 + 爬坡」练到位了，就是一周只练两次有点少。",
+          "analysisDetail": "总消耗冲到 1,617 kcal（较上周大涨 178%），新增 2 次全身力量训练共推起 10.4 吨；有氧负荷也比上周涨了 68%，但因为只练了两次，负荷比 0.52 仍偏低，体能暂时还停在原地。",
+          "adviceLead": "保持「力量 + 有氧」的扎实节奏，下周多加一次，凑够一周 3 练。",
+          "adviceDetail": "把周总负荷拉到 240–270（比如周二、周四、周日各练一次），配合每天早晨在训记记录体重，下周就能看出减脂和力量同步变化。"
         }
       },
-      status: {
-        title: "综合状态",
-        updatedAt: "11-29 20:38 · Mac",
-        subtitle: "日间压力与静息心率走势 · 体能基线",
-        wowBadge: { text: "体能满电但今日压力冲至 70 → 先轻松有氧泄压再早睡", tone: "warning" },
-        takeaways: [
+      "status": {
+        "title": "综合状态",
+        "updatedAt": "11-29 20:38 · Mac",
+        "subtitle": "日间压力与静息心率走势 · 体能基线",
+        "wowBadge": {
+          "text": "体能满电但今日压力冲至 70 → 先轻松有氧泄压再早睡",
+          "tone": "warning"
+        },
+        "takeaways": [
           "恢复底子：今日恢复度 100%、周中静息心率降至 66 bpm，体能满电。",
           "压力波动：昨日压力刚回落至 36，今日骤升至 70，明显偏高。",
           "应对建议：高压日做 45 分钟轻松有氧或散步泄压，今晚早睡观察回落。"
         ],
-        chart: {
-          primary: {
-            label: "日间平均压力",
-            unit: "",
-            color: "#F5C438",
-            values: [70, 62, 64, 54, 54, 36, 70],
-            minY: 0,
-            maxY: 90,
-            baseline: 58.6,
-            baselineLabel: "7天压力均值 58.6"
+        "chart": {
+          "primary": {
+            "label": "日间平均压力",
+            "unit": "",
+            "color": "#F5C438",
+            "values": [
+              70,
+              62,
+              64,
+              54,
+              54,
+              36,
+              70
+            ],
+            "minY": 0,
+            "maxY": 90,
+            "baseline": 58.6,
+            "baselineLabel": "7天压力均值 58.6"
           },
-          secondary: {
-            label: "静息心率 (bpm)",
-            unit: "bpm",
-            color: "#E62334",
-            values: [null, 71, 71, 69, null, 66, null],
-            minY: 58,
-            maxY: 76
+          "secondary": {
+            "label": "静息心率 (bpm)",
+            "unit": "bpm",
+            "color": "#E62334",
+            "values": [
+              null,
+              71,
+              71,
+              69,
+              null,
+              66,
+              null
+            ],
+            "minY": 58,
+            "maxY": 76
           },
-          details: [
+          "details": [
             "压力 70（偏高）· 静息心率无记录",
             "压力 62 · 静息心率 71 bpm（本周最高）",
             "压力 64 · 静息心率 71 bpm（本周最高）",
@@ -670,25 +1510,49 @@ window.COROS_DASHBOARD_DATA = {
             "压力 70（偏高）· 恢复度 100% · 静息心率无记录"
           ]
         },
-        metrics: [
-          { label: "当前恢复度", value: "100%", delta: "Fresh · 完全恢复 0h", tone: "good", ref: "近30天长期负荷 CTL 38–40" },
-          { label: "平均静息心率", value: "69.3 bpm", delta: "较上周 68.1 (+1.2)", tone: "neutral", ref: "近30天均 67.7 bpm (+1.6)" },
-          { label: "日均压力指数", value: "58.6", delta: "较上周 59.4 (-0.8)", tone: "warning", ref: "近30天均 56.4 (+2.2)" },
-          { label: "体能评估基线", value: "VO2max 44", delta: "跑力 73 · 阈值 5:15/km", tone: "neutral", ref: "半马 1:59:29 · 全马 4:14:21" }
+        "metrics": [
+          {
+            "label": "当前恢复度",
+            "value": "100%",
+            "delta": "Fresh · 完全恢复 0h",
+            "tone": "good",
+            "ref": "近30天长期负荷 CTL 38–40"
+          },
+          {
+            "label": "平均静息心率",
+            "value": "69.3 bpm",
+            "delta": "较上周 68.1 (+1.2)",
+            "tone": "neutral",
+            "ref": "近30天均 67.7 bpm (+1.6)"
+          },
+          {
+            "label": "日均压力指数",
+            "value": "58.6",
+            "delta": "较上周 59.4 (-0.8)",
+            "tone": "warning",
+            "ref": "近30天均 56.4 (+2.2)"
+          },
+          {
+            "label": "体能评估基线",
+            "value": "VO2max 44",
+            "delta": "跑力 73 · 阈值 5:15/km",
+            "tone": "neutral",
+            "ref": "半马 1:59:29 · 全马 4:14:21"
+          }
         ],
-        steps: {
-          analysisLead: "身体已经完全歇过来了，但今天压力突然飙高，大概率不是练累的。",
-          analysisDetail: "今天恢复度 100%，静息心率周中也一路降到 66 bpm，说明没有练过头；反常的是压力大起大落——昨天刚降到 36，今天直接冲到 70（偏高），更像是生活工作或没睡好导致的。",
-          adviceLead: "今天别上高强度，去轻松动一动出出汗、把压力散掉就行。",
-          adviceDetail: "做个 45 分钟轻松有氧（心率 135–145 bpm）或者散步拉伸最合适，今晚早点睡，明天看看压力能不能回落到 55 以下。"
+        "steps": {
+          "analysisLead": "身体已经完全歇过来了，但今天压力突然飙高，大概率不是练累的。",
+          "analysisDetail": "今天恢复度 100%，静息心率周中也一路降到 66 bpm，说明没有练过头；反常的是压力大起大落——昨天刚降到 36，今天直接冲到 70（偏高），更像是生活工作或没睡好导致的。",
+          "adviceLead": "今天别上高强度，去轻松动一动出出汗、把压力散掉就行。",
+          "adviceDetail": "做个 45 分钟轻松有氧（心率 135–145 bpm）或者散步拉伸最合适，今晚早点睡，明天看看压力能不能回落到 55 以下。"
         }
       },
-      advice: {
-        training: [
+      "advice": {
+        "training": [
           "今日（11/29）恢复度 100%，可安排 45–60 分钟中低强度有氧（室内爬坡或 6–8 km 轻松跑，心率 135–145 bpm），兼顾提升负荷比与释放压力。",
           "下周将训练频次从 2 次稳步提至 3 次，保持 2 次 1 小时有氧底座 + 1 次节奏跑刺激，推动长期体能（CTL）向上突破。"
         ],
-        recovery: [
+        "recovery": [
           "将入睡时间从凌晨 2–4 点前移至 00:30 前，保证完整主睡眠 7 小时以上，优先修复归零的 REM 睡眠。",
           "保持夜间连续佩戴手表（本周缺失 3 晚），下周即可获得连续 7 天完整的睡眠与静息心率对比曲线。"
         ]
