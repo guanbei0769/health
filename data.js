@@ -1,26 +1,26 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-10 18:09",
+  "updatedAt": "2026-12-11 12:02",
   "refreshLog": {
-    "dataCutoff": "2026-12-10",
+    "dataCutoff": "2026-12-11",
     "scheduleLabel": "手动/云端按需刷新",
     "coros": {
-      "time": "18:09",
+      "time": "12:02",
       "status": "success",
-      "text": "高驰 18:09 云端已刷"
+      "text": "高驰 12:02 云端已刷"
     },
     "xunji": {
-      "time": "18:09",
+      "time": "12:02",
       "status": "success",
-      "text": "训记 18:09 云端已刷"
+      "text": "训记 12:02 云端已刷"
     }
   },
   "weeks": [
     {
-      "id": "2026-12-04_2026-12-10",
-      "label": "2026.12.04 — 12.10（近 7 天）",
-      "prevLabel": "2026.11.27 — 12.03",
+      "id": "2026-12-05_2026-12-11",
+      "label": "2026.12.05 — 12.11（近 7 天）",
+      "prevLabel": "2026.11.28 — 12.04",
       "syncMeta": {
-        "latestDate": "2026-12-10",
+        "latestDate": "2026-12-11",
         "watchSyncedToday": true,
         "missingTodayFields": []
       },
@@ -136,13 +136,13 @@ window.COROS_DASHBOARD_DATA = {
         ]
       },
       "dates": [
-        "12/04",
         "12/05",
         "12/06",
         "12/07",
         "12/08",
         "12/09",
-        "12/10"
+        "12/10",
+        "12/11"
       ],
       "sleep": {
         "title": "睡眠评估",
@@ -165,10 +165,10 @@ window.COROS_DASHBOARD_DATA = {
             "values": [
               null,
               null,
-              null,
               5.03,
               null,
               8.98,
+              null,
               null
             ],
             "minY": 0,
@@ -181,10 +181,10 @@ window.COROS_DASHBOARD_DATA = {
             "values": [
               null,
               null,
-              null,
               0.35,
               null,
               0.72,
+              null,
               null
             ],
             "minY": 0,
@@ -195,10 +195,10 @@ window.COROS_DASHBOARD_DATA = {
           "details": [
             "夜间未佩戴手表，无睡眠记录",
             "夜间未佩戴手表，无睡眠记录",
-            "夜间未佩戴手表，无睡眠记录",
             "评分 34 · 主睡 4h11m (04:46–09:44) + 小睡 51m · 深睡 7% / REM 16%",
             "夜间未佩戴手表，无睡眠记录",
             "评分 80（近30天新高）· 主睡 6h44m (00:22–07:32) + 午睡 2h15m · 深睡 10% / REM 20% / 零长醒",
+            "等待 Mac 同步最新数据",
             "等待 Mac 同步最新数据"
           ]
         },
@@ -255,7 +255,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "12-10 18:09 · 云端全量",
+        "updatedAt": "12-11 12:02 · 云端全量",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
           "text": "近 7 天 0 练消耗 0 kcal + 负荷 0 TL → 稳住一周 3 练",
@@ -263,18 +263,10 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "训练进度：近 7 天共 0 练，累计消耗 0 kcal、力量 0.0 吨。",
-          "负荷体重：周负荷 0 TL（负荷比 0.34），当前体重 69.9 kg。",
+          "负荷体重：周负荷 0 TL（负荷比 0.28），当前体重 69.9 kg。",
           "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
         ],
         "calendar": [
-          {
-            "date": "12/04",
-            "weekday": "周五",
-            "active": false,
-            "label": "休息",
-            "calories": 0,
-            "note": "无训练记录"
-          },
           {
             "date": "12/05",
             "weekday": "周六",
@@ -318,6 +310,14 @@ window.COROS_DASHBOARD_DATA = {
           {
             "date": "12/10",
             "weekday": "周四",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/11",
+            "weekday": "周五",
             "active": false,
             "label": "休息",
             "calories": 0,
@@ -407,7 +407,7 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "当前负荷比",
-            "value": "0.34",
+            "value": "0.28",
             "delta": "较 12/02 0.72 (-0.33)",
             "tone": "danger",
             "ref": "长期体能 CTL 38"
@@ -422,7 +422,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "12-09 15:47 · Mac / 恢复度 18:09 云端",
+        "updatedAt": "12-09 15:47 · Mac / 恢复度 12:02 云端",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "压力直降到 25 + 恢复度 100% → 身体极度清爽，直接可练",
@@ -439,12 +439,12 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "",
             "color": "#F5C438",
             "values": [
-              null,
               51,
               55,
               45,
               32,
               25,
+              null,
               null
             ],
             "minY": 0,
@@ -459,22 +459,22 @@ window.COROS_DASHBOARD_DATA = {
             "values": [
               null,
               null,
-              null,
               72,
               null,
               67,
+              null,
               null
             ],
             "minY": 58,
             "maxY": 76
           },
           "details": [
-            "当日未佩戴手表，无压力与心率记录",
             "压力 51 · 静息心率无记录",
             "压力 55 · 静息心率无记录",
             "压力 45 · 静息心率 72 bpm（凌晨 4:46 熬夜导致偏高）",
             "压力 32（明显放松）· 静息心率无记录",
             "压力 25（近月最低 · 极度放松）· 静息心率 67 bpm · 恢复度 100%",
+            "等待 Mac 同步最新数据",
             "等待 Mac 同步最新数据"
           ]
         },
