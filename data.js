@@ -1,12 +1,241 @@
 window.COROS_DASHBOARD_DATA = {
-  updatedAt: "2026-12-15 14:32",
+  updatedAt: "2026-12-19 18:06",
   refreshLog: {
-    dataCutoff: "2026-12-15",
+    dataCutoff: "2026-12-19",
     scheduleLabel: "手动/云端按需刷新",
-    coros: { time: "14:32", status: "success", text: "高驰 14:32 已刷新" },
-    xunji: { time: "14:32", status: "success", text: "训记 14:32 已刷新" }
+    coros: { time: "18:06", status: "success", text: "高驰 18:06 已刷新" },
+    xunji: { time: "18:06", status: "success", text: "训记 18:06 已刷新" }
   },
   weeks: [
+    {
+      id: "2026-12-13_2026-12-19",
+      label: "2026.12.13 — 12.19（近 7 天）",
+      prevLabel: "2026.12.06 — 12.12",
+      syncMeta: {
+        latestDate: "2026-12-19",
+        watchSyncedToday: true,
+        missingTodayFields: []
+      },
+      statusLevel: "good",
+      statusBadge: "体重破 69（68.6 kg）· 主睡首破 6h · 力量有氧双重启",
+      summary: {
+        updatedAt: "12-19 18:06 · Mac",
+        verdictLines: [
+          { label: "最近睡眠", text: "明显转强——7 日主睡眠均长首次冲破 6 小时（6h 04m，+1h 13m），均分 59.8，12/16 刷出 82 分新高、今日 71 分。" },
+          { label: "最近锻炼", text: "全面重启——本周完成 2 练（力量 9.8 吨 + 昨日爬坡 30m，共 614 kcal），体重直接跌破 69 大关来到 68.6 kg（-1.3 kg）。" },
+          { label: "整体状态", text: "满电轻松——今日压力直降到 30、静息心率探底 63 bpm、恢复度 100%（Fresh），身体彻底缓过来了。" },
+          {
+            label: "关键建议",
+            items: [
+              "乘胜加练：体重已破 69 且今日满血，明后天再补 1 场「力量 + 45–60 分钟爬坡」把负荷比拉回 0.5+。",
+              "前移作息：主睡已稳在 6 小时，但平均入睡仍在 02:34，往 01:00 前挪就能把深睡拉更稳。",
+              "同步体重：顺手打开一次训记 App 把最新 68.6 kg 同步过去，继续稳住减脂势头。"
+            ]
+          }
+        ],
+        bullets: [
+          {
+            tag: "整体定调",
+            tone: "good",
+            lead: "减脂和睡眠双双破关：体重一举杀进 68.6 kg，主睡眠均长也首次站上 6 小时。",
+            text: "本周周一和周五重新找回「力量 + 爬坡」节奏（累计力量 9.8 吨），高驰最新体重直接从 69.9 掉到 68.6 kg（BMI 26.1）；同时睡眠均长暴涨 1h 13m，整体正往上升通道走。"
+          },
+          {
+            tag: "核心亮点",
+            tone: "good",
+            lead: "今天压力 30 + 静息心率 63 bpm + 睡眠 71 分，三项恢复指标全部拉满。",
+            text: "12/16 刚刷出近 30 天最高的 82 分、12/18 深睡冲到 1.14h，今天又拿到 71 分和 63 bpm 低心率，说明昨晚练完 83 分钟身体恢复非常快。"
+          }
+        ],
+        kpis: [
+          { label: "7日平均主睡眠", value: "6h 04m", unit: "", delta: "较上周 +1h 13m", tone: "good", sparkline: [6.92, 6.73, 0.55, 6.43, 5.28, 8.0, 6.78], sparkColor: "#E62334" },
+          { label: "7日平均睡眠评分", value: "59.8", unit: "分", delta: "较上周 55.8 (+4.0)", tone: "good", sparkline: [66, 58, null, 82, 30, 52, 71], sparkColor: "#E62334" },
+          { label: "7日运动时长", value: "2h 05m", unit: "", delta: "较上周 0m (新增 2 练)", tone: "good", sparkline: [0, 42, 0, 0, 0, 83, 0], sparkColor: "#E62334" },
+          { label: "7日运动卡路里", value: "614", unit: "kcal", delta: "较上周 0 (+614 kcal)", tone: "good", sparkline: [0, 166, 0, 0, 0, 448, 0], sparkColor: "#E62334" }
+        ]
+      },
+      dates: ["12/13", "12/14", "12/15", "12/16", "12/17", "12/18", "12/19"],
+      sleep: {
+        title: "睡眠评估",
+        updatedAt: "12-19 18:06 · Mac",
+        subtitle: "总睡眠与深睡时长走势 · 按醒来日归属",
+        wowBadge: { text: "主睡首破 6h + 12/16 刷出 82 分新高 → 把 02:34 入睡往前挪", tone: "good" },
+        takeaways: [
+          "时长破关：7 日平均主睡眠飙到 6h 04m（+1h 13m），首次站上 6 小时大关。",
+          "高光不断：12/16 拿 82 分（近 30 天新高）、12/18 深睡 1.14h、今日 71 分。",
+          "唯一短板：平均入睡仍在 02:34（12/17 熬到 04:27），靠晚起到 09:50 才补足时长。"
+        ],
+        chart: {
+          primary: {
+            label: "总睡眠时长 (h)",
+            unit: "h",
+            color: "#6C7BFF",
+            values: [6.92, 6.73, 0.55, 6.43, 5.28, 8.0, 6.78],
+            minY: 0,
+            maxY: 9.0,
+            ignorePeakValleyIndices: [2]
+          },
+          secondary: {
+            label: "深度睡眠时长 (h)",
+            unit: "h",
+            color: "#2CC5C5",
+            values: [0.91, 0.44, null, 0.93, 0.26, 1.14, 0.56],
+            minY: 0,
+            maxY: 2.0,
+            baseline: 1.0,
+            baselineLabel: "深睡参考 1.0h"
+          },
+          details: [
+            "评分 66 · 主睡 6h55m (01:34–09:52) · 深睡 11% (0.91h) / REM 12%",
+            "评分 58 · 主睡 5h00m (01:59–07:29) + 午睡 1h44m · 深睡 8% / REM 9%",
+            "仅记录小睡 33m，无主睡眠",
+            "评分 82（近30天新高）· 主睡 5h54m (02:14–08:26) · 深睡 15% (0.93h) / REM 33% / 零长醒",
+            "评分 30 · 主睡 3h46m (04:27–09:36) + 午睡 1h31m · 深睡 5% / REM 0%（严重熬夜）",
+            "评分 52 · 主睡 8h00m (02:45–13:05) · 深睡 11% (1.14h) / REM 3% / 清醒 23%",
+            "评分 71 · 主睡 6h47m (02:26–10:30) · 深睡 7% (0.56h) / REM 13%"
+          ]
+        },
+        metrics: [
+          { label: "平均睡眠评分", value: "59.8 分", delta: "较上周 55.8 (+4.0)", tone: "good", ref: "近30天均 56.7 (+3.1)" },
+          { label: "平均深睡比例", value: "9.5%", delta: "较上周 10.5% (-1.0%)", tone: "danger", ref: "近30天均 9.6% (-0.1%)" },
+          { label: "平均 REM 比例", value: "11.7%", delta: "较上周 17.5% (-5.8%)", tone: "danger", ref: "近30天均 12.6% (-0.9%)" },
+          { label: "平均主睡眠时长", value: "6h 04m", delta: "较上周 4h 51m (+1h 13m)", tone: "good", ref: "近30天均 5h 19m (+45m)" },
+          { label: "平均入睡时间", value: "02:34", delta: "较上周 03:13 (早 39m)", tone: "good", ref: "近30天均 02:27 (晚 7m)" },
+          { label: "平均起床时间", value: "09:50", delta: "较上周 08:38 (晚 1h 12m)", tone: "neutral", ref: "近30天均 08:38 (晚 1h 12m)" }
+        ],
+        steps: {
+          analysisLead: "这周终于把主睡眠时长稳稳拉过 6 小时线，6 个有效夜里有 3 晚拿到 66–82 高分。",
+          analysisDetail: "12/16 拿到近 30 天最高 82 分（深睡 15% + REM 33%），12/18 睡满 8 小时深睡达 1.14h，今天也拿下 71 分；不过整体属于「晚睡晚起」（平均 02:34 睡、09:50 起），12/17 凌晨 4:27 睡仍拖低了周均分。",
+          adviceLead: "时长已经达标，接下来把入睡从 02:30 逐步前移到 01:00 前，深睡和 REM 会更稳定。",
+          adviceDetail: "尽量别再出现凌晨 4 点以后才睡的熬夜夜，顺着现在的 6–7 小时睡眠量往前挪 1 小时，就能把 70+ 分变成常态。"
+        }
+      },
+      sport: {
+        title: "运动表现",
+        updatedAt: "12-19 18:06 · Mac",
+        subtitle: "7 天训练日历 · 体重 BMI · 力量与负荷",
+        wowBadge: { text: "体重破 69 来到 68.6 kg + 力量有氧双重启 → 下周凑够 3 练", tone: "good" },
+        takeaways: [
+          "体重破关：最新体重直降 1.3 kg 来到 68.6 kg（BMI 26.1），正式跌破 69 大关。",
+          "全面重启：本周 2 练累计 2h 05m（力量 9.8 吨 + 昨日爬坡 30m），总消耗 614 kcal。",
+          "负荷待拉：有氧刚重启（44 TL），负荷比回升至 0.23，下周补足 3 练即可拉高。"
+        ],
+        calendar: [
+          { date: "12/13", weekday: "周日", active: false, label: "休息", calories: 0, note: "无训练记录" },
+          { date: "12/14", weekday: "周一", active: true, label: "力量训练", calories: 166, note: "42m · 胸背 20 组 · 4,485 kg" },
+          { date: "12/15", weekday: "周二", active: false, label: "休息", calories: 0, note: "无训练记录" },
+          { date: "12/16", weekday: "周三", active: false, label: "休息", calories: 0, note: "无训练记录" },
+          { date: "12/17", weekday: "周四", active: false, label: "休息", calories: 0, note: "无训练记录" },
+          { date: "12/18", weekday: "周五", active: true, label: "力量 + 爬坡", calories: 448, note: "力量 53m (5,285 kg) + 爬坡 30m (252 kcal)" },
+          { date: "12/19", weekday: "周六", active: false, label: "待训练", calories: 0, note: "截至 18:06 暂未训练" }
+        ],
+        chart: {
+          primary: {
+            label: "体重 (kg)",
+            unit: "kg",
+            color: "#2CC5C5",
+            values: [null, 69.9, null, null, null, null, 68.6],
+            minY: 67.5,
+            maxY: 71.5
+          },
+          secondary: {
+            label: "BMI",
+            unit: "",
+            color: "#E62334",
+            values: [null, 26.63, null, null, null, null, 26.14],
+            minY: 23.5,
+            maxY: 28.0,
+            baseline: 24.0,
+            baselineLabel: "正常上限 BMI 24.0 (63.0kg)"
+          },
+          details: [
+            "当日无体重记录",
+            "体重 69.9 kg（与 12/09 持平）· BMI 26.63",
+            "当日无体重记录",
+            "当日无体重记录",
+            "当日无体重记录",
+            "当日无体重记录",
+            "高驰最新同步体重 68.6 kg（跌破 69 大关 · 较 12/14 -1.3 kg）· BMI 26.14"
+          ]
+        },
+        metrics: [
+          { label: "当前体重", value: "68.6 kg", delta: "较上周 69.9 (-1.30 kg)", tone: "good", ref: "近30天均 70.42 (-1.82) · BMI 26.1" },
+          { label: "周总运动时长", value: "2h 05m", delta: "较上周 0m (新增 2 练)", tone: "good", ref: "有氧 30m + 力量 1h 35m（已去重）" },
+          { label: "本周消耗卡路里", value: "614 kcal", delta: "较上周 0 (+614 kcal)", tone: "good", ref: "有氧 252 + 力量 362 kcal" },
+          { label: "本周力量总负重", value: "9,770 kg", delta: "较上周 0 (新增 40 组)", tone: "good", ref: "12/14 (4.5吨) + 12/18 (5.3吨)" },
+          { label: "周总训练负荷", value: "44 TL", delta: "较上周 0 TL (+44 TL)", tone: "good", ref: "近30天周均 126 TL (-65%)" },
+          { label: "当前负荷比", value: "0.23", delta: "较上周 0.23 (触底回升)", tone: "neutral", ref: "Decreasing 回升中 · CTL 38" }
+        ],
+        steps: {
+          analysisLead: "减脂进度直接突破 69 大关来到 68.6 kg，同时力量和爬坡有氧也都正式重启了。",
+          analysisDetail: "从 11 月底 71.55 kg 一路降到今天 68.6 kg（累计掉秤近 3 kg，BMI 降到 26.1）；本周完成 2 次胸背腿力量共 9.8 吨，昨天也补上了 30 分钟爬坡（均心率 144、负荷 44），负荷比已从 0.10 谷底开始抬头。",
+          adviceLead: "趁着体重下探顺风期，明后天再安排 1 场「力量 + 45–60 分钟爬坡」，下周凑够 3 练。",
+          adviceDetail: "把单次爬坡时长从 30 分钟逐步拉回 45–60 分钟，负荷比很快就能回到 0.6–0.8 健康区；顺手打开一下训记 App 让 68.6 kg 也同步过去。"
+        }
+      },
+      status: {
+        title: "综合状态",
+        updatedAt: "12-19 18:06 · Mac",
+        subtitle: "日间压力与静息心率走势 · 体能基线",
+        wowBadge: { text: "今日压力 30 + 静息心率 63 + 满血 100% → 绝佳训练窗口", tone: "good" },
+        takeaways: [
+          "今日最稳：平均压力降到 30（本周最低），静息心率回落至 63 bpm 近月低位。",
+          "周中波动：12/15 压力曾冲到 67，但近两天已一路回落到 49 → 30。",
+          "满电待练：昨日练后今天恢复度已回满 100%（Fresh），明后天可放心开练。"
+        ],
+        chart: {
+          primary: {
+            label: "日间平均压力",
+            unit: "",
+            color: "#F5C438",
+            values: [49, 59, 67, 53, 52, 49, 30],
+            minY: 0,
+            maxY: 90,
+            baseline: 51.3,
+            baselineLabel: "7天压力均值 51.3"
+          },
+          secondary: {
+            label: "静息心率 (bpm)",
+            unit: "bpm",
+            color: "#E62334",
+            values: [65, 72, null, 66, 68, 68, 63],
+            minY: 58,
+            maxY: 76
+          },
+          details: [
+            "压力 49 · 静息心率 65 bpm",
+            "压力 59 · 静息心率 72 bpm（本周最高）",
+            "压力 67（本周最高）· 静息心率无记录",
+            "压力 53 · 静息心率 66 bpm（睡眠 82 分回血）",
+            "压力 52 · 静息心率 68 bpm",
+            "压力 49 · 静息心率 68 bpm · 当日完成力量+爬坡",
+            "压力 30（极度放松）· 静息心率 63 bpm（近月低位）· 恢复度 100%"
+          ]
+        },
+        metrics: [
+          { label: "当前恢复度", value: "100%", delta: "Fresh · 完全恢复 0h", tone: "good", ref: "长期负荷 CTL 维持 38" },
+          { label: "平均静息心率", value: "67.0 bpm", delta: "较上周 67.8 (-0.8)", tone: "good", ref: "近30天均 67.2 bpm (-0.2)" },
+          { label: "日均压力指数", value: "51.3", delta: "较上周 45.1 (+6.2)", tone: "danger", ref: "近30天均 52.6 (-1.3)" },
+          { label: "体能评估基线", value: "VO2max 44", delta: "跑力 73 · 阈值 5:15/km", tone: "neutral", ref: "半马 1:59:29 · 全马 4:14:21" }
+        ],
+        steps: {
+          analysisLead: "周中压力短暂偏高（12/15 达 67），但到今天已经彻底回落，身体状态非常漂亮。",
+          analysisDetail: "昨天刚完成 53 分钟力量 + 30 分钟爬坡，今天早上静息心率反而降到了 63 bpm、全天压力低至 30、恢复度直接 100%，说明心肺底子和恢复能力都在线。",
+          adviceLead: "现在正处在低压力、低心率、满电的黄金窗口，明天就能直接安排下一练。",
+          adviceDetail: "继续保持「练完早点睡足 6–7 小时」的节奏，压力和静息心率就会稳稳维持在低位。"
+        }
+      },
+      advice: {
+        training: [
+          "体重已破 69（68.6 kg）且今日满血 100%，明后天安排 1 场「力量 + 45–60 分钟爬坡」，把负荷比从 0.23 拉回 0.5+。",
+          "下周目标凑够 3 练（力量 + 爬坡结合），趁势巩固 68 kg 区间战果。"
+        ],
+        recovery: [
+          "主睡眠均长已首次突破 6 小时（6h 04m），下一步把入睡从 02:34 逐步挪回 01:00 前。",
+          "顺手打开一次训记 App，把最新 68.6 kg 体重同步到训记端保持两端一致。"
+        ]
+      }
+    },
     {
       id: "2026-12-09_2026-12-15",
       label: "2026.12.09 — 12.15（近 7 天）",
