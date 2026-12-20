@@ -1,26 +1,26 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-20 19:49",
+  "updatedAt": "2026-12-21 00:37",
   "refreshLog": {
-    "dataCutoff": "2026-12-20",
+    "dataCutoff": "2026-12-21",
     "scheduleLabel": "手动/云端按需刷新",
     "coros": {
-      "time": "19:49",
+      "time": "00:37",
       "status": "success",
-      "text": "高驰 19:49 云端已刷"
+      "text": "高驰 00:37 云端已刷"
     },
     "xunji": {
-      "time": "19:49",
+      "time": "00:37",
       "status": "success",
-      "text": "训记 19:49 云端已刷"
+      "text": "训记 00:37 云端已刷"
     }
   },
   "weeks": [
     {
-      "id": "2026-12-14_2026-12-20",
-      "label": "2026.12.14 — 12.20（近 7 天）",
-      "prevLabel": "2026.12.07 — 12.13",
+      "id": "2026-12-15_2026-12-21",
+      "label": "2026.12.15 — 12.21（近 7 天）",
+      "prevLabel": "2026.12.08 — 12.14",
       "syncMeta": {
-        "latestDate": "2026-12-20",
+        "latestDate": "2026-12-21",
         "watchSyncedToday": true,
         "missingTodayFields": []
       },
@@ -101,16 +101,16 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "7日运动时长",
-            "value": "2h 30m",
+            "value": "1h 30m",
             "unit": "",
             "delta": "较上周 0m (新增 2 练)",
             "tone": "good",
             "sparkline": [
-              60,
               0,
               0,
               0,
               90,
+              0,
               0,
               0
             ],
@@ -126,8 +126,8 @@ window.COROS_DASHBOARD_DATA = {
               0,
               0,
               0,
-              0,
               252,
+              0,
               0,
               0
             ],
@@ -136,13 +136,13 @@ window.COROS_DASHBOARD_DATA = {
         ]
       },
       "dates": [
-        "12/14",
         "12/15",
         "12/16",
         "12/17",
         "12/18",
         "12/19",
-        "12/20"
+        "12/20",
+        "12/21"
       ],
       "sleep": {
         "title": "睡眠评估",
@@ -163,12 +163,12 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "h",
             "color": "#6C7BFF",
             "values": [
-              6.73,
               0.55,
               6.43,
               5.28,
               8,
               6.78,
+              null,
               null
             ],
             "minY": 0,
@@ -182,12 +182,12 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "h",
             "color": "#2CC5C5",
             "values": [
-              0.44,
               null,
               0.93,
               0.26,
               1.14,
               0.56,
+              null,
               null
             ],
             "minY": 0,
@@ -196,12 +196,12 @@ window.COROS_DASHBOARD_DATA = {
             "baselineLabel": "深睡参考 1.0h"
           },
           "details": [
-            "评分 58 · 主睡 5h00m (01:59–07:29) + 午睡 1h44m · 深睡 8% / REM 9%",
             "仅记录小睡 33m，无主睡眠",
             "评分 82（近30天新高）· 主睡 5h54m (02:14–08:26) · 深睡 15% (0.93h) / REM 33% / 零长醒",
             "评分 30 · 主睡 3h46m (04:27–09:36) + 午睡 1h31m · 深睡 5% / REM 0%（严重熬夜）",
             "评分 52 · 主睡 8h00m (02:45–13:05) · 深睡 11% (1.14h) / REM 3% / 清醒 23%",
             "评分 71 · 主睡 6h47m (02:26–10:30) · 深睡 7% (0.56h) / REM 13%",
+            "等待 Mac 同步最新数据",
             "等待 Mac 同步最新数据"
           ]
         },
@@ -258,26 +258,18 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "12-20 19:49 · 云端全量",
+        "updatedAt": "12-21 00:37 · 云端全量",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
-          "text": "近 7 天 2 练消耗 252 kcal + 负荷 44 TL → 稳住一周 3 练",
+          "text": "近 7 天 1 练消耗 252 kcal + 负荷 44 TL → 稳住一周 3 练",
           "tone": "warning"
         },
         "takeaways": [
-          "训练进度：近 7 天共 2 练，累计消耗 252 kcal、力量 9.8 吨。",
-          "负荷体重：周负荷 44 TL（负荷比 0.18），当前体重 69.9 kg。",
+          "训练进度：近 7 天共 1 练，累计消耗 252 kcal、力量 5.3 吨。",
+          "负荷体重：周负荷 44 TL（负荷比 0.15），当前体重 69.9 kg。",
           "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
         ],
         "calendar": [
-          {
-            "date": "12/14",
-            "weekday": "周一",
-            "active": true,
-            "label": "力量训练",
-            "calories": 0,
-            "note": "力量 0 kcal · 4,485 kg"
-          },
           {
             "date": "12/15",
             "weekday": "周二",
@@ -325,6 +317,14 @@ window.COROS_DASHBOARD_DATA = {
             "label": "休息",
             "calories": 0,
             "note": "无训练记录"
+          },
+          {
+            "date": "12/21",
+            "weekday": "周一",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
           }
         ],
         "chart": {
@@ -333,12 +333,12 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "kg",
             "color": "#2CC5C5",
             "values": [
-              69.9,
               null,
               null,
               null,
               null,
               68.6,
+              null,
               null
             ],
             "minY": 67.5,
@@ -349,12 +349,12 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "",
             "color": "#E62334",
             "values": [
-              26.63,
               null,
               null,
               null,
               null,
               26.14,
+              null,
               null
             ],
             "minY": 23.5,
@@ -363,12 +363,12 @@ window.COROS_DASHBOARD_DATA = {
             "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
           },
           "details": [
-            "体重 69.9 kg · BMI 26.63",
             "当日无体重记录",
             "当日无体重记录",
             "当日无体重记录",
             "当日无体重记录",
             "体重 68.6 kg · BMI 26.14",
+            "当日无体重记录",
             "当日无体重记录"
           ]
         },
@@ -382,10 +382,10 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "周总运动时长",
-            "value": "2h 30m",
+            "value": "1h 30m",
             "delta": "较上周 0m (新增 2 练)",
             "tone": "good",
-            "ref": "有氧 0h 30m + 力量 2h 00m（云端合并）"
+            "ref": "有氧 0h 30m + 力量 1h 00m（云端合并）"
           },
           {
             "label": "本周消耗卡路里",
@@ -396,7 +396,7 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "本周力量总负重",
-            "value": "9,770 kg",
+            "value": "5,285 kg",
             "delta": "较上周 0 (新增 40 组)",
             "tone": "good",
             "ref": "12/14 (4.5吨) + 12/18 (5.3吨)"
@@ -410,7 +410,7 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "当前负荷比",
-            "value": "0.18",
+            "value": "0.15",
             "delta": "较上周 0.23 (触底回升)",
             "tone": "neutral",
             "ref": "长期体能 CTL 38"
@@ -425,7 +425,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "12-19 18:06 · Mac / 恢复度 19:49 云端",
+        "updatedAt": "12-19 18:06 · Mac / 恢复度 00:37 云端",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "今日压力 30 + 静息心率 63 + 满血 100% → 绝佳训练窗口",
@@ -442,12 +442,12 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "",
             "color": "#F5C438",
             "values": [
-              59,
               67,
               53,
               52,
               49,
               30,
+              null,
               null
             ],
             "minY": 0,
@@ -460,24 +460,24 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "bpm",
             "color": "#E62334",
             "values": [
-              72,
               null,
               66,
               68,
               68,
               63,
+              null,
               null
             ],
             "minY": 58,
             "maxY": 76
           },
           "details": [
-            "压力 59 · 静息心率 72 bpm（本周最高）",
             "压力 67（本周最高）· 静息心率无记录",
             "压力 53 · 静息心率 66 bpm（睡眠 82 分回血）",
             "压力 52 · 静息心率 68 bpm",
             "压力 49 · 静息心率 68 bpm · 当日完成力量+爬坡",
             "压力 30（极度放松）· 静息心率 63 bpm（近月低位）· 恢复度 100%",
+            "等待 Mac 同步最新数据",
             "等待 Mac 同步最新数据"
           ]
         },
