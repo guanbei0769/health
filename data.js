@@ -1,17 +1,17 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-21 04:23",
+  "updatedAt": "2026-12-21 08:04",
   "refreshLog": {
     "dataCutoff": "2026-12-21",
     "scheduleLabel": "手动/云端按需刷新",
     "coros": {
-      "time": "04:23",
+      "time": "08:04",
       "status": "success",
-      "text": "高驰 04:23 云端已刷"
+      "text": "高驰 08:04 云端已刷"
     },
     "xunji": {
-      "time": "04:23",
+      "time": "08:04",
       "status": "success",
-      "text": "训记 04:23 云端已刷"
+      "text": "训记 08:04 云端已刷"
     }
   },
   "weeks": [
@@ -258,7 +258,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "12-21 04:23 · 云端全量",
+        "updatedAt": "12-21 08:04 · 云端全量",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
           "text": "近 7 天 1 练消耗 252 kcal + 负荷 44 TL → 稳住一周 3 练",
@@ -425,7 +425,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "12-19 18:06 · Mac / 恢复度 04:23 云端",
+        "updatedAt": "12-19 18:06 · Mac / 恢复度 08:04 云端",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "今日压力 30 + 静息心率 63 + 满血 100% → 绝佳训练窗口",
