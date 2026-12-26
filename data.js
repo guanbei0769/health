@@ -1,25 +1,636 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-26 19:33",
+  "updatedAt": "2026-12-26 19:50",
   "refreshLog": {
     "dataCutoff": "2026-12-26",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
     "isho": {
-      "time": "19:33",
+      "time": "19:50",
       "status": "success",
-      "text": "ISHO 19:33 已接入"
+      "text": "ISHO 19:50 已接入"
     },
     "coros": {
-      "time": "19:26",
+      "time": "19:50",
       "status": "success",
-      "text": "高驰 19:26 已刷新"
+      "text": "高驰 19:50 已刷新"
     },
     "xunji": {
-      "time": "19:26",
+      "time": "19:50",
       "status": "success",
-      "text": "训记 19:26 已刷新"
+      "text": "训记 19:50 已刷新"
     }
   },
   "weeks": [
+    {
+      "id": "2026-12-20_2026-12-26",
+      "label": "2026.12.20 — 12.26（近 7 天）",
+      "prevLabel": "2026.12.13 — 12.19",
+      "syncMeta": {
+        "latestDate": "2026-12-26",
+        "watchSyncedToday": true,
+        "missingTodayFields": []
+      },
+      "statusLevel": "warning",
+      "statusBadge": "压力心率 7 天极稳 · ISHO 睡眠已就绪 · 已停练 5 天该动起来",
+      "summary": {
+        "updatedAt": "12-26 19:50 · Mac",
+        "verdictLines": [
+          {
+            "label": "最近睡眠",
+            "text": "已切换至 ISHO 戒指并清空历史手表睡眠，今晚首晚佩戴后明早自动出完整睡眠、精力与夜间生理报告。"
+          },
+          {
+            "label": "最近锻炼",
+            "text": "偏少待重启——近 7 天仅 12/21 练过 1 次力量（48m / 4.1 吨 / 181 kcal，-71%），已连休 5 天、负荷比掉到 0.07。"
+          },
+          {
+            "label": "整体状态",
+            "text": "稳如磐石——连续 7 天静息心率稳压在 64–66 bpm（均 65.0，-2.0），今日压力仅 41（7 日均 48.7）、恢复度 100%。"
+          },
+          {
+            "label": "关键建议",
+            "items": [
+              "重启训练：已连休 5 天且今日满血 100%，明天安排「力量 + 45 分钟爬坡」拉起 0.07 负荷比。",
+              "首晚戴戒：今晚睡觉只戴 ISHO 戒指、尽量 01:00 前睡，明早同步后扣 1 验收首份戒指报告。",
+              "复测体重：已 7 天没称重（最新 12/19 的 68.6 kg），明早空腹称一次确认没反弹。"
+            ]
+          }
+        ],
+        "bullets": [
+          {
+            "tag": "整体定调",
+            "tone": "warning",
+            "lead": "身体恢复底子近一个月最稳，但运动量明显滑坡，明天正好借满血状态重启。",
+            "text": "近 7 天静息心率一天没超 66 bpm、日均压力降到 48.7，恢复度 100%；不过仅周一练过一次纯力量，近 8 天 0 次有氧导致负荷比跌到 0.07 谷底。"
+          },
+          {
+            "tag": "核心亮点",
+            "tone": "good",
+            "lead": "ISHO 智能戒指已正式接入，而且连续 7 天低心率 + 低压力给足了重启底气。",
+            "text": "从今晚起睡觉只戴 ISHO 戒指、白天戴高驰手表，睡眠与夜间生理精度会全面升级；今天压力低至 41、静息心率 64 bpm，状态非常清爽。"
+          }
+        ],
+        "kpis": [
+          {
+            "label": "7日平均主睡眠",
+            "value": "—",
+            "unit": "",
+            "delta": "已切 ISHO 戒指 · 待首晚采集",
+            "tone": "neutral",
+            "sparkline": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sparkColor": "#6C7BFF"
+          },
+          {
+            "label": "7日平均睡眠评分",
+            "value": "—",
+            "unit": "",
+            "delta": "已切 ISHO 戒指 · 待首晚采集",
+            "tone": "neutral",
+            "sparkline": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "sparkColor": "#6C7BFF"
+          },
+          {
+            "label": "7日运动时长",
+            "value": "0h 48m",
+            "unit": "",
+            "delta": "较上周 2h 05m (-62%)",
+            "tone": "danger",
+            "sparkline": [
+              0,
+              48,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sparkColor": "#00A870"
+          },
+          {
+            "label": "7日运动卡路里",
+            "value": "181",
+            "unit": "kcal",
+            "delta": "较上周 614 (-71%)",
+            "tone": "danger",
+            "sparkline": [
+              0,
+              181,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "sparkColor": "#00A870"
+          }
+        ]
+      },
+      "dates": [
+        "12/20",
+        "12/21",
+        "12/22",
+        "12/23",
+        "12/24",
+        "12/25",
+        "12/26"
+      ],
+      "sleep": {
+        "title": "睡眠评估",
+        "updatedAt": "12-26 19:50 · ISHO",
+        "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
+        "wowBadge": {
+          "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
+          "tone": "neutral"
+        },
+        "takeaways": [
+          "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
+        ],
+        "chart": {
+          "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
+          "primary": {
+            "label": "总睡眠时长 (h)",
+            "unit": "h",
+            "color": "#6C7BFF",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "minY": 0,
+            "maxY": 9
+          },
+          "secondary": {
+            "label": "深度睡眠时长 (h)",
+            "unit": "h",
+            "color": "#2CC5C5",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "minY": 0,
+            "maxY": 2,
+            "baseline": 1,
+            "baselineLabel": "深睡参考 1.0h"
+          },
+          "details": [
+            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
+            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
+            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
+            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
+            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
+            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
+            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
+          ]
+        },
+        "metrics": [],
+        "metricGroups": [
+          {
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
+          },
+          {
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
+            ]
+          }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
+        },
+        "steps": {
+          "analysisLead": "睡眠模块已切换为 ISHO 智能戒指专属双组视图，历史旧手表睡眠已全部清空。",
+          "analysisDetail": "当前 14 项细分指标与环境条均已就位，今晚首晚佩戴 ISHO 戒指后，将直接记录睡眠分期、精力评分、睡眠债、效率、HRV、血氧、呼吸率与体表温度。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
+        }
+      },
+      "sport": {
+        "title": "运动表现",
+        "updatedAt": "12-26 19:50 · Mac",
+        "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
+        "wowBadge": {
+          "text": "近 7 天仅 1 练 + 0 有氧致负荷比跌至 0.07 → 明天务必重启",
+          "tone": "danger"
+        },
+        "takeaways": [
+          "训练偏少：仅 12/21 完成 48 分钟全身力量（4,140 kg / 181 kcal），此后已连休 5 天。",
+          "有氧断档：连续 8 天无有氧爬坡，周总负荷 0 TL、负荷比跌到 0.07（Decreasing）。",
+          "称重空窗：近 7 天无新体重记录（最新 12/19 的 68.6 kg），明早空腹称一次验收。"
+        ],
+        "calendar": [
+          {
+            "date": "12/20",
+            "weekday": "周日",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/21",
+            "weekday": "周一",
+            "active": true,
+            "label": "力量训练",
+            "calories": 181,
+            "note": "48m · 胸背腿 20 组 · 4,140 kg"
+          },
+          {
+            "date": "12/22",
+            "weekday": "周二",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/23",
+            "weekday": "周三",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/24",
+            "weekday": "周四",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/25",
+            "weekday": "周五",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/26",
+            "weekday": "周六",
+            "active": false,
+            "label": "待训练",
+            "calories": 0,
+            "note": "截至 19:50 暂未训练"
+          }
+        ],
+        "chart": {
+          "emptyText": "近 7 天暂无新称重（最新为 12/19 的 68.6 kg）",
+          "primary": {
+            "label": "体重 (kg)",
+            "unit": "kg",
+            "color": "#2CC5C5",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "minY": 67.5,
+            "maxY": 71.5
+          },
+          "secondary": {
+            "label": "BMI",
+            "unit": "",
+            "color": "#E62334",
+            "values": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "minY": 23.5,
+            "maxY": 28,
+            "baseline": 24,
+            "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
+          },
+          "details": [
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）"
+          ]
+        },
+        "metrics": [
+          {
+            "label": "当前体重",
+            "value": "68.6 kg",
+            "delta": "近7天未称重 (12/19)",
+            "tone": "neutral",
+            "ref": "近30天均 70.09 (-1.49) · BMI 26.1"
+          },
+          {
+            "label": "周总运动时长",
+            "value": "0h 48m",
+            "delta": "较上周 2h 05m (-62%)",
+            "tone": "danger",
+            "ref": "纯力量 48m · 有氧 0m"
+          },
+          {
+            "label": "本周消耗卡路里",
+            "value": "181 kcal",
+            "delta": "较上周 614 (-71%)",
+            "tone": "danger",
+            "ref": "仅 12/21 训记力量 181 kcal"
+          },
+          {
+            "label": "本周力量总负重",
+            "value": "4,140 kg",
+            "delta": "较上周 9,770 (-58%)",
+            "tone": "danger",
+            "ref": "仅 12/21 单次 20 组"
+          },
+          {
+            "label": "周总训练负荷",
+            "value": "0 TL",
+            "delta": "较上周 44 TL (-100%)",
+            "tone": "danger",
+            "ref": "近30天周均 91 TL (-100%)"
+          },
+          {
+            "label": "当前负荷比",
+            "value": "0.07",
+            "delta": "较上周 0.23 (-0.16)",
+            "tone": "danger",
+            "ref": "Decreasing 谷底 · CTL 38"
+          }
+        ],
+        "steps": {
+          "analysisLead": "这周只在周一练了一次力量，近 8 天完全没有有氧，负荷比已经掉到了 0.07 谷底。",
+          "analysisDetail": "12/21 胸背腿力量推起 4,140 kg（20 组，48 分钟）之后已连休 5 天；高驰短期负荷 ATL 跌到 3，长期体能 CTL 勉强守在 38，同时 12/19 破 69 后已一周没称重。",
+          "adviceLead": "明天周日趁满血 100%，直接安排一次「力量 + 45–60 分钟爬坡」把运动节奏重新拉起来。",
+          "adviceDetail": "下周把目标定成「一周 3 练（每次力量后顺手走 45 分钟爬坡）」，明早空腹称一次体重看看 68.6 kg 守住了没有。"
+        }
+      },
+      "status": {
+        "title": "综合状态",
+        "updatedAt": "12-26 19:50 · Mac",
+        "subtitle": "日间压力与静息心率走势 · 体能基线",
+        "wowBadge": {
+          "text": "连续 7 天心率 64–66 + 今日压力 41 + 满血 100% → 极佳底子",
+          "tone": "good"
+        },
+        "takeaways": [
+          "心率极稳：近 7 天静息心率全勤稳在 64–66 bpm，均 65.0（较上周再降 2.0）。",
+          "压力温和：全周日均压力 48.7（较上周大降 4.7），今日压力低至 41 非常放松。",
+          "满电待练：当前恢复度 100%（Fresh），心肺与恢复底子完全具备高强度重启条件。"
+        ],
+        "chart": {
+          "primary": {
+            "label": "日间平均压力",
+            "unit": "",
+            "color": "#F5C438",
+            "values": [
+              45,
+              53,
+              44,
+              54,
+              50,
+              54,
+              41
+            ],
+            "minY": 0,
+            "maxY": 90,
+            "baseline": 48.7,
+            "baselineLabel": "7天压力均值 48.7"
+          },
+          "secondary": {
+            "label": "静息心率 (bpm)",
+            "unit": "bpm",
+            "color": "#E62334",
+            "values": [
+              65,
+              65,
+              65,
+              64,
+              66,
+              66,
+              64
+            ],
+            "minY": 58,
+            "maxY": 76
+          },
+          "details": [
+            "压力 45 · 静息心率 65 bpm",
+            "压力 53 · 静息心率 65 bpm · 完成力量训练",
+            "压力 44 · 静息心率 65 bpm",
+            "压力 54 · 静息心率 64 bpm",
+            "压力 50 · 静息心率 66 bpm",
+            "压力 54 · 静息心率 66 bpm",
+            "压力 41（本周最低）· 静息心率 64 bpm · 恢复度 100%"
+          ]
+        },
+        "metrics": [
+          {
+            "label": "当前恢复度",
+            "value": "100%",
+            "delta": "Fresh · 完全恢复 0h",
+            "tone": "good",
+            "ref": "长期负荷 CTL 维持 38"
+          },
+          {
+            "label": "平均静息心率",
+            "value": "65.0 bpm",
+            "delta": "较上周 67.0 (-2.0)",
+            "tone": "good",
+            "ref": "近30天均 66.0 bpm (-1.0)"
+          },
+          {
+            "label": "日均压力指数",
+            "value": "48.7",
+            "delta": "较上周 53.4 (-4.7)",
+            "tone": "good",
+            "ref": "近30天均 50.2 (-1.5)"
+          },
+          {
+            "label": "体能评估基线",
+            "value": "VO2max 44",
+            "delta": "跑力 73 · 阈值 5:15/km",
+            "tone": "neutral",
+            "ref": "半马 1:59:29 · 全马 4:14:21"
+          }
+        ],
+        "steps": {
+          "analysisLead": "近 7 天静息心率和日间压力是近一个月最稳的一周，身体完全没有任何疲劳积压。",
+          "analysisDetail": "12/20 至今天连续 7 天静息心率纹丝不动地稳在 64–66 bpm（均值 65.0，较上周又降了 2 bpm），全周日均压力 48.7、今天仅 41，恢复度满格 100%。",
+          "adviceLead": "状态已经养得非常足，明天直接进健身房开练，把这么好的恢复底子转化成体能和减脂成果。",
+          "adviceDetail": "以后晚上只戴 ISHO 戒指，这里「静息心率」也会无缝切到戒指整晚测出的更精准数值，白天压力继续由高驰手表负责。"
+        }
+      },
+      "advice": {
+        "training": [
+          "已连休 5 天且负荷比掉到 0.07，明天周日安排「力量 + 45–60 分钟爬坡」重启节奏。",
+          "下周凑够一周 3 练（力量后顺手加 45 分钟爬坡），把负荷比拉回 0.6+。"
+        ],
+        "recovery": [
+          "今晚首晚佩戴 ISHO 智能戒指入睡，尽量 01:00 前躺下，明早同步后扣 1 验收首份戒指报告。",
+          "明早空腹称一次体重（已 7 天未更新），确认 68.6 kg 战果是否守住。"
+        ]
+      }
+    },
     {
       "id": "2026-12-17_2026-12-23",
       "label": "2026.12.17 — 12.23（近 7 天）",
