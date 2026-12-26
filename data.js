@@ -1,12 +1,12 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-26 19:26",
+  "updatedAt": "2026-12-26 19:33",
   "refreshLog": {
     "dataCutoff": "2026-12-26",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
     "isho": {
-      "time": "19:26",
+      "time": "19:33",
       "status": "success",
-      "text": "ISHO 19:26 已接入"
+      "text": "ISHO 19:33 已接入"
     },
     "coros": {
       "time": "19:26",
@@ -151,7 +151,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-26 19:26 · ISHO",
+        "updatedAt": "12-26 19:33 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
@@ -159,8 +159,8 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "扩展能力：除总睡/深睡/REM 外，新增精力评分、睡眠债、HRV、血氧、呼吸率与体表温度。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可看到完整夜间报告。"
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
         ],
         "chart": {
           "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
@@ -208,130 +208,153 @@ window.COROS_DASHBOARD_DATA = {
             "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
           ]
         },
-        "metrics": [
+        "metrics": [],
+        "metricGroups": [
           {
-            "label": "平均睡眠评分",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "ISHO 戒指睡眠总分 (0–100)"
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
           },
           {
-            "label": "平均深睡比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 15%–25%"
-          },
-          {
-            "label": "平均 REM 比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 20%–25%"
-          },
-          {
-            "label": "平均主睡眠时长",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "对比每日建议睡眠需求"
-          },
-          {
-            "label": "平均入睡时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "建议稳在 00:30 前入睡"
-          },
-          {
-            "label": "平均起床时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "固定起床最稳生物钟"
-          }
-        ],
-        "ishoPanel": {
-          "title": "ISHO 戒指专属 · 精力与夜间生理监测",
-          "statusTag": "已连通 · 待首晚佩戴",
-          "items": [
-            {
-              "label": "今日精力评分",
-              "value": "—",
-              "sub": "0–100 分 · 待首晚计算",
-              "tone": "neutral"
-            },
-            {
-              "label": "当前睡眠债",
-              "value": "—",
-              "sub": "建议睡眠对比 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "睡眠效率",
-              "value": "—",
-              "sub": "入睡耗时 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间平均 HRV",
-              "value": "—",
-              "sub": "RMSSD (ms) · 个人基线待建立",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间静息心率",
-              "value": "—",
-              "sub": "睡眠最低稳态心率 (bpm)",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间血氧 SpO2",
-              "value": "—",
-              "sub": "正常参考 95%–100%",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间呼吸率",
-              "value": "—",
-              "sub": "正常参考 12–18 次/分",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间体表温度",
-              "value": "—",
-              "sub": "较个人基线偏离 (℃)",
-              "tone": "neutral"
-            }
-          ],
-          "env": {
-            "title": "睡眠环境监测",
-            "items": [
-              {
-                "label": "室温",
-                "value": "—"
-              },
-              {
-                "label": "湿度",
-                "value": "—"
-              },
-              {
-                "label": "光照",
-                "value": "—"
-              },
-              {
-                "label": "噪音",
-                "value": "—"
-              }
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
             ]
           }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已全面升级为 ISHO 智能戒指专属视图，历史旧手表睡眠数据已清空。",
-          "analysisDetail": "现在网页已准备好承接 ISHO 戒指提供的全部高阶指标：包含睡眠分期、精力评分、睡眠债、睡眠效率、夜间 HRV、夜间静息心率、血氧、呼吸率、体表温度以及睡眠环境监测。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据将自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有空白卡片和双轴曲线都会自动填满。"
+          "analysisLead": "睡眠模块已按「睡眠质量与作息」和「分期与夜间生理」两组完成排版，历史旧手表睡眠已清空。",
+          "analysisDetail": "所有指标全部采用原生平级卡片展示，不再嵌套多余外框，桌面端上下均为 4+3 对称网格，手机端自动折成双列阅读。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
         }
       },
       "sport": {
@@ -738,7 +761,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-26 19:26 · ISHO",
+        "updatedAt": "12-26 19:33 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
@@ -746,8 +769,8 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "扩展能力：除总睡/深睡/REM 外，新增精力评分、睡眠债、HRV、血氧、呼吸率与体表温度。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可看到完整夜间报告。"
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
         ],
         "chart": {
           "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
@@ -795,130 +818,153 @@ window.COROS_DASHBOARD_DATA = {
             "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
           ]
         },
-        "metrics": [
+        "metrics": [],
+        "metricGroups": [
           {
-            "label": "平均睡眠评分",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "ISHO 戒指睡眠总分 (0–100)"
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
           },
           {
-            "label": "平均深睡比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 15%–25%"
-          },
-          {
-            "label": "平均 REM 比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 20%–25%"
-          },
-          {
-            "label": "平均主睡眠时长",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "对比每日建议睡眠需求"
-          },
-          {
-            "label": "平均入睡时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "建议稳在 00:30 前入睡"
-          },
-          {
-            "label": "平均起床时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "固定起床最稳生物钟"
-          }
-        ],
-        "ishoPanel": {
-          "title": "ISHO 戒指专属 · 精力与夜间生理监测",
-          "statusTag": "已连通 · 待首晚佩戴",
-          "items": [
-            {
-              "label": "今日精力评分",
-              "value": "—",
-              "sub": "0–100 分 · 待首晚计算",
-              "tone": "neutral"
-            },
-            {
-              "label": "当前睡眠债",
-              "value": "—",
-              "sub": "建议睡眠对比 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "睡眠效率",
-              "value": "—",
-              "sub": "入睡耗时 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间平均 HRV",
-              "value": "—",
-              "sub": "RMSSD (ms) · 个人基线待建立",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间静息心率",
-              "value": "—",
-              "sub": "睡眠最低稳态心率 (bpm)",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间血氧 SpO2",
-              "value": "—",
-              "sub": "正常参考 95%–100%",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间呼吸率",
-              "value": "—",
-              "sub": "正常参考 12–18 次/分",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间体表温度",
-              "value": "—",
-              "sub": "较个人基线偏离 (℃)",
-              "tone": "neutral"
-            }
-          ],
-          "env": {
-            "title": "睡眠环境监测",
-            "items": [
-              {
-                "label": "室温",
-                "value": "—"
-              },
-              {
-                "label": "湿度",
-                "value": "—"
-              },
-              {
-                "label": "光照",
-                "value": "—"
-              },
-              {
-                "label": "噪音",
-                "value": "—"
-              }
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
             ]
           }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已全面升级为 ISHO 智能戒指专属视图，历史旧手表睡眠数据已清空。",
-          "analysisDetail": "现在网页已准备好承接 ISHO 戒指提供的全部高阶指标：包含睡眠分期、精力评分、睡眠债、睡眠效率、夜间 HRV、夜间静息心率、血氧、呼吸率、体表温度以及睡眠环境监测。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据将自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有空白卡片和双轴曲线都会自动填满。"
+          "analysisLead": "睡眠模块已按「睡眠质量与作息」和「分期与夜间生理」两组完成排版，历史旧手表睡眠已清空。",
+          "analysisDetail": "所有指标全部采用原生平级卡片展示，不再嵌套多余外框，桌面端上下均为 4+3 对称网格，手机端自动折成双列阅读。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
         }
       },
       "sport": {
@@ -1325,7 +1371,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-26 19:26 · ISHO",
+        "updatedAt": "12-26 19:33 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
@@ -1333,8 +1379,8 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "扩展能力：除总睡/深睡/REM 外，新增精力评分、睡眠债、HRV、血氧、呼吸率与体表温度。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可看到完整夜间报告。"
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
         ],
         "chart": {
           "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
@@ -1382,130 +1428,153 @@ window.COROS_DASHBOARD_DATA = {
             "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
           ]
         },
-        "metrics": [
+        "metrics": [],
+        "metricGroups": [
           {
-            "label": "平均睡眠评分",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "ISHO 戒指睡眠总分 (0–100)"
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
           },
           {
-            "label": "平均深睡比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 15%–25%"
-          },
-          {
-            "label": "平均 REM 比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 20%–25%"
-          },
-          {
-            "label": "平均主睡眠时长",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "对比每日建议睡眠需求"
-          },
-          {
-            "label": "平均入睡时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "建议稳在 00:30 前入睡"
-          },
-          {
-            "label": "平均起床时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "固定起床最稳生物钟"
-          }
-        ],
-        "ishoPanel": {
-          "title": "ISHO 戒指专属 · 精力与夜间生理监测",
-          "statusTag": "已连通 · 待首晚佩戴",
-          "items": [
-            {
-              "label": "今日精力评分",
-              "value": "—",
-              "sub": "0–100 分 · 待首晚计算",
-              "tone": "neutral"
-            },
-            {
-              "label": "当前睡眠债",
-              "value": "—",
-              "sub": "建议睡眠对比 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "睡眠效率",
-              "value": "—",
-              "sub": "入睡耗时 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间平均 HRV",
-              "value": "—",
-              "sub": "RMSSD (ms) · 个人基线待建立",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间静息心率",
-              "value": "—",
-              "sub": "睡眠最低稳态心率 (bpm)",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间血氧 SpO2",
-              "value": "—",
-              "sub": "正常参考 95%–100%",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间呼吸率",
-              "value": "—",
-              "sub": "正常参考 12–18 次/分",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间体表温度",
-              "value": "—",
-              "sub": "较个人基线偏离 (℃)",
-              "tone": "neutral"
-            }
-          ],
-          "env": {
-            "title": "睡眠环境监测",
-            "items": [
-              {
-                "label": "室温",
-                "value": "—"
-              },
-              {
-                "label": "湿度",
-                "value": "—"
-              },
-              {
-                "label": "光照",
-                "value": "—"
-              },
-              {
-                "label": "噪音",
-                "value": "—"
-              }
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
             ]
           }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已全面升级为 ISHO 智能戒指专属视图，历史旧手表睡眠数据已清空。",
-          "analysisDetail": "现在网页已准备好承接 ISHO 戒指提供的全部高阶指标：包含睡眠分期、精力评分、睡眠债、睡眠效率、夜间 HRV、夜间静息心率、血氧、呼吸率、体表温度以及睡眠环境监测。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据将自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有空白卡片和双轴曲线都会自动填满。"
+          "analysisLead": "睡眠模块已按「睡眠质量与作息」和「分期与夜间生理」两组完成排版，历史旧手表睡眠已清空。",
+          "analysisDetail": "所有指标全部采用原生平级卡片展示，不再嵌套多余外框，桌面端上下均为 4+3 对称网格，手机端自动折成双列阅读。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
         }
       },
       "sport": {
@@ -1912,7 +1981,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-26 19:26 · ISHO",
+        "updatedAt": "12-26 19:33 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
@@ -1920,8 +1989,8 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "扩展能力：除总睡/深睡/REM 外，新增精力评分、睡眠债、HRV、血氧、呼吸率与体表温度。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可看到完整夜间报告。"
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
         ],
         "chart": {
           "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
@@ -1969,130 +2038,153 @@ window.COROS_DASHBOARD_DATA = {
             "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
           ]
         },
-        "metrics": [
+        "metrics": [],
+        "metricGroups": [
           {
-            "label": "平均睡眠评分",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "ISHO 戒指睡眠总分 (0–100)"
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
           },
           {
-            "label": "平均深睡比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 15%–25%"
-          },
-          {
-            "label": "平均 REM 比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 20%–25%"
-          },
-          {
-            "label": "平均主睡眠时长",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "对比每日建议睡眠需求"
-          },
-          {
-            "label": "平均入睡时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "建议稳在 00:30 前入睡"
-          },
-          {
-            "label": "平均起床时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "固定起床最稳生物钟"
-          }
-        ],
-        "ishoPanel": {
-          "title": "ISHO 戒指专属 · 精力与夜间生理监测",
-          "statusTag": "已连通 · 待首晚佩戴",
-          "items": [
-            {
-              "label": "今日精力评分",
-              "value": "—",
-              "sub": "0–100 分 · 待首晚计算",
-              "tone": "neutral"
-            },
-            {
-              "label": "当前睡眠债",
-              "value": "—",
-              "sub": "建议睡眠对比 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "睡眠效率",
-              "value": "—",
-              "sub": "入睡耗时 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间平均 HRV",
-              "value": "—",
-              "sub": "RMSSD (ms) · 个人基线待建立",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间静息心率",
-              "value": "—",
-              "sub": "睡眠最低稳态心率 (bpm)",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间血氧 SpO2",
-              "value": "—",
-              "sub": "正常参考 95%–100%",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间呼吸率",
-              "value": "—",
-              "sub": "正常参考 12–18 次/分",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间体表温度",
-              "value": "—",
-              "sub": "较个人基线偏离 (℃)",
-              "tone": "neutral"
-            }
-          ],
-          "env": {
-            "title": "睡眠环境监测",
-            "items": [
-              {
-                "label": "室温",
-                "value": "—"
-              },
-              {
-                "label": "湿度",
-                "value": "—"
-              },
-              {
-                "label": "光照",
-                "value": "—"
-              },
-              {
-                "label": "噪音",
-                "value": "—"
-              }
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
             ]
           }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已全面升级为 ISHO 智能戒指专属视图，历史旧手表睡眠数据已清空。",
-          "analysisDetail": "现在网页已准备好承接 ISHO 戒指提供的全部高阶指标：包含睡眠分期、精力评分、睡眠债、睡眠效率、夜间 HRV、夜间静息心率、血氧、呼吸率、体表温度以及睡眠环境监测。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据将自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有空白卡片和双轴曲线都会自动填满。"
+          "analysisLead": "睡眠模块已按「睡眠质量与作息」和「分期与夜间生理」两组完成排版，历史旧手表睡眠已清空。",
+          "analysisDetail": "所有指标全部采用原生平级卡片展示，不再嵌套多余外框，桌面端上下均为 4+3 对称网格，手机端自动折成双列阅读。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
         }
       },
       "sport": {
@@ -2499,7 +2591,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-26 19:26 · ISHO",
+        "updatedAt": "12-26 19:33 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
@@ -2507,8 +2599,8 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "扩展能力：除总睡/深睡/REM 外，新增精力评分、睡眠债、HRV、血氧、呼吸率与体表温度。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可看到完整夜间报告。"
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
         ],
         "chart": {
           "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
@@ -2556,130 +2648,153 @@ window.COROS_DASHBOARD_DATA = {
             "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
           ]
         },
-        "metrics": [
+        "metrics": [],
+        "metricGroups": [
           {
-            "label": "平均睡眠评分",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "ISHO 戒指睡眠总分 (0–100)"
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
           },
           {
-            "label": "平均深睡比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 15%–25%"
-          },
-          {
-            "label": "平均 REM 比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 20%–25%"
-          },
-          {
-            "label": "平均主睡眠时长",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "对比每日建议睡眠需求"
-          },
-          {
-            "label": "平均入睡时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "建议稳在 00:30 前入睡"
-          },
-          {
-            "label": "平均起床时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "固定起床最稳生物钟"
-          }
-        ],
-        "ishoPanel": {
-          "title": "ISHO 戒指专属 · 精力与夜间生理监测",
-          "statusTag": "已连通 · 待首晚佩戴",
-          "items": [
-            {
-              "label": "今日精力评分",
-              "value": "—",
-              "sub": "0–100 分 · 待首晚计算",
-              "tone": "neutral"
-            },
-            {
-              "label": "当前睡眠债",
-              "value": "—",
-              "sub": "建议睡眠对比 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "睡眠效率",
-              "value": "—",
-              "sub": "入睡耗时 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间平均 HRV",
-              "value": "—",
-              "sub": "RMSSD (ms) · 个人基线待建立",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间静息心率",
-              "value": "—",
-              "sub": "睡眠最低稳态心率 (bpm)",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间血氧 SpO2",
-              "value": "—",
-              "sub": "正常参考 95%–100%",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间呼吸率",
-              "value": "—",
-              "sub": "正常参考 12–18 次/分",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间体表温度",
-              "value": "—",
-              "sub": "较个人基线偏离 (℃)",
-              "tone": "neutral"
-            }
-          ],
-          "env": {
-            "title": "睡眠环境监测",
-            "items": [
-              {
-                "label": "室温",
-                "value": "—"
-              },
-              {
-                "label": "湿度",
-                "value": "—"
-              },
-              {
-                "label": "光照",
-                "value": "—"
-              },
-              {
-                "label": "噪音",
-                "value": "—"
-              }
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
             ]
           }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已全面升级为 ISHO 智能戒指专属视图，历史旧手表睡眠数据已清空。",
-          "analysisDetail": "现在网页已准备好承接 ISHO 戒指提供的全部高阶指标：包含睡眠分期、精力评分、睡眠债、睡眠效率、夜间 HRV、夜间静息心率、血氧、呼吸率、体表温度以及睡眠环境监测。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据将自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有空白卡片和双轴曲线都会自动填满。"
+          "analysisLead": "睡眠模块已按「睡眠质量与作息」和「分期与夜间生理」两组完成排版，历史旧手表睡眠已清空。",
+          "analysisDetail": "所有指标全部采用原生平级卡片展示，不再嵌套多余外框，桌面端上下均为 4+3 对称网格，手机端自动折成双列阅读。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
         }
       },
       "sport": {
@@ -3086,7 +3201,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-26 19:26 · ISHO",
+        "updatedAt": "12-26 19:33 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
@@ -3094,8 +3209,8 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "扩展能力：除总睡/深睡/REM 外，新增精力评分、睡眠债、HRV、血氧、呼吸率与体表温度。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可看到完整夜间报告。"
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
         ],
         "chart": {
           "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
@@ -3143,130 +3258,153 @@ window.COROS_DASHBOARD_DATA = {
             "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
           ]
         },
-        "metrics": [
+        "metrics": [],
+        "metricGroups": [
           {
-            "label": "平均睡眠评分",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "ISHO 戒指睡眠总分 (0–100)"
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
           },
           {
-            "label": "平均深睡比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 15%–25%"
-          },
-          {
-            "label": "平均 REM 比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 20%–25%"
-          },
-          {
-            "label": "平均主睡眠时长",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "对比每日建议睡眠需求"
-          },
-          {
-            "label": "平均入睡时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "建议稳在 00:30 前入睡"
-          },
-          {
-            "label": "平均起床时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "固定起床最稳生物钟"
-          }
-        ],
-        "ishoPanel": {
-          "title": "ISHO 戒指专属 · 精力与夜间生理监测",
-          "statusTag": "已连通 · 待首晚佩戴",
-          "items": [
-            {
-              "label": "今日精力评分",
-              "value": "—",
-              "sub": "0–100 分 · 待首晚计算",
-              "tone": "neutral"
-            },
-            {
-              "label": "当前睡眠债",
-              "value": "—",
-              "sub": "建议睡眠对比 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "睡眠效率",
-              "value": "—",
-              "sub": "入睡耗时 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间平均 HRV",
-              "value": "—",
-              "sub": "RMSSD (ms) · 个人基线待建立",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间静息心率",
-              "value": "—",
-              "sub": "睡眠最低稳态心率 (bpm)",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间血氧 SpO2",
-              "value": "—",
-              "sub": "正常参考 95%–100%",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间呼吸率",
-              "value": "—",
-              "sub": "正常参考 12–18 次/分",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间体表温度",
-              "value": "—",
-              "sub": "较个人基线偏离 (℃)",
-              "tone": "neutral"
-            }
-          ],
-          "env": {
-            "title": "睡眠环境监测",
-            "items": [
-              {
-                "label": "室温",
-                "value": "—"
-              },
-              {
-                "label": "湿度",
-                "value": "—"
-              },
-              {
-                "label": "光照",
-                "value": "—"
-              },
-              {
-                "label": "噪音",
-                "value": "—"
-              }
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
             ]
           }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已全面升级为 ISHO 智能戒指专属视图，历史旧手表睡眠数据已清空。",
-          "analysisDetail": "现在网页已准备好承接 ISHO 戒指提供的全部高阶指标：包含睡眠分期、精力评分、睡眠债、睡眠效率、夜间 HRV、夜间静息心率、血氧、呼吸率、体表温度以及睡眠环境监测。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据将自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有空白卡片和双轴曲线都会自动填满。"
+          "analysisLead": "睡眠模块已按「睡眠质量与作息」和「分期与夜间生理」两组完成排版，历史旧手表睡眠已清空。",
+          "analysisDetail": "所有指标全部采用原生平级卡片展示，不再嵌套多余外框，桌面端上下均为 4+3 对称网格，手机端自动折成双列阅读。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
         }
       },
       "sport": {
@@ -3673,7 +3811,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-26 19:26 · ISHO",
+        "updatedAt": "12-26 19:33 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
@@ -3681,8 +3819,8 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "扩展能力：除总睡/深睡/REM 外，新增精力评分、睡眠债、HRV、血氧、呼吸率与体表温度。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可看到完整夜间报告。"
+          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
+          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
         ],
         "chart": {
           "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
@@ -3730,130 +3868,153 @@ window.COROS_DASHBOARD_DATA = {
             "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
           ]
         },
-        "metrics": [
+        "metrics": [],
+        "metricGroups": [
           {
-            "label": "平均睡眠评分",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "ISHO 戒指睡眠总分 (0–100)"
+            "title": "睡眠质量与作息",
+            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "rows": [
+              [
+                {
+                  "label": "平均睡眠评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "ISHO 睡眠总分 (0–100)"
+                },
+                {
+                  "label": "今日精力评分",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "日间精力总分 (0–100)"
+                },
+                {
+                  "label": "睡眠效率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考 ≥85% · 含入睡耗时"
+                },
+                {
+                  "label": "当前睡眠债",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "对比每日建议睡眠需求"
+                }
+              ],
+              [
+                {
+                  "label": "平均主睡眠时长",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "近 7 天主睡眠均值"
+                },
+                {
+                  "label": "平均入睡时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "建议稳在 00:30 前入睡"
+                },
+                {
+                  "label": "平均起床时间",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "固定起床最稳生物钟"
+                }
+              ]
+            ]
           },
           {
-            "label": "平均深睡比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 15%–25%"
-          },
-          {
-            "label": "平均 REM 比例",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "参考区间 20%–25%"
-          },
-          {
-            "label": "平均主睡眠时长",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "对比每日建议睡眠需求"
-          },
-          {
-            "label": "平均入睡时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "建议稳在 00:30 前入睡"
-          },
-          {
-            "label": "平均起床时间",
-            "value": "—",
-            "delta": "待 ISHO 首晚采集",
-            "tone": "neutral",
-            "ref": "固定起床最稳生物钟"
-          }
-        ],
-        "ishoPanel": {
-          "title": "ISHO 戒指专属 · 精力与夜间生理监测",
-          "statusTag": "已连通 · 待首晚佩戴",
-          "items": [
-            {
-              "label": "今日精力评分",
-              "value": "—",
-              "sub": "0–100 分 · 待首晚计算",
-              "tone": "neutral"
-            },
-            {
-              "label": "当前睡眠债",
-              "value": "—",
-              "sub": "建议睡眠对比 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "睡眠效率",
-              "value": "—",
-              "sub": "入睡耗时 · 待采集",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间平均 HRV",
-              "value": "—",
-              "sub": "RMSSD (ms) · 个人基线待建立",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间静息心率",
-              "value": "—",
-              "sub": "睡眠最低稳态心率 (bpm)",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间血氧 SpO2",
-              "value": "—",
-              "sub": "正常参考 95%–100%",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间呼吸率",
-              "value": "—",
-              "sub": "正常参考 12–18 次/分",
-              "tone": "neutral"
-            },
-            {
-              "label": "夜间体表温度",
-              "value": "—",
-              "sub": "较个人基线偏离 (℃)",
-              "tone": "neutral"
-            }
-          ],
-          "env": {
-            "title": "睡眠环境监测",
-            "items": [
-              {
-                "label": "室温",
-                "value": "—"
-              },
-              {
-                "label": "湿度",
-                "value": "—"
-              },
-              {
-                "label": "光照",
-                "value": "—"
-              },
-              {
-                "label": "噪音",
-                "value": "—"
-              }
+            "title": "分期与夜间生理",
+            "sub": "ISHO 戒指整晚连续监测",
+            "rows": [
+              [
+                {
+                  "label": "平均深睡比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 15%–25%"
+                },
+                {
+                  "label": "平均 REM 比例",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "参考区间 20%–25%"
+                },
+                {
+                  "label": "夜间静息心率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "睡眠最低稳态心率 (bpm)"
+                },
+                {
+                  "label": "夜间平均 HRV",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "RMSSD (ms) · 基线待建立"
+                }
+              ],
+              [
+                {
+                  "label": "夜间血氧 SpO2",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 95%–100%"
+                },
+                {
+                  "label": "夜间呼吸率",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "正常参考 12–18 次/分"
+                },
+                {
+                  "label": "夜间体表温度",
+                  "value": "—",
+                  "delta": "待 ISHO 首晚采集",
+                  "tone": "neutral",
+                  "ref": "较个人基线偏离 (℃)"
+                }
+              ]
             ]
           }
+        ],
+        "env": {
+          "title": "睡眠环境监测",
+          "items": [
+            {
+              "label": "室温",
+              "value": "—"
+            },
+            {
+              "label": "湿度",
+              "value": "—"
+            },
+            {
+              "label": "光照",
+              "value": "—"
+            },
+            {
+              "label": "噪音",
+              "value": "—"
+            }
+          ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已全面升级为 ISHO 智能戒指专属视图，历史旧手表睡眠数据已清空。",
-          "analysisDetail": "现在网页已准备好承接 ISHO 戒指提供的全部高阶指标：包含睡眠分期、精力评分、睡眠债、睡眠效率、夜间 HRV、夜间静息心率、血氧、呼吸率、体表温度以及睡眠环境监测。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据将自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有空白卡片和双轴曲线都会自动填满。"
+          "analysisLead": "睡眠模块已按「睡眠质量与作息」和「分期与夜间生理」两组完成排版，历史旧手表睡眠已清空。",
+          "analysisDetail": "所有指标全部采用原生平级卡片展示，不再嵌套多余外框，桌面端上下均为 4+3 对称网格，手机端自动折成双列阅读。",
+          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
+          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
         }
       },
       "sport": {

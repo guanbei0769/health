@@ -920,94 +920,46 @@
       line-height: 1.35;
     }
 
-    /* ISHO Ring extended biometrics & energy panel */
-    .isho-panel {
-      margin-top: 14px;
-      padding: 14px 16px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    /* Grouped KPI rows (ISHO sleep A/B groups, flat native cards) */
+    .metric-group {
+      margin-top: 16px;
     }
-    .isho-panel-head {
+    .metric-group:first-of-type {
+      margin-top: 14px;
+    }
+    .metric-group-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .isho-panel-title {
-      font-size: 12.5px;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
     }
-    .isho-panel-tag {
+    .metric-group-sub {
       font-size: 11px;
       font-weight: 500;
-      color: var(--coros-indigo);
-      background: rgba(108, 123, 255, 0.14);
-      border: 1px solid rgba(108, 123, 255, 0.28);
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .isho-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .isho-cell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      min-width: 0;
-    }
-    .isho-cell-label {
-      font-size: 11.5px;
       color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-      margin-bottom: 4px;
     }
-    .isho-cell-value {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
+    .metric-group .kpi-grid {
+      margin-top: 0;
     }
-    .isho-cell-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .isho-cell-sub.good { color: var(--good); }
-    .isho-cell-sub.danger { color: var(--danger); }
-    .isho-env-bar {
+    .metric-group .kpi-grid + .kpi-grid {
       margin-top: 10px;
-      padding: 8px 12px;
-      background: var(--surface);
+    }
+    .isho-env-bar {
+      margin-top: 12px;
+      padding: 9px 14px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 14px;
-      font-size: 11.5px;
+      gap: 6px 16px;
+      font-size: 12px;
       color: var(--text-muted);
     }
     .isho-env-title {
@@ -1416,18 +1368,11 @@
       .cal-day {
         scroll-snap-align: start;
       }
-      .isho-panel {
-        padding: 12px;
+      .metric-group {
+        margin-top: 14px;
       }
-      .isho-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .isho-cell {
-        padding: 9px 10px;
-      }
-      .isho-cell-value {
-        font-size: 16px;
+      .metric-group .kpi-grid + .kpi-grid {
+        margin-top: 8px;
       }
       .chart-svg {
         height: 220px;
@@ -2105,7 +2050,7 @@
       });
 
       if (chartCfg.emptyText && p.values.every(v => v === null || v === undefined) && s.values.every(v => v === null || v === undefined)) {
-        svg += `<text x="${W / 2}" y="${padT + plotH / 2 + 4}" text-anchor="middle" font-size="${isMobile ? 11.5 : 13}" fill="var(--text-muted)">${chartCfg.emptyText}</text>`;
+        svg += `<text x="${W / 2}" y="${padT + plotH * 0.34}" text-anchor="middle" font-size="${isMobile ? 11.5 : 13}" fill="var(--text-muted)">${chartCfg.emptyText}</text>`;
       }
 
       const barW = isMobile ? 20 : 36;
@@ -2249,16 +2194,37 @@
           <div id="${tipId}" class="tooltip"></div>
         </div>
 
-        <div class="kpi-grid ${mod.metrics.length === 6 ? 'cols-3' : mod.metrics.length === 5 ? 'cols-5' : ''}">
-          ${mod.metrics.map(m => `
-            <div class="kpi has-tip" data-metric="${m.label}">
-              <div class="kpi-label"><span class="kpi-label-left">${KPI_ICON_MAP[m.label] || ''}${m.label}</span><span class="kpi-help-icon">?</span></div>
-              <div class="kpi-value-row"><span class="kpi-value">${m.value}</span></div>
-              <div class="kpi-delta ${m.tone}">${m.delta}</div>
-              <div class="kpi-ref">${m.ref}</div>
+        ${(mod.metricGroups && mod.metricGroups.length) ? mod.metricGroups.map(g => `
+          <div class="metric-group">
+            <div class="metric-group-head">
+              <span>${g.title}</span>
+              ${g.sub ? `<span class="metric-group-sub">${g.sub}</span>` : ''}
             </div>
-          `).join('')}
-        </div>
+            ${(g.rows || []).map(row => `
+              <div class="kpi-grid ${row.length === 3 ? 'cols-3' : row.length === 5 ? 'cols-5' : ''}">
+                ${row.map(m => `
+                  <div class="kpi has-tip" data-metric="${m.label}">
+                    <div class="kpi-label"><span class="kpi-label-left">${KPI_ICON_MAP[m.label] || ''}${m.label}</span><span class="kpi-help-icon">?</span></div>
+                    <div class="kpi-value-row"><span class="kpi-value">${m.value}</span></div>
+                    <div class="kpi-delta ${m.tone}">${m.delta}</div>
+                    <div class="kpi-ref">${m.ref}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+        `).join('') : `
+          <div class="kpi-grid ${mod.metrics.length === 6 ? 'cols-3' : mod.metrics.length === 5 ? 'cols-5' : ''}">
+            ${mod.metrics.map(m => `
+              <div class="kpi has-tip" data-metric="${m.label}">
+                <div class="kpi-label"><span class="kpi-label-left">${KPI_ICON_MAP[m.label] || ''}${m.label}</span><span class="kpi-help-icon">?</span></div>
+                <div class="kpi-value-row"><span class="kpi-value">${m.value}</span></div>
+                <div class="kpi-delta ${m.tone}">${m.delta}</div>
+                <div class="kpi-ref">${m.ref}</div>
+              </div>
+            `).join('')}
+          </div>
+        `}
 
         ${extraHtml}
 
@@ -2280,30 +2246,13 @@
     function renderWeek(w) {
       renderSummary(w);
 
-      const ishoHtml = (w.sleep && w.sleep.ishoPanel) ? `
-        <div class="isho-panel">
-          <div class="isho-panel-head">
-            <div class="isho-panel-title">${COROS_ICONS.moon}<span>${w.sleep.ishoPanel.title || 'ISHO 戒指专属 · 精力与夜间生理监测'}</span></div>
-            ${w.sleep.ishoPanel.statusTag ? `<span class="isho-panel-tag">${w.sleep.ishoPanel.statusTag}</span>` : ''}
-          </div>
-          <div class="isho-grid">
-            ${(w.sleep.ishoPanel.items || []).map(item => `
-              <div class="isho-cell kpi has-tip" data-metric="${item.label}">
-                <div class="isho-cell-label"><span>${item.label}</span><span class="kpi-help-icon">?</span></div>
-                <div class="isho-cell-value">${item.value}</div>
-                <div class="isho-cell-sub ${item.tone || ''}">${item.sub || ''}</div>
-              </div>
-            `).join('')}
-          </div>
-          ${w.sleep.ishoPanel.env ? `
-            <div class="isho-env-bar">
-              <span class="isho-env-title">${w.sleep.ishoPanel.env.title || '睡眠环境监测'}</span>
-              ${(w.sleep.ishoPanel.env.items || []).map(e => `<span class="isho-env-item">${e.label} <strong>${e.value}</strong></span>`).join('')}
-            </div>
-          ` : ''}
+      const envHtml = (w.sleep && w.sleep.env) ? `
+        <div class="isho-env-bar">
+          <span class="isho-env-title">${w.sleep.env.title || '睡眠环境监测'}</span>
+          ${(w.sleep.env.items || []).map(e => `<span class="isho-env-item">${e.label} <strong>${e.value}</strong></span>`).join('')}
         </div>
       ` : '';
-      renderModule('sleep-section', COROS_ICONS.sleep, w.sleep, w.dates, ishoHtml);
+      renderModule('sleep-section', COROS_ICONS.sleep, w.sleep, w.dates, envHtml);
 
       const calHtml = (w.sport.calendar && w.sport.calendar.length) ? `
         <div class="cal-block">
