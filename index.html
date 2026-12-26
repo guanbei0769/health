@@ -1459,6 +1459,19 @@
       padding-bottom: 32px !important;
     }
 
+    .btn-export {
+      border-color: rgba(230, 35, 52, 0.35);
+      color: var(--accent);
+    }
+    .btn-export:hover {
+      background: rgba(230, 35, 52, 0.1);
+      border-color: var(--accent);
+    }
+    .btn-export:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
     footer {
       margin-top: 36px;
       padding-top: 26px;
@@ -1526,6 +1539,7 @@
           </div>
           <div class="controls">
             <select id="week-selector" aria-label="选择周次"></select>
+            <button class="btn btn-export" id="export-long-img" title="导出整页高清长图">导出长图</button>
             <button class="btn" id="theme-toggle">浅色模式</button>
           </div>
         </div>
@@ -2435,6 +2449,123 @@
     window.addEventListener('pageshow', (e) => {
       if (e.persisted) silentReloadData();
     });
+
+    // One-click Retina long-image export (supports Mac save-to-Desktop & iOS Share Sheet)
+    function loadHtml2Canvas() {
+      if (window.html2canvas) return Promise.resolve(window.html2canvas);
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = './html2canvas.min.js';
+        s.onload = () => window.html2canvas ? resolve(window.html2canvas) : reject(new Error('html2canvas load failed'));
+        s.onerror = () => {
+          const cdn = document.createElement('script');
+          cdn.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+          cdn.onload = () => window.html2canvas ? resolve(window.html2canvas) : reject(new Error('CDN load failed'));
+          cdn.onerror = () => reject(new Error('无法加载截图组件'));
+          document.head.appendChild(cdn);
+        };
+        document.head.appendChild(s);
+      });
+    }
+
+    const exportBtn = document.getElementById('export-long-img');
+    if (exportBtn) {
+      exportBtn.addEventListener('click', async () => {
+        if (exportBtn.disabled) return;
+        const origText = exportBtn.textContent;
+        exportBtn.disabled = true;
+        exportBtn.textContent = '生成中...';
+        try {
+          const h2c = await loadHtml2Canvas();
+          const target = document.querySelector('.main-content');
+          const bgColor = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#000000';
+          const dateStr = (window.COROS_DASHBOARD_DATA && window.COROS_DASHBOARD_DATA.refreshLog && window.COROS_DASHBOARD_DATA.refreshLog.dataCutoff) || new Date().toISOString().slice(0, 10);
+          const fileName = `LAIZIHAO_健康周报_${dateStr}.png`;
+
+          // Record actual rendered SVG sizes before cloning so charts render crisply
+          const liveSvgs = Array.from(target.querySelectorAll('svg'));
+          const svgRects = liveSvgs.map(el => {
+            const r = el.getBoundingClientRect();
+            return { w: Math.round(r.width), h: Math.round(r.height) };
+          });
+
+          const canvas = await h2c(target, {
+            scale: 2,
+            backgroundColor: bgColor,
+            useCORS: true,
+            logging: false,
+            windowWidth: document.documentElement.clientWidth,
+            onclone: (clonedDoc) => {
+              const clonedMain = clonedDoc.querySelector('.main-content');
+              if (clonedMain) {
+                clonedMain.style.padding = '24px 24px 32px';
+                clonedMain.style.background = bgColor;
+              }
+              clonedDoc.querySelectorAll('.controls, .kpi-help-icon, .tooltip').forEach(el => {
+                el.style.display = 'none';
+              });
+              const clonedSvgs = Array.from(clonedDoc.querySelectorAll('.main-content svg'));
+              clonedSvgs.forEach((svgEl, idx) => {
+                const sz = svgRects[idx];
+                if (sz && sz.w > 0 && sz.h > 0) {
+                  svgEl.setAttribute('width', sz.w);
+                  svgEl.setAttribute('height', sz.h);
+                }
+              });
+            }
+          });
+
+          const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 1.0));
+          if (!blob) throw new Error('PNG 编码失败');
+
+          const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+          const file = new File([blob], fileName, { type: 'image/png' });
+
+          // 1) iOS / Mobile: native Share Sheet (save to Photos or send to WeChat directly)
+          if (isMobile && navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'LAIZIHAO 个人健康管理' });
+            showToast('已调起分享面板，可直接保存或发给好友');
+            return;
+          }
+
+          // 2) Desktop Chrome/Edge: native Save As dialog (defaults to Desktop)
+          if (!isMobile && typeof window.showSaveFilePicker === 'function') {
+            try {
+              const handle = await window.showSaveFilePicker({
+                suggestedName: fileName,
+                startIn: 'desktop',
+                types: [{ description: 'PNG 图片', accept: { 'image/png': ['.png'] } }]
+              });
+              const writable = await handle.createWritable();
+              await writable.write(blob);
+              await writable.close();
+              showToast(`高清长图已保存：${fileName}`);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+              // Fall through to standard download if picker is blocked on file://
+            }
+          }
+
+          // 3) Universal fallback: browser download
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+          showToast(`已下载高清长图：${fileName}`);
+        } catch (err) {
+          console.error(err);
+          showToast('导出失败：' + (err.message || '请稍后重试'));
+        } finally {
+          exportBtn.disabled = false;
+          exportBtn.textContent = origText;
+        }
+      });
+    }
 
     // Register PWA Service Worker when served via HTTP/HTTPS (skipped cleanly on file://)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {

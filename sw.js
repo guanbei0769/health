@@ -1,7 +1,8 @@
-const CACHE_NAME = 'coros-health-pwa-v7';
+const CACHE_NAME = 'coros-health-pwa-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './html2canvas.min.js',
   './manifest.json',
   './icon-180.png',
   './icon-512.png',
