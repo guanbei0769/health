@@ -920,6 +920,106 @@
       line-height: 1.35;
     }
 
+    /* ISHO Ring extended biometrics & energy panel */
+    .isho-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .isho-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .isho-panel-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .isho-panel-tag {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--coros-indigo);
+      background: rgba(108, 123, 255, 0.14);
+      border: 1px solid rgba(108, 123, 255, 0.28);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .isho-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .isho-cell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      min-width: 0;
+    }
+    .isho-cell-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .isho-cell-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .isho-cell-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .isho-cell-sub.good { color: var(--good); }
+    .isho-cell-sub.danger { color: var(--danger); }
+    .isho-env-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .isho-env-title {
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .isho-env-item strong {
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Workout Table */
     .workout-table {
       width: 100%;
@@ -1316,6 +1416,19 @@
       .cal-day {
         scroll-snap-align: start;
       }
+      .isho-panel {
+        padding: 12px;
+      }
+      .isho-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .isho-cell {
+        padding: 9px 10px;
+      }
+      .isho-cell-value {
+        font-size: 16px;
+      }
       .chart-svg {
         height: 220px;
       }
@@ -1592,7 +1705,15 @@
       "今日平均压力": COROS_ICONS.stress,
       "日均压力指数": COROS_ICONS.stress,
       "平均运动心率": COROS_ICONS.heart,
-      "平均静息心率": COROS_ICONS.heart
+      "平均静息心率": COROS_ICONS.heart,
+      "今日精力评分": COROS_ICONS.stress,
+      "当前睡眠债": COROS_ICONS.moon,
+      "睡眠效率": COROS_ICONS.recovery,
+      "夜间平均 HRV": COROS_ICONS.recovery,
+      "夜间静息心率": COROS_ICONS.heart,
+      "夜间血氧 SpO2": COROS_ICONS.recovery,
+      "夜间呼吸率": COROS_ICONS.status,
+      "夜间体表温度": COROS_ICONS.flame
     };
 
     const selector = document.getElementById('week-selector');
@@ -1608,12 +1729,15 @@
       const xunjiItem = rl.xunji
         ? `<span class="header-source-item"><span class="header-status-dot ${rl.xunji.status || 'success'}"></span>${rl.xunji.text}</span>`
         : '';
-      const fallbackItem = (!corosItem && !xunjiItem)
+      const ishoItem = rl.isho
+        ? `<span class="header-source-item"><span class="header-status-dot ${rl.isho.status || 'success'}"></span>${rl.isho.text}</span>`
+        : '';
+      const fallbackItem = (!corosItem && !xunjiItem && !ishoItem)
         ? `<span class="header-source-item"><span class="header-status-dot ${rl.status || 'success'}"></span>${rl.statusText || `更新于 ${data.updatedAt}`}</span>`
         : '';
       document.getElementById('header-meta').innerHTML = `
         <span class="header-status-left">数据截止<strong>${rl.dataCutoff || data.updatedAt}</strong></span>
-        <span class="header-status-right">${corosItem}${xunjiItem}${fallbackItem}</span>
+        <span class="header-status-right">${ishoItem}${corosItem}${xunjiItem}${fallbackItem}</span>
       `;
 
       selector.innerHTML = '';
@@ -1765,6 +1889,38 @@
       "体能评估基线": {
         what: "综合反映你心肺上限和耐力水平的几个硬核指标（VO2max 越高心肺越强，阈值配速越快耐力越强）。",
         how: "这类指标变化较慢，不用天天盯，重点看按月、按季是不是在稳步往上涨。"
+      },
+      "今日精力评分": {
+        what: "ISHO 戒指结合昨晚睡眠恢复、睡眠债与夜间生理信号算出的日间精力总分（0–100 分）。",
+        how: "80 分以上代表精力充沛适合高强度工作或训练；低于 60 分建议减少透支、早点休息。"
+      },
+      "当前睡眠债": {
+        what: "ISHO 根据你近期实际睡眠与每日睡眠需求的差值累计出来的欠觉时长。",
+        how: "睡眠债越接近 0 越好；超过 1–2 小时说明最近连续睡少了，靠连着早睡几晚就能还清。"
+      },
+      "睡眠效率": {
+        what: "真正睡着的时间占在床总时间的百分比，以及入睡耗时（躺下到睡着花了多久）。",
+        how: "效率 85% 以上、入睡耗时 20 分钟以内最理想；效率低往往说明躺床上刷手机或半夜醒太久。"
+      },
+      "夜间平均 HRV": {
+        what: "ISHO 戒指整晚监测的心率变异性（RMSSD，单位 ms），直接反映神经系统恢复状态。",
+        how: "比你个人基线高说明恢复很好；如果连续几天明显低于基线，通常是熬夜、疲劳或生病前兆。"
+      },
+      "夜间静息心率": {
+        what: "ISHO 戒指整晚熟睡期间测得的稳定最低心率（bpm），比白天测更准确。",
+        how: "越接近个人低位越好；如果某晚突然高出 4–5 bpm，往往对应熬夜、饮酒或训练过量。"
+      },
+      "夜间血氧 SpO2": {
+        what: "睡眠期间血液中的氧气饱和度均值（%），反映夜间呼吸与供氧是否顺畅。",
+        how: "正常健康人群一般在 95%–100%；如果频繁掉到 92% 以下，要注意打鼾或睡姿问题。"
+      },
+      "夜间呼吸率": {
+        what: "睡眠期间每分钟呼吸次数（次/分），是很灵敏的身体稳态指标。",
+        how: "成年人安静睡眠一般在 12–18 次/分且非常稳定；突然升高 2 次/分以上常提示快感冒或过度疲劳。"
+      },
+      "夜间体表温度": {
+        what: "ISHO 戒指贴合手指整晚监测的皮肤温度及较个人基线的偏离值（℃）。",
+        how: "平时波动在 ±0.3℃ 内都很正常；如果突然持续升高 +0.5℃ 以上，往往是身体发炎或着凉的早期信号。"
       }
     };
 
@@ -1948,6 +2104,10 @@
         return null;
       });
 
+      if (chartCfg.emptyText && p.values.every(v => v === null || v === undefined) && s.values.every(v => v === null || v === undefined)) {
+        svg += `<text x="${W / 2}" y="${padT + plotH / 2 + 4}" text-anchor="middle" font-size="${isMobile ? 11.5 : 13}" fill="var(--text-muted)">${chartCfg.emptyText}</text>`;
+      }
+
       const barW = isMobile ? 20 : 36;
       p.values.forEach((v, i) => {
         const x = getX(i);
@@ -2119,7 +2279,31 @@
 
     function renderWeek(w) {
       renderSummary(w);
-      renderModule('sleep-section', COROS_ICONS.sleep, w.sleep, w.dates);
+
+      const ishoHtml = (w.sleep && w.sleep.ishoPanel) ? `
+        <div class="isho-panel">
+          <div class="isho-panel-head">
+            <div class="isho-panel-title">${COROS_ICONS.moon}<span>${w.sleep.ishoPanel.title || 'ISHO 戒指专属 · 精力与夜间生理监测'}</span></div>
+            ${w.sleep.ishoPanel.statusTag ? `<span class="isho-panel-tag">${w.sleep.ishoPanel.statusTag}</span>` : ''}
+          </div>
+          <div class="isho-grid">
+            ${(w.sleep.ishoPanel.items || []).map(item => `
+              <div class="isho-cell kpi has-tip" data-metric="${item.label}">
+                <div class="isho-cell-label"><span>${item.label}</span><span class="kpi-help-icon">?</span></div>
+                <div class="isho-cell-value">${item.value}</div>
+                <div class="isho-cell-sub ${item.tone || ''}">${item.sub || ''}</div>
+              </div>
+            `).join('')}
+          </div>
+          ${w.sleep.ishoPanel.env ? `
+            <div class="isho-env-bar">
+              <span class="isho-env-title">${w.sleep.ishoPanel.env.title || '睡眠环境监测'}</span>
+              ${(w.sleep.ishoPanel.env.items || []).map(e => `<span class="isho-env-item">${e.label} <strong>${e.value}</strong></span>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      ` : '';
+      renderModule('sleep-section', COROS_ICONS.sleep, w.sleep, w.dates, ishoHtml);
 
       const calHtml = (w.sport.calendar && w.sport.calendar.length) ? `
         <div class="cal-block">
@@ -2226,7 +2410,7 @@
 
           const moduleLines = [
             `核心总结与文案：${(latestWeek.summary && latestWeek.summary.updatedAt) || latestData.updatedAt}`,
-            `睡眠评估（时长/深睡/REM）：${(latestWeek.sleep && latestWeek.sleep.updatedAt) || latestData.updatedAt}`,
+            `睡眠评估（ISHO 戒指 · 睡眠/精力/生理）：${(latestWeek.sleep && latestWeek.sleep.updatedAt) || latestData.updatedAt}`,
             `运动与体重（体重/负荷）：${(latestWeek.sport && latestWeek.sport.updatedAt) || latestData.updatedAt}`,
             `综合状态（压力/心率/恢复）：${(latestWeek.status && latestWeek.status.updatedAt) || latestData.updatedAt}`
           ];
