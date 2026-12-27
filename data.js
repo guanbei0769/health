@@ -1,22 +1,22 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-27 07:16",
+  "updatedAt": "2026-12-27 10:50",
   "refreshLog": {
     "dataCutoff": "2026-12-27",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
     "isho": {
-      "time": "00:58",
+      "time": "10:50",
       "status": "success",
-      "text": "ISHO 00:58 已同步"
+      "text": "ISHO 10:50 已刷新"
     },
     "coros": {
-      "time": "07:16",
+      "time": "10:50",
       "status": "success",
-      "text": "高驰 07:16 云端已刷"
+      "text": "高驰 10:50 已刷新"
     },
     "xunji": {
-      "time": "07:16",
+      "time": "10:50",
       "status": "success",
-      "text": "训记 07:16 云端已刷"
+      "text": "训记 10:50 已刷新"
     }
   },
   "weeks": [
@@ -29,53 +29,53 @@ window.COROS_DASHBOARD_DATA = {
         "watchSyncedToday": true,
         "missingTodayFields": []
       },
-      "statusLevel": "warning",
-      "statusBadge": "压力心率 7 天极稳 · ISHO 睡眠已就绪 · 已停练 5 天该动起来",
+      "statusLevel": "danger",
+      "statusBadge": "ISHO 首晚出数 · 熬到 06:03 仅睡 2h 58m（27.6 分）· 精力 57.6",
       "summary": {
-        "updatedAt": "12-27 00:58 · Mac",
+        "updatedAt": "12-27 10:50 · Mac",
         "verdictLines": [
           {
             "label": "最近睡眠",
-            "text": "已切换至 ISHO 戒指并清空历史手表睡眠，今晚首晚佩戴后明早自动出完整睡眠、精力与夜间生理报告。"
+            "text": "严重熬夜——ISHO 首晚记录 05:23 上床、06:03 才睡着，仅睡 2h 58m（27.6 分），好在深睡 25.6% / REM 19.4% 很扎实。"
           },
           {
             "label": "最近锻炼",
-            "text": "偏少待重启——近 7 天仅 12/21 练过 1 次力量（48m / 4.1 吨 / 181 kcal，-71%），已连休 5 天、负荷比掉到 0.05。"
+            "text": "偏少待重启——近 7 天仅 12/21 练过 1 次力量（48m / 4.1 吨 / 181 kcal），已连休 5 天、负荷比跌至 0.05。"
           },
           {
             "label": "整体状态",
-            "text": "稳如磐石——近 6 天静息心率稳压在 64–66 bpm（均 65.0，-2.0），昨日压力仅 41（均 49.3）、恢复度 100%。"
+            "text": "精力偏低——今日精力分 57.6、ISHO 夜间静息心率升至 68.6 bpm（高于前 6 天 64–66），血氧 97%、呼吸率 16.2 均正常。"
           },
           {
             "label": "关键建议",
             "items": [
-              "早点入睡：已经快凌晨 1 点了，现在就戴好 ISHO 戒指躺下，明早醒来验收首份戒指报告。",
-              "今日重启：已连休 5 天且满血 100%，今天周日安排「力量 + 45 分钟爬坡」拉起 0.05 负荷比。",
-              "复测体重：已 8 天没称重（最新 12/19 的 68.6 kg），今早醒来空腹称一次确认没反弹。"
+              "立刻补觉：通宵仅睡不到 3 小时，今天中午小睡 30–60 分钟，今晚按 ISHO 建议 22:30 前上床。",
+              "轻练重启：精力仅 57.6 不宜猛干，下午缓过来先走 30–45 分钟低强度爬坡，别空腹硬上大重量。",
+              "复测体重：已 8 天没称重（最新 12/19 的 68.6 kg），醒来顺手在体重小本称一次记录现状。"
             ]
           }
         ],
         "bullets": [
           {
             "tag": "整体定调",
-            "tone": "warning",
-            "lead": "身体恢复底子近一个月最稳，但运动量明显滑坡，明天正好借满血状态重启。",
-            "text": "近 7 天静息心率一天没超 66 bpm、日均压力降到 48.7，恢复度 100%；不过仅周一练过一次纯力量，近 8 天 0 次有氧导致负荷比跌到 0.07 谷底。"
+            "tone": "danger",
+            "lead": "ISHO 戒指首晚数据非常精准，直接照出了通宵到 06:03 才睡的代价。",
+            "text": "虽然只睡了 2h 58m 把睡眠分拉到 27.6、精力分掉到 57.6、夜间心率也抬到 68.6 bpm，但睡着后的深睡占比（25.6%）和睡眠效率（97.3%）都很高，说明你的睡眠底子其实很好，问题纯出在太晚睡。"
           },
           {
             "tag": "核心亮点",
             "tone": "good",
-            "lead": "ISHO 智能戒指已正式接入，而且连续 7 天低心率 + 低压力给足了重启底气。",
-            "text": "从今晚起睡觉只戴 ISHO 戒指、白天戴高驰手表，睡眠与夜间生理精度会全面升级；今天压力低至 41、静息心率 64 bpm，状态非常清爽。"
+            "lead": "夜间血氧 97%、呼吸率 16.2、体表温度 35.57℃ 全部稳在健康线，戒指监测明显比手表细腻。",
+            "text": "ISHO 一晚就完整抓出了 45.5 分钟深睡、34.5 分钟 REM、38.8 ms HRV 和 40 分钟入睡耗时；只要今晚提前入睡把时长拉回 7 小时，评分和精力明天就能直接翻倍。"
           }
         ],
         "kpis": [
           {
             "label": "7日平均主睡眠",
-            "value": "—",
+            "value": "2h 58m",
             "unit": "",
-            "delta": "已切 ISHO 戒指 · 待首晚采集",
-            "tone": "neutral",
+            "delta": "ISHO 首晚 · 需 7.5h",
+            "tone": "danger",
             "sparkline": [
               null,
               null,
@@ -83,16 +83,16 @@ window.COROS_DASHBOARD_DATA = {
               null,
               null,
               null,
-              null
+              2.97
             ],
-            "sparkColor": "#6C7BFF"
+            "sparkColor": "#00A870"
           },
           {
             "label": "7日平均睡眠评分",
-            "value": "—",
-            "unit": "",
-            "delta": "已切 ISHO 戒指 · 待首晚采集",
-            "tone": "neutral",
+            "value": "27.6",
+            "unit": "分",
+            "delta": "ISHO 首晚 · 严重影响",
+            "tone": "danger",
             "sparkline": [
               null,
               null,
@@ -100,18 +100,18 @@ window.COROS_DASHBOARD_DATA = {
               null,
               null,
               null,
-              null
+              27.6
             ],
-            "sparkColor": "#6C7BFF"
+            "sparkColor": "#00A870"
           },
           {
             "label": "7日运动时长",
-            "value": "1h 00m",
+            "value": "0h 48m",
             "unit": "",
             "delta": "较上周 2h 05m (-62%)",
             "tone": "danger",
             "sparkline": [
-              60,
+              48,
               0,
               0,
               0,
@@ -123,12 +123,12 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "7日运动卡路里",
-            "value": "0",
+            "value": "181",
             "unit": "kcal",
             "delta": "较上周 614 (-71%)",
             "tone": "danger",
             "sparkline": [
-              0,
+              181,
               0,
               0,
               0,
@@ -151,19 +151,18 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-27 00:58 · ISHO",
+        "updatedAt": "12-27 10:50 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
-          "text": "已切换至 ISHO 戒指数据源 → 今晚首晚佩戴后明早自动出图",
-          "tone": "neutral"
+          "text": "首晚 06:03 入睡仅睡 2h 58m（27.6 分）→ 今晚按建议 22:30 前睡",
+          "tone": "danger"
         },
         "takeaways": [
-          "设备切换：睡眠数据源已正式切换为 ISHO 智能戒指，旧手表历史睡眠已清空。",
-          "双组视图：上方聚焦「睡眠质量与作息」，下方聚焦「分期与夜间生理」，结构更清晰。",
-          "首次采集：今晚只戴 ISHO 戒指入睡，明早打开 App 同步后扣 1 即可自动填满全部指标。"
+          "时长严重不足：05:23 上床、06:03 睡着至 09:06 醒，仅睡 2h 58m，睡眠分 27.6、精力 57.6。",
+          "睡着质量不错：深睡 45.5m（25.6%）+ REM 34.5m（19.4%），睡着后效率达 97.3%、仅醒 5 分钟。",
+          "生理全部正常：HRV 38.8 ms、血氧 97%、呼吸率 16.2 次/分、体表温度 35.57℃，仅心率受熬夜偏高。"
         ],
         "chart": {
-          "emptyText": "已切换至 ISHO 戒指 · 今晚首晚佩戴后自动绘制睡眠趋势",
           "primary": {
             "label": "总睡眠时长 (h)",
             "unit": "h",
@@ -175,7 +174,7 @@ window.COROS_DASHBOARD_DATA = {
               null,
               null,
               null,
-              null
+              2.97
             ],
             "minY": 0,
             "maxY": 9
@@ -191,7 +190,7 @@ window.COROS_DASHBOARD_DATA = {
               null,
               null,
               null,
-              null
+              0.76
             ],
             "minY": 0,
             "maxY": 2,
@@ -199,72 +198,72 @@ window.COROS_DASHBOARD_DATA = {
             "baselineLabel": "深睡参考 1.0h"
           },
           "details": [
-            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
-            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
-            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
-            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
-            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
-            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录",
-            "已切换至 ISHO 戒指，暂无该日戒指睡眠记录"
+            "未佩戴 ISHO 戒指，无记录",
+            "未佩戴 ISHO 戒指，无记录",
+            "未佩戴 ISHO 戒指，无记录",
+            "未佩戴 ISHO 戒指，无记录",
+            "未佩戴 ISHO 戒指，无记录",
+            "未佩戴 ISHO 戒指，无记录",
+            "ISHO 27.6分 · 精力 57.6 · 主睡 2h58m (06:03–09:06) · 深睡 25.6% (45.5m) / REM 19.4% · HRV 38.8ms · 血氧 97%"
           ]
         },
         "metrics": [],
         "metricGroups": [
           {
             "title": "睡眠质量与作息",
-            "sub": "ISHO 评分 · 精力 · 作息规律",
+            "sub": "ISHO 首晚采集 · 个人基线建立中",
             "rows": [
               [
                 {
                   "label": "平均睡眠评分",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
-                  "ref": "ISHO 睡眠总分 (0–100)"
+                  "value": "27.6 分",
+                  "delta": "严重影响 · 时长分 9.8",
+                  "tone": "danger",
+                  "ref": "质量分 45.3 · 首晚采集"
                 },
                 {
                   "label": "今日精力评分",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
-                  "ref": "日间精力总分 (0–100)"
+                  "value": "57.6 分",
+                  "delta": "峰值 76.2 (13:26)",
+                  "tone": "danger",
+                  "ref": "建议入睡窗口 22:02–22:32"
                 },
                 {
                   "label": "睡眠效率",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
-                  "ref": "参考 ≥85% · 含入睡耗时"
+                  "value": "97.3%",
+                  "delta": "入睡耗时 40m · 醒 1 次",
+                  "tone": "good",
+                  "ref": "在床效率 58.4% (305m在床)"
                 },
                 {
                   "label": "当前睡眠债",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
+                  "value": "1.0 h",
+                  "delta": "首晚估算 · 采集中",
                   "tone": "neutral",
-                  "ref": "对比每日建议睡眠需求"
+                  "ref": "每日建议睡眠需求 7.5 h"
                 }
               ],
               [
                 {
                   "label": "平均主睡眠时长",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
-                  "ref": "近 7 天主睡眠均值"
+                  "value": "2h 58m",
+                  "delta": "较建议 7.5h 少 4h 32m",
+                  "tone": "danger",
+                  "ref": "深睡 45.5m · REM 34.5m"
                 },
                 {
                   "label": "平均入睡时间",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
-                  "ref": "建议稳在 00:30 前入睡"
+                  "value": "06:03",
+                  "delta": "05:23 上床 (耗时 40m)",
+                  "tone": "danger",
+                  "ref": "建议前移至 00:30 前"
                 },
                 {
                   "label": "平均起床时间",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
+                  "value": "09:06",
+                  "delta": "10:28 离床 (赖床 1h22m)",
                   "tone": "neutral",
-                  "ref": "固定起床最稳生物钟"
+                  "ref": "建议醒后尽快起床晒光"
                 }
               ]
             ]
@@ -276,54 +275,54 @@ window.COROS_DASHBOARD_DATA = {
               [
                 {
                   "label": "平均深睡比例",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
+                  "value": "25.6%",
+                  "delta": "45.5 分钟 · 达标偏高",
+                  "tone": "good",
                   "ref": "参考区间 15%–25%"
                 },
                 {
                   "label": "平均 REM 比例",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
+                  "value": "19.4%",
+                  "delta": "34.5 分钟 · 接近理想",
+                  "tone": "good",
                   "ref": "参考区间 20%–25%"
                 },
                 {
                   "label": "夜间静息心率",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
-                  "ref": "睡眠最低稳态心率 (bpm)"
+                  "value": "68.6 bpm",
+                  "delta": "睡眠均 70.4 · 最低 64",
+                  "tone": "danger",
+                  "ref": "熬夜致偏高 · 正常约 64–65"
                 },
                 {
                   "label": "夜间平均 HRV",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
+                  "value": "38.8 ms",
+                  "delta": "17 个窗口中位数",
                   "tone": "neutral",
-                  "ref": "RMSSD (ms) · 基线待建立"
+                  "ref": "个人基线建立中 (高驰基线42)"
                 }
               ],
               [
                 {
                   "label": "夜间血氧 SpO2",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
+                  "value": "97%",
+                  "delta": "P5 95.9% · 供氧极稳",
+                  "tone": "good",
                   "ref": "正常参考 95%–100%"
                 },
                 {
                   "label": "夜间呼吸率",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
-                  "tone": "neutral",
+                  "value": "16.2 次/分",
+                  "delta": "范围 15.6–19.0 次/分",
+                  "tone": "good",
                   "ref": "正常参考 12–18 次/分"
                 },
                 {
                   "label": "夜间体表温度",
-                  "value": "—",
-                  "delta": "待 ISHO 首晚采集",
+                  "value": "35.57 ℃",
+                  "delta": "区间 34.18–36.09 ℃",
                   "tone": "neutral",
-                  "ref": "较个人基线偏离 (℃)"
+                  "ref": "首晚采集 · 个人基线建立中"
                 }
               ]
             ]
@@ -334,7 +333,7 @@ window.COROS_DASHBOARD_DATA = {
           "items": [
             {
               "label": "室温",
-              "value": "—"
+              "value": "未接入感知仓"
             },
             {
               "label": "湿度",
@@ -351,24 +350,24 @@ window.COROS_DASHBOARD_DATA = {
           ]
         },
         "steps": {
-          "analysisLead": "睡眠模块已切换为 ISHO 智能戒指专属双组视图，历史旧手表睡眠已全部清空。",
-          "analysisDetail": "当前 14 项细分指标与环境条均已就位，今晚首晚佩戴 ISHO 戒指后，将直接记录睡眠分期、精力评分、睡眠债、效率、HRV、血氧、呼吸率与体表温度。",
-          "adviceLead": "今晚睡觉只需佩戴 ISHO 戒指，白天继续戴高驰手表，两边数据自动分工互补。",
-          "adviceDetail": "明早醒来打开 ISHO App 同步完数据后，在对话里扣 1，这里所有卡片和双轴曲线都会自动填满。"
+          "analysisLead": "ISHO 戒指首晚就抓出关键真相：你的睡眠深睡能力其实很强，差就差在通宵到早上 6 点才睡。",
+          "analysisDetail": "昨晚 05:23 上床翻了 40 分钟到 06:03 才睡着，09:06 醒来又在床上躺到 10:28，导致总睡眠只有 2h 58m（27.6 分、精力 57.6）、夜间静息心率也拉高到 68.6 bpm；但睡着这 3 小时里深睡高达 25.6%（45.5 分钟）、REM 19.4%、血氧 97%，生理底子完全没问题。",
+          "adviceLead": "今天中午补个 30–60 分钟午睡，今晚一定按 ISHO 提示在 22:30–00:30 之间上床把觉补足。",
+          "adviceDetail": "早上醒来后尽量别赖床超过 1 小时（赖床会拉低在床效率并打乱晚上困意），连着戴 3–5 晚后 ISHO 个人基线就会完全建好。"
         }
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "12-27 07:16 · 云端全量",
+        "updatedAt": "12-27 00:58 · Mac",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
-          "text": "近 7 天 1 练消耗 0 kcal + 负荷 0 TL → 稳住一周 3 练",
-          "tone": "warning"
+          "text": "近 7 天仅 1 练 + 0 有氧致负荷比跌至 0.05 → 今天周日务必重启",
+          "tone": "danger"
         },
         "takeaways": [
-          "训练进度：近 7 天共 1 练，累计消耗 0 kcal、力量 4.1 吨。",
-          "负荷体重：周负荷 0 TL（负荷比 0.05），当前体重 69.9 kg。",
-          "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
+          "训练偏少：仅 12/21 完成 48 分钟全身力量（4,140 kg / 181 kcal），此后已连休 5 天。",
+          "有氧断档：连续 8 天无有氧爬坡，周总负荷 0 TL、负荷比跌到 0.05（Decreasing）。",
+          "称重空窗：近 7 天无新体重记录（最新 12/19 的 68.6 kg），明早空腹称一次验收。"
         ],
         "calendar": [
           {
@@ -376,8 +375,8 @@ window.COROS_DASHBOARD_DATA = {
             "weekday": "周一",
             "active": true,
             "label": "力量训练",
-            "calories": 0,
-            "note": "力量 0 kcal · 4,140 kg"
+            "calories": 181,
+            "note": "48m · 胸背腿 20 组 · 4,140 kg"
           },
           {
             "date": "12/22",
@@ -423,9 +422,9 @@ window.COROS_DASHBOARD_DATA = {
             "date": "12/27",
             "weekday": "周日",
             "active": false,
-            "label": "休息",
+            "label": "待训练",
             "calories": 0,
-            "note": "无训练记录"
+            "note": "今日凌晨暂未训练"
           }
         ],
         "chart": {
@@ -465,36 +464,36 @@ window.COROS_DASHBOARD_DATA = {
             "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
           },
           "details": [
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录"
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）"
           ]
         },
         "metrics": [
           {
             "label": "当前体重",
-            "value": "69.9 kg",
+            "value": "68.6 kg",
             "delta": "近7天未称重 (12/19)",
             "tone": "neutral",
-            "ref": "近30天均 70.09 (-1.49) · BMI 26.6"
+            "ref": "近30天均 70.09 (-1.49) · BMI 26.1"
           },
           {
             "label": "周总运动时长",
-            "value": "1h 00m",
+            "value": "0h 48m",
             "delta": "较上周 2h 05m (-62%)",
             "tone": "danger",
-            "ref": "有氧 0h 00m + 力量 1h 00m（云端合并）"
+            "ref": "纯力量 48m · 有氧 0m"
           },
           {
             "label": "本周消耗卡路里",
-            "value": "0 kcal",
+            "value": "181 kcal",
             "delta": "较上周 614 (-71%)",
             "tone": "danger",
-            "ref": "有氧 0 + 力量 0 kcal"
+            "ref": "仅 12/21 训记力量 181 kcal"
           },
           {
             "label": "本周力量总负重",
@@ -515,7 +514,7 @@ window.COROS_DASHBOARD_DATA = {
             "value": "0.05",
             "delta": "较上周 0.18 (-0.13)",
             "tone": "danger",
-            "ref": "长期体能 CTL 38"
+            "ref": "Decreasing 谷底 · CTL 38"
           }
         ],
         "steps": {
@@ -527,7 +526,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "12-27 00:58 · Mac / 恢复度 07:16 云端",
+        "updatedAt": "12-27 10:50 · Mac",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "连续 7 天心率 64–66 + 今日压力 41 + 满血 100% → 极佳底子",
@@ -568,7 +567,7 @@ window.COROS_DASHBOARD_DATA = {
               66,
               66,
               64,
-              null
+              69
             ],
             "minY": 58,
             "maxY": 76
@@ -580,7 +579,7 @@ window.COROS_DASHBOARD_DATA = {
             "压力 50 · 静息心率 66 bpm",
             "压力 54 · 静息心率 66 bpm",
             "压力 41（本周最低）· 静息心率 64 bpm",
-            "今日刚过零点，待白天佩戴手表采集"
+            "今日高驰白天压力待同步 · ISHO 夜间静息心率 68.6 bpm（熬夜偏高）"
           ]
         },
         "metrics": [
@@ -589,14 +588,14 @@ window.COROS_DASHBOARD_DATA = {
             "value": "100%",
             "delta": "Fresh · 完全恢复 0h",
             "tone": "good",
-            "ref": "长期负荷 CTL 38"
+            "ref": "长期负荷 CTL 维持 38"
           },
           {
             "label": "平均静息心率",
-            "value": "65.0 bpm",
-            "delta": "较上周 67.0 (-2.0)",
+            "value": "65.6 bpm",
+            "delta": "较上周 67.0 (-1.4)",
             "tone": "good",
-            "ref": "近30天均 66.0 bpm (-1.0)"
+            "ref": "今日 ISHO 夜间 68.6 bpm"
           },
           {
             "label": "日均压力指数",
