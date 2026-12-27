@@ -1,5 +1,5 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-27 10:50",
+  "updatedAt": "2026-12-27 10:53",
   "refreshLog": {
     "dataCutoff": "2026-12-27",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
@@ -14,9 +14,9 @@ window.COROS_DASHBOARD_DATA = {
       "text": "高驰 10:50 已刷新"
     },
     "xunji": {
-      "time": "10:50",
+      "time": "10:53",
       "status": "success",
-      "text": "训记 10:50 已刷新"
+      "text": "训记 10:53 已刷新"
     }
   },
   "weeks": [
@@ -32,7 +32,7 @@ window.COROS_DASHBOARD_DATA = {
       "statusLevel": "danger",
       "statusBadge": "ISHO 首晚出数 · 熬到 06:03 仅睡 2h 58m（27.6 分）· 精力 57.6",
       "summary": {
-        "updatedAt": "12-27 10:50 · Mac",
+        "updatedAt": "12-27 10:53 · Mac",
         "verdictLines": [
           {
             "label": "最近睡眠",
@@ -40,7 +40,7 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "最近锻炼",
-            "text": "偏少待重启——近 7 天仅 12/21 练过 1 次力量（48m / 4.1 吨 / 181 kcal），已连休 5 天、负荷比跌至 0.05。"
+            "text": "力量稳住两练——本周完成 12/21 与昨晚 12/26 两场全身力量（共 1h 51m / 8.3 吨 / 404 kcal），仅缺高驰有氧致负荷比 0.05。"
           },
           {
             "label": "整体状态",
@@ -50,7 +50,7 @@ window.COROS_DASHBOARD_DATA = {
             "label": "关键建议",
             "items": [
               "立刻补觉：通宵仅睡不到 3 小时，今天中午小睡 30–60 分钟，今晚按 ISHO 建议 22:30 前上床。",
-              "轻练重启：精力仅 57.6 不宜猛干，下午缓过来先走 30–45 分钟低强度爬坡，别空腹硬上大重量。",
+              "补足有氧：昨晚刚练完 1 小时力量且今日精力仅 57.6，今天休整或轻走，明后天补一次 45 分钟爬坡。",
               "复测体重：已 8 天没称重（最新 12/19 的 68.6 kg），醒来顺手在体重小本称一次记录现状。"
             ]
           }
@@ -106,9 +106,9 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "7日运动时长",
-            "value": "0h 48m",
+            "value": "1h 51m",
             "unit": "",
-            "delta": "较上周 2h 05m (-62%)",
+            "delta": "较上周 2h 05m (-12%)",
             "tone": "danger",
             "sparkline": [
               48,
@@ -116,16 +116,16 @@ window.COROS_DASHBOARD_DATA = {
               0,
               0,
               0,
-              0,
+              63,
               0
             ],
             "sparkColor": "#00A870"
           },
           {
             "label": "7日运动卡路里",
-            "value": "181",
+            "value": "404",
             "unit": "kcal",
-            "delta": "较上周 614 (-71%)",
+            "delta": "较上周 614 (-34%)",
             "tone": "danger",
             "sparkline": [
               181,
@@ -133,7 +133,7 @@ window.COROS_DASHBOARD_DATA = {
               0,
               0,
               0,
-              0,
+              223,
               0
             ],
             "sparkColor": "#00A870"
@@ -358,16 +358,16 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "12-27 00:58 · Mac",
+        "updatedAt": "12-27 10:53 · Mac",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
-          "text": "近 7 天仅 1 练 + 0 有氧致负荷比跌至 0.05 → 今天周日务必重启",
-          "tone": "danger"
+          "text": "昨晚补上 1 小时力量（本周 2 练 8.3 吨）· 缺有氧 → 休整后补爬坡",
+          "tone": "good"
         },
         "takeaways": [
-          "训练偏少：仅 12/21 完成 48 分钟全身力量（4,140 kg / 181 kcal），此后已连休 5 天。",
-          "有氧断档：连续 8 天无有氧爬坡，周总负荷 0 TL、负荷比跌到 0.05（Decreasing）。",
-          "称重空窗：近 7 天无新体重记录（最新 12/19 的 68.6 kg），明早空腹称一次验收。"
+          "力量稳健：12/21 与昨晚 12/26 连完成两场全身力量，累计 1h 51m / 8,318 kg（40 组）。",
+          "有氧断档：连续 8 天未录爬坡有氧，高驰周总负荷 0 TL、负荷比 0.05（Decreasing）。",
+          "称重空窗：近 7 天无新体重记录（最新 12/19 的 68.6 kg），空腹称一次确认现状。"
         ],
         "calendar": [
           {
@@ -413,10 +413,10 @@ window.COROS_DASHBOARD_DATA = {
           {
             "date": "12/26",
             "weekday": "周六",
-            "active": false,
-            "label": "休息",
-            "calories": 0,
-            "note": "无训练记录"
+            "active": true,
+            "label": "力量训练",
+            "calories": 223,
+            "note": "1h 03m · 胸背腿 20 组 · 4,178 kg"
           },
           {
             "date": "12/27",
@@ -483,24 +483,24 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "周总运动时长",
-            "value": "0h 48m",
-            "delta": "较上周 2h 05m (-62%)",
+            "value": "1h 51m",
+            "delta": "较上周 2h 05m (-12%)",
             "tone": "danger",
-            "ref": "纯力量 48m · 有氧 0m"
+            "ref": "纯力量 1h 51m · 有氧 0m"
           },
           {
             "label": "本周消耗卡路里",
-            "value": "181 kcal",
-            "delta": "较上周 614 (-71%)",
+            "value": "404 kcal",
+            "delta": "较上周 614 (-34%)",
             "tone": "danger",
-            "ref": "仅 12/21 训记力量 181 kcal"
+            "ref": "12/21 (181) + 12/26 (223 kcal)"
           },
           {
             "label": "本周力量总负重",
-            "value": "4,140 kg",
-            "delta": "较上周 9,770 (-58%)",
+            "value": "8,318 kg",
+            "delta": "较上周 9,770 (-15%)",
             "tone": "danger",
-            "ref": "仅 12/21 单次 20 组"
+            "ref": "12/21 (4.1吨) + 12/26 (4.2吨)"
           },
           {
             "label": "周总训练负荷",
@@ -518,10 +518,10 @@ window.COROS_DASHBOARD_DATA = {
           }
         ],
         "steps": {
-          "analysisLead": "这周只在周一练了一次力量，近 8 天完全没有有氧，负荷比已经掉到了 0.07 谷底。",
-          "analysisDetail": "12/21 胸背腿力量推起 4,140 kg（20 组，48 分钟）之后已连休 5 天；高驰短期负荷 ATL 跌到 3，长期体能 CTL 勉强守在 38，同时 12/19 破 69 后已一周没称重。",
-          "adviceLead": "明天周日趁满血 100%，直接安排一次「力量 + 45–60 分钟爬坡」把运动节奏重新拉起来。",
-          "adviceDetail": "下周把目标定成「一周 3 练（每次力量后顺手走 45 分钟爬坡）」，明早空腹称一次体重看看 68.6 kg 守住了没有。"
+          "analysisLead": "昨晚 20:36–21:39 补上一场 1 小时高质量全身力量，本周力量稳稳保持两练（8.3 吨）。",
+          "analysisDetail": "12/21（4,140 kg）和昨晚 12/26（4,178 kg，蝴蝶机飞鸟拉到 33 kg + 保加利亚蹲）把力量频率稳住了；目前短板是连续 8 天没录爬坡有氧，高驰负荷比仍停在 0.05。",
+          "adviceLead": "昨晚刚练完大肌群又通宵只睡 3 小时，今天好好补觉休整，明后天再补一场 45 分钟爬坡。",
+          "adviceDetail": "下周继续保持「一周 2–3 次力量 + 顺手加 40–60 分钟爬坡」，负荷比和减脂速度会同步往上走。"
         }
       },
       "status": {
