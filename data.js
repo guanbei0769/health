@@ -1,22 +1,22 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-28 17:09",
+  "updatedAt": "2026-12-28 20:18",
   "refreshLog": {
     "dataCutoff": "2026-12-28",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
     "isho": {
-      "time": "13:18",
+      "time": "20:18",
       "status": "success",
-      "text": "ISHO 13:18 已刷新"
+      "text": "ISHO 20:18 已刷新"
     },
     "coros": {
-      "time": "17:09",
+      "time": "20:18",
       "status": "success",
-      "text": "高驰 17:09 云端已刷"
+      "text": "高驰 20:18 已刷新"
     },
     "xunji": {
-      "time": "17:09",
+      "time": "20:18",
       "status": "success",
-      "text": "训记 17:09 云端已刷"
+      "text": "训记 20:18 已刷新"
     }
   },
   "weeks": [
@@ -32,7 +32,7 @@ window.COROS_DASHBOARD_DATA = {
       "statusLevel": "warning",
       "statusBadge": "ISHO 睡眠大涨至 61.9 分 · 但连熬两晚致心率升至 72.1 · 缺有氧",
       "summary": {
-        "updatedAt": "12-28 13:18 · Mac",
+        "updatedAt": "12-28 20:18 · Mac",
         "verdictLines": [
           {
             "label": "最近睡眠",
@@ -106,7 +106,7 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "7日运动时长",
-            "value": "1h 00m",
+            "value": "1h 03m",
             "unit": "",
             "delta": "较上周 2h 11m (-52%)",
             "tone": "danger",
@@ -115,7 +115,7 @@ window.COROS_DASHBOARD_DATA = {
               0,
               0,
               0,
-              60,
+              63,
               0,
               0
             ],
@@ -123,7 +123,7 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "7日运动卡路里",
-            "value": "0",
+            "value": "223",
             "unit": "kcal",
             "delta": "较上周 629 (-65%)",
             "tone": "danger",
@@ -132,7 +132,7 @@ window.COROS_DASHBOARD_DATA = {
               0,
               0,
               0,
-              0,
+              223,
               0,
               0
             ],
@@ -151,7 +151,7 @@ window.COROS_DASHBOARD_DATA = {
       ],
       "sleep": {
         "title": "睡眠评估",
-        "updatedAt": "12-28 13:18 · ISHO",
+        "updatedAt": "12-28 20:18 · ISHO",
         "subtitle": "ISHO 戒指 · 总睡眠与深睡 · 精力与夜间生理",
         "wowBadge": {
           "text": "今日拉回 5h 42m / 61.9 分 + 深睡 1.18h → 今晚 01:00 前睡降心率",
@@ -358,16 +358,16 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "12-28 17:09 · 云端全量",
+        "updatedAt": "12-28 20:18 · Mac",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
-          "text": "近 7 天 1 练消耗 0 kcal + 负荷 0 TL → 稳住一周 3 练",
-          "tone": "warning"
+          "text": "近 7 天仅 12/26 练 1 次力量 + 0 有氧（负荷比 0.05）→ 今日补爬坡",
+          "tone": "danger"
         },
         "takeaways": [
-          "训练进度：近 7 天共 1 练，累计消耗 0 kcal、力量 4.2 吨。",
-          "负荷体重：周负荷 0 TL（负荷比 0.05），当前体重 69.9 kg。",
-          "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
+          "力量单练：近 7 天仅 12/26 完成 1 小时全身力量（4,178 kg / 223 kcal），较上周 -65%。",
+          "有氧断档：已连续 10 天无爬坡有氧记录，高驰周总负荷 0 TL、负荷比压在 0.05 谷底。",
+          "称重空窗：已 9 天无新体重记录（最新 12/19 的 68.6 kg），明早空腹称一次确认现状。"
         ],
         "calendar": [
           {
@@ -407,8 +407,8 @@ window.COROS_DASHBOARD_DATA = {
             "weekday": "周六",
             "active": true,
             "label": "力量训练",
-            "calories": 0,
-            "note": "力量 0 kcal · 4,178 kg"
+            "calories": 223,
+            "note": "1h 03m · 胸背腿 20 组 · 4,178 kg"
           },
           {
             "date": "12/27",
@@ -416,15 +416,15 @@ window.COROS_DASHBOARD_DATA = {
             "active": false,
             "label": "休息",
             "calories": 0,
-            "note": "无训练记录"
+            "note": "熬夜休整日"
           },
           {
             "date": "12/28",
             "weekday": "周一",
             "active": false,
-            "label": "休息",
+            "label": "待训练",
             "calories": 0,
-            "note": "无训练记录"
+            "note": "今日休整日（暂未训练）"
           }
         ],
         "chart": {
@@ -464,36 +464,36 @@ window.COROS_DASHBOARD_DATA = {
             "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
           },
           "details": [
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录",
-            "当日无体重记录"
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
+            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）"
           ]
         },
         "metrics": [
           {
             "label": "当前体重",
-            "value": "69.9 kg",
+            "value": "68.6 kg",
             "delta": "9天未称重 (12/19)",
             "tone": "neutral",
-            "ref": "近30天均 70.09 (-1.49) · BMI 26.6"
+            "ref": "近30天均 70.09 (-1.49) · BMI 26.1"
           },
           {
             "label": "周总运动时长",
-            "value": "1h 00m",
+            "value": "1h 03m",
             "delta": "较上周 2h 11m (-52%)",
             "tone": "danger",
-            "ref": "有氧 0h 00m + 力量 1h 00m（云端合并）"
+            "ref": "纯力量 1h 03m · 有氧 0m"
           },
           {
             "label": "本周消耗卡路里",
-            "value": "0 kcal",
+            "value": "223 kcal",
             "delta": "较上周 629 (-65%)",
             "tone": "danger",
-            "ref": "有氧 0 + 力量 0 kcal"
+            "ref": "仅 12/26 训记力量 223 kcal"
           },
           {
             "label": "本周力量总负重",
@@ -514,7 +514,7 @@ window.COROS_DASHBOARD_DATA = {
             "value": "0.05",
             "delta": "较上周 0.15 (-0.10)",
             "tone": "danger",
-            "ref": "长期体能 CTL 38"
+            "ref": "Decreasing 谷底 · CTL 38"
           }
         ],
         "steps": {
@@ -526,7 +526,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "12-28 13:18 · Mac / 恢复度 17:09 云端",
+        "updatedAt": "12-28 20:18 · Mac",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "压力温和但 ISHO 心率两连升至 72.1 → 今晚早睡清疲劳",
@@ -534,7 +534,7 @@ window.COROS_DASHBOARD_DATA = {
         },
         "takeaways": [
           "心率报警：ISHO 夜间静息心率从 64–66 连跳至 68.6 → 72.1 bpm，连熬两晚疲劳已显现。",
-          "压力温和：昨日 ISHO 全天均压 43（恢复态 17.5h）、今早仅 21，7 日均压低至 43.9。",
+          "压力温和：昨日 ISHO 全天均压 43、今日仅 27（0 分钟高压），7 日均压低至 44.7。",
           "恢复建议：高驰恢复度显示 100%（因缺有氧），但结合戒指心率与精力 54，今日宜温和训练。"
         ],
         "chart": {
@@ -549,12 +549,12 @@ window.COROS_DASHBOARD_DATA = {
               54,
               41,
               43,
-              21
+              27
             ],
             "minY": 0,
             "maxY": 90,
-            "baseline": 43.9,
-            "baselineLabel": "7天压力均值 43.9"
+            "baseline": 44.7,
+            "baselineLabel": "7天压力均值 44.7"
           },
           "secondary": {
             "label": "静息心率 (bpm)",
@@ -579,16 +579,16 @@ window.COROS_DASHBOARD_DATA = {
             "压力 54 · 静息心率 66 bpm（高驰）",
             "压力 41 · 静息心率 64 bpm（高驰）· 完成力量训练",
             "ISHO 压力 43 · ISHO 夜间静息心率 68.6 bpm（熬夜起升）",
-            "ISHO 截至中午压力 21 · ISHO 夜间静息心率 72.1 bpm（连熬两晚偏高）· 精力 54.0"
+            "ISHO 全天均压 27（0 分钟高压 · 放松休整）· 夜间静息心率 72.1 bpm · 精力 54.0"
           ]
         },
         "metrics": [
           {
             "label": "当前恢复度",
             "value": "100%",
-            "delta": "Fresh · 完全恢复 0h",
+            "delta": "高驰 Fresh · ISHO 精力 54",
             "tone": "neutral",
-            "ref": "长期负荷 CTL 38"
+            "ref": "熬夜疲劳为主 · CTL 38"
           },
           {
             "label": "平均静息心率",
@@ -599,10 +599,10 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "日均压力指数",
-            "value": "43.9",
-            "delta": "较上周 51.0 (-7.1)",
+            "value": "44.7",
+            "delta": "较上周 51.0 (-6.3)",
             "tone": "good",
-            "ref": "昨日 ISHO 43 · 今早 21"
+            "ref": "昨日 ISHO 43 · 今日 27"
           },
           {
             "label": "体能评估基线",
