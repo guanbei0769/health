@@ -1,7 +1,7 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2026-12-29 19:54",
+  "updatedAt": "2026-12-30 03:29",
   "refreshLog": {
-    "dataCutoff": "2026-12-29",
+    "dataCutoff": "2026-12-30",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
     "isho": {
       "time": "20:18",
@@ -9,23 +9,23 @@ window.COROS_DASHBOARD_DATA = {
       "text": "ISHO 20:18 已刷新"
     },
     "coros": {
-      "time": "19:54",
+      "time": "03:29",
       "status": "success",
-      "text": "高驰 19:54 云端已刷"
+      "text": "高驰 03:29 云端已刷"
     },
     "xunji": {
-      "time": "19:54",
+      "time": "03:29",
       "status": "success",
-      "text": "训记 19:54 云端已刷"
+      "text": "训记 03:29 云端已刷"
     }
   },
   "weeks": [
     {
-      "id": "2026-12-23_2026-12-29",
-      "label": "2026.12.23 — 12.29（近 7 天）",
-      "prevLabel": "2026.12.16 — 12.22",
+      "id": "2026-12-24_2026-12-30",
+      "label": "2026.12.24 — 12.30（近 7 天）",
+      "prevLabel": "2026.12.17 — 12.23",
       "syncMeta": {
-        "latestDate": "2026-12-29",
+        "latestDate": "2026-12-30",
         "watchSyncedToday": true,
         "missingTodayFields": []
       },
@@ -113,8 +113,8 @@ window.COROS_DASHBOARD_DATA = {
             "sparkline": [
               0,
               0,
-              0,
               60,
+              0,
               0,
               0,
               0
@@ -141,13 +141,13 @@ window.COROS_DASHBOARD_DATA = {
         ]
       },
       "dates": [
-        "12/23",
         "12/24",
         "12/25",
         "12/26",
         "12/27",
         "12/28",
-        "12/29"
+        "12/29",
+        "12/30"
       ],
       "sleep": {
         "title": "睡眠评估",
@@ -171,9 +171,9 @@ window.COROS_DASHBOARD_DATA = {
               null,
               null,
               null,
-              null,
               2.96,
               5.7,
+              null,
               null
             ],
             "minY": 0,
@@ -187,9 +187,9 @@ window.COROS_DASHBOARD_DATA = {
               null,
               null,
               null,
-              null,
               0.77,
               1.18,
+              null,
               null
             ],
             "minY": 0,
@@ -201,9 +201,9 @@ window.COROS_DASHBOARD_DATA = {
             "未佩戴 ISHO 戒指，无记录",
             "未佩戴 ISHO 戒指，无记录",
             "未佩戴 ISHO 戒指，无记录",
-            "未佩戴 ISHO 戒指，无记录",
             "ISHO 27.5分 · 精力 57.6 · 主睡 2h58m (06:03–09:06) · 深睡 25.9% (46m) / REM 19.2% · HRV 38.8ms",
             "ISHO 61.9分 · 精力 54.0 · 主睡 5h42m (04:52–11:16) · 深睡 20.6% (70.5m) / REM 29.5% · 心率 72.1 · HRV 36.7ms",
+            "等待 Mac 同步最新数据",
             "等待 Mac 同步最新数据"
           ]
         },
@@ -358,7 +358,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "12-29 19:54 · 云端全量",
+        "updatedAt": "12-30 03:29 · 云端全量",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
           "text": "近 7 天 1 练消耗 0 kcal + 负荷 0 TL → 稳住一周 3 练",
@@ -370,14 +370,6 @@ window.COROS_DASHBOARD_DATA = {
           "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
         ],
         "calendar": [
-          {
-            "date": "12/23",
-            "weekday": "周三",
-            "active": false,
-            "label": "休息",
-            "calories": 0,
-            "note": "无训练记录"
-          },
           {
             "date": "12/24",
             "weekday": "周四",
@@ -421,6 +413,14 @@ window.COROS_DASHBOARD_DATA = {
           {
             "date": "12/29",
             "weekday": "周二",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "12/30",
+            "weekday": "周三",
             "active": false,
             "label": "休息",
             "calories": 0,
@@ -526,7 +526,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "12-28 20:18 · Mac / 恢复度 19:54 云端",
+        "updatedAt": "12-28 20:18 · Mac / 恢复度 03:29 云端",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "压力温和但 ISHO 心率两连升至 72.1 → 今晚早睡清疲劳",
@@ -543,12 +543,12 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "",
             "color": "#F5C438",
             "values": [
-              54,
               50,
               54,
               41,
               43,
               27,
+              null,
               null
             ],
             "minY": 0,
@@ -561,24 +561,24 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "bpm",
             "color": "#E62334",
             "values": [
-              64,
               66,
               66,
               64,
               69,
               72,
+              null,
               null
             ],
             "minY": 58,
             "maxY": 76
           },
           "details": [
-            "压力 54 · 静息心率 64 bpm（高驰）",
             "压力 50 · 静息心率 66 bpm（高驰）",
             "压力 54 · 静息心率 66 bpm（高驰）",
             "压力 41 · 静息心率 64 bpm（高驰）· 完成力量训练",
             "ISHO 压力 43 · ISHO 夜间静息心率 68.6 bpm（熬夜起升）",
             "ISHO 全天均压 27（0 分钟高压 · 放松休整）· 夜间静息心率 72.1 bpm · 精力 54.0",
+            "等待 Mac 同步最新数据",
             "等待 Mac 同步最新数据"
           ]
         },
