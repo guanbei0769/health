@@ -1,5 +1,5 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2027-01-01 16:42",
+  "updatedAt": "2027-01-01 17:07",
   "refreshLog": {
     "dataCutoff": "2027-01-01",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
@@ -9,14 +9,14 @@ window.COROS_DASHBOARD_DATA = {
       "text": "ISHO 16:42 已刷新"
     },
     "coros": {
-      "time": "16:42",
+      "time": "17:07",
       "status": "success",
-      "text": "高驰 16:42 已刷新"
+      "text": "高驰 17:07 云端已刷"
     },
     "xunji": {
-      "time": "16:42",
+      "time": "17:07",
       "status": "success",
-      "text": "训记 16:42 已刷新"
+      "text": "训记 17:07 云端已刷"
     }
   },
   "weeks": [
@@ -111,11 +111,11 @@ window.COROS_DASHBOARD_DATA = {
             "delta": "较上周 48m (+151%)",
             "tone": "good",
             "sparkline": [
-              63,
+              60,
               0,
               0,
               0,
-              57,
+              60,
               0,
               0
             ],
@@ -123,16 +123,16 @@ window.COROS_DASHBOARD_DATA = {
           },
           {
             "label": "7日运动卡路里",
-            "value": "433",
+            "value": "0",
             "unit": "kcal",
             "delta": "较上周 181 (+139%)",
             "tone": "good",
             "sparkline": [
-              223,
               0,
               0,
               0,
-              210,
+              0,
+              0,
               0,
               0
             ],
@@ -358,16 +358,16 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "01-01 16:42 · Mac",
+        "updatedAt": "01-01 17:07 · 云端全量",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
-          "text": "力量轰出 12.0 吨（+189%）· 14 天 0 有氧负荷比 0.02 → 假期补爬坡",
-          "tone": "good"
+          "text": "近 7 天 2 练消耗 0 kcal + 负荷 0 TL → 稳住一周 3 练",
+          "tone": "warning"
         },
         "takeaways": [
-          "力量爆发：12/30 单次推起 7,794 kg（60kg 腰带深蹲），本周 2 练累计 12.0 吨（+189%）。",
-          "有氧断档：已连续 14 天未录爬坡有氧，高驰总负荷 0 TL、负荷比跌至 0.02 极低位。",
-          "新年称重：已 13 天无新称重记录（最新 12/19 的 68.6 kg），明早空腹称一次定基准。"
+          "训练进度：近 7 天共 2 练，累计消耗 0 kcal、力量 12.0 吨。",
+          "负荷体重：周负荷 0 TL（负荷比 0.02），当前体重 69.9 kg。",
+          "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
         ],
         "calendar": [
           {
@@ -375,8 +375,8 @@ window.COROS_DASHBOARD_DATA = {
             "weekday": "周六",
             "active": true,
             "label": "力量训练",
-            "calories": 223,
-            "note": "1h 03m · 胸背腿 20 组 · 4,178 kg"
+            "calories": 0,
+            "note": "力量 0 kcal · 4,178 kg"
           },
           {
             "date": "12/27",
@@ -384,7 +384,7 @@ window.COROS_DASHBOARD_DATA = {
             "active": false,
             "label": "休息",
             "calories": 0,
-            "note": "熬夜休整日"
+            "note": "无训练记录"
           },
           {
             "date": "12/28",
@@ -392,7 +392,7 @@ window.COROS_DASHBOARD_DATA = {
             "active": false,
             "label": "休息",
             "calories": 0,
-            "note": "休整恢复"
+            "note": "无训练记录"
           },
           {
             "date": "12/29",
@@ -407,8 +407,8 @@ window.COROS_DASHBOARD_DATA = {
             "weekday": "周三",
             "active": true,
             "label": "力量训练",
-            "calories": 210,
-            "note": "57m · 胸背深蹲 21 组 · 7,794 kg"
+            "calories": 0,
+            "note": "力量 0 kcal · 7,794 kg"
           },
           {
             "date": "12/31",
@@ -416,15 +416,15 @@ window.COROS_DASHBOARD_DATA = {
             "active": false,
             "label": "休息",
             "calories": 0,
-            "note": "跨年休息"
+            "note": "无训练记录"
           },
           {
             "date": "01/01",
             "weekday": "周五",
             "active": false,
-            "label": "待训练",
+            "label": "休息",
             "calories": 0,
-            "note": "元旦截至 16:42 暂未训练"
+            "note": "无训练记录"
           }
         ],
         "chart": {
@@ -464,36 +464,36 @@ window.COROS_DASHBOARD_DATA = {
             "baselineLabel": "正常上限 BMI 24.0 (63.0kg)"
           },
           "details": [
-            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
-            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
-            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
-            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
-            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
-            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）",
-            "当日无体重记录（最新为 12/19 的 68.6 kg · BMI 26.14）"
+            "当日无体重记录",
+            "当日无体重记录",
+            "当日无体重记录",
+            "当日无体重记录",
+            "当日无体重记录",
+            "当日无体重记录",
+            "当日无体重记录"
           ]
         },
         "metrics": [
           {
             "label": "当前体重",
-            "value": "68.6 kg",
+            "value": "69.9 kg",
             "delta": "13天未称重 (12/19)",
             "tone": "neutral",
-            "ref": "最新 12/19 68.6 kg · BMI 26.1"
+            "ref": "最新 12/19 68.6 kg · BMI 26.6"
           },
           {
             "label": "周总运动时长",
             "value": "2h 00m",
             "delta": "较上周 48m (+151%)",
             "tone": "good",
-            "ref": "纯力量 2h 00m · 有氧 0m"
+            "ref": "有氧 0h 00m + 力量 2h 00m（云端合并）"
           },
           {
             "label": "本周消耗卡路里",
-            "value": "433 kcal",
+            "value": "0 kcal",
             "delta": "较上周 181 (+139%)",
             "tone": "good",
-            "ref": "12/26 (223) + 12/30 (210 kcal)"
+            "ref": "有氧 0 + 力量 0 kcal"
           },
           {
             "label": "本周力量总负重",
@@ -514,7 +514,7 @@ window.COROS_DASHBOARD_DATA = {
             "value": "0.02",
             "delta": "较上周 0.07 (-0.05)",
             "tone": "danger",
-            "ref": "Decreasing 谷底 · CTL 38"
+            "ref": "长期体能 CTL 38"
           }
         ],
         "steps": {
@@ -526,7 +526,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "01-01 16:42 · Mac",
+        "updatedAt": "01-01 16:42 · Mac / 恢复度 17:07 云端",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "压力大降 10.7 + 心率回落 67.9 + 满血 100% → 开年好状态",
@@ -586,9 +586,9 @@ window.COROS_DASHBOARD_DATA = {
           {
             "label": "当前恢复度",
             "value": "100%",
-            "delta": "高驰 Fresh · ISHO 精力 58.9",
+            "delta": "Fresh · 完全恢复 0h",
             "tone": "good",
-            "ref": "长期负荷 CTL 维持 38"
+            "ref": "长期负荷 CTL 38"
           },
           {
             "label": "平均静息心率",
