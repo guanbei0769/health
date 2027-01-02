@@ -1,5 +1,5 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2027-01-02 12:23",
+  "updatedAt": "2027-01-02 19:53",
   "refreshLog": {
     "dataCutoff": "2027-01-02",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
@@ -9,14 +9,14 @@ window.COROS_DASHBOARD_DATA = {
       "text": "ISHO 10:47 已刷新"
     },
     "coros": {
-      "time": "12:23",
+      "time": "19:53",
       "status": "success",
-      "text": "高驰 12:23 云端已刷"
+      "text": "高驰 19:53 云端已刷"
     },
     "xunji": {
-      "time": "12:23",
+      "time": "19:53",
       "status": "success",
-      "text": "训记 12:23 云端已刷"
+      "text": "训记 19:53 云端已刷"
     }
   },
   "weeks": [
@@ -358,7 +358,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "01-02 12:23 · 云端全量",
+        "updatedAt": "01-02 19:53 · 云端全量",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
           "text": "近 7 天 1 练消耗 0 kcal + 负荷 0 TL → 稳住一周 3 练",
@@ -526,7 +526,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "01-02 10:47 · Mac / 恢复度 12:23 云端",
+        "updatedAt": "01-02 10:47 · Mac / 恢复度 19:53 云端",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "心率探底 66.5 + HRV 55.2 + 今早压力 14 → 满电好状态",
