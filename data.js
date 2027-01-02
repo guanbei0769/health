@@ -1,7 +1,7 @@
 window.COROS_DASHBOARD_DATA = {
-  "updatedAt": "2027-01-02 19:53",
+  "updatedAt": "2027-01-03 01:46",
   "refreshLog": {
-    "dataCutoff": "2027-01-02",
+    "dataCutoff": "2027-01-03",
     "scheduleLabel": "ISHO 戒指 + 高驰 + 训记",
     "isho": {
       "time": "10:47",
@@ -9,23 +9,23 @@ window.COROS_DASHBOARD_DATA = {
       "text": "ISHO 10:47 已刷新"
     },
     "coros": {
-      "time": "19:53",
+      "time": "01:46",
       "status": "success",
-      "text": "高驰 19:53 云端已刷"
+      "text": "高驰 01:46 云端已刷"
     },
     "xunji": {
-      "time": "19:53",
+      "time": "01:46",
       "status": "success",
-      "text": "训记 19:53 云端已刷"
+      "text": "训记 01:46 云端已刷"
     }
   },
   "weeks": [
     {
-      "id": "2026-12-27_2027-01-02",
-      "label": "2026.12.27 — 01.02（近 7 天）",
-      "prevLabel": "2026.12.20 — 12.26",
+      "id": "2026-12-28_2027-01-03",
+      "label": "2026.12.28 — 01.03（近 7 天）",
+      "prevLabel": "2026.12.21 — 12.27",
       "syncMeta": {
-        "latestDate": "2027-01-02",
+        "latestDate": "2027-01-03",
         "watchSyncedToday": true,
         "missingTodayFields": []
       },
@@ -113,8 +113,8 @@ window.COROS_DASHBOARD_DATA = {
             "sparkline": [
               0,
               0,
-              0,
               60,
+              0,
               0,
               0,
               0
@@ -141,13 +141,13 @@ window.COROS_DASHBOARD_DATA = {
         ]
       },
       "dates": [
-        "12/27",
         "12/28",
         "12/29",
         "12/30",
         "12/31",
         "01/01",
-        "01/02"
+        "01/02",
+        "01/03"
       ],
       "sleep": {
         "title": "睡眠评估",
@@ -168,13 +168,13 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "h",
             "color": "#6C7BFF",
             "values": [
-              2.96,
               5.7,
               8.09,
               7.12,
               6.28,
               7.8,
-              7.62
+              7.62,
+              null
             ],
             "minY": 0,
             "maxY": 9
@@ -184,13 +184,13 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "h",
             "color": "#2CC5C5",
             "values": [
-              0.77,
               1.18,
               1.49,
               1.52,
               1.18,
               1.7,
-              2.12
+              2.12,
+              null
             ],
             "minY": 0,
             "maxY": 2.4,
@@ -198,13 +198,13 @@ window.COROS_DASHBOARD_DATA = {
             "baselineLabel": "深睡参考 1.0h"
           },
           "details": [
-            "ISHO 27.5分 · 主睡 2h58m (06:03–09:06) · 深睡 25.9% (0.77h) / REM 19.2% · HRV 38.8ms · 血氧 97%",
             "ISHO 61.9分 · 主睡 5h42m (04:52–11:16) · 深睡 20.6% (1.18h) / REM 29.5% · HRV 36.7ms · 血氧 97%",
             "ISHO 90.4分（完美）· 主睡 8h06m (02:56–11:07) · 深睡 18.4% (1.49h) / REM 21.9% · HRV 48.3ms · 血氧 96%",
             "ISHO 76.0分 · 主睡 7h08m (03:24–10:54) · 深睡 21.3% (1.52h) / REM 32.4% · HRV 49.0ms · 血氧 96%",
             "ISHO 83.4分 · 主睡 6h17m (04:34–11:00) · 深睡 18.7% (1.18h) / REM 21.8% · HRV 40.0ms · 血氧 94%",
             "ISHO 87.0分 · 主睡 7h48m (02:45–11:02) · 深睡 21.8% (1.70h) / REM 25.0% · HRV 44.9ms · 血氧 93%",
-            "ISHO 63.2分 · 精力 55.5 · 主睡 7h38m (00:19–09:49) · 深睡 27.9% (2.12h新高) / REM 24.5% · HRV 55.2ms · 血氧 94% · 呼吸率 18.6"
+            "ISHO 63.2分 · 精力 55.5 · 主睡 7h38m (00:19–09:49) · 深睡 27.9% (2.12h新高) / REM 24.5% · HRV 55.2ms · 血氧 94% · 呼吸率 18.6",
+            "等待 Mac 同步最新数据"
           ]
         },
         "metrics": [],
@@ -358,7 +358,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "sport": {
         "title": "运动表现",
-        "updatedAt": "01-02 19:53 · 云端全量",
+        "updatedAt": "01-03 01:46 · 云端全量",
         "subtitle": "7 天训练日历 · 体重 BMI · 力量与负荷",
         "wowBadge": {
           "text": "近 7 天 1 练消耗 0 kcal + 负荷 0 TL → 稳住一周 3 练",
@@ -370,14 +370,6 @@ window.COROS_DASHBOARD_DATA = {
           "下步节奏：稳住每周 3 练节奏，推动负荷比站稳 0.80 黄金区。"
         ],
         "calendar": [
-          {
-            "date": "12/27",
-            "weekday": "周日",
-            "active": false,
-            "label": "休息",
-            "calories": 0,
-            "note": "无训练记录"
-          },
           {
             "date": "12/28",
             "weekday": "周一",
@@ -421,6 +413,14 @@ window.COROS_DASHBOARD_DATA = {
           {
             "date": "01/02",
             "weekday": "周六",
+            "active": false,
+            "label": "休息",
+            "calories": 0,
+            "note": "无训练记录"
+          },
+          {
+            "date": "01/03",
+            "weekday": "周日",
             "active": false,
             "label": "休息",
             "calories": 0,
@@ -526,7 +526,7 @@ window.COROS_DASHBOARD_DATA = {
       },
       "status": {
         "title": "综合状态",
-        "updatedAt": "01-02 10:47 · Mac / 恢复度 19:53 云端",
+        "updatedAt": "01-02 10:47 · Mac / 恢复度 01:46 云端",
         "subtitle": "日间压力与静息心率走势 · 体能基线",
         "wowBadge": {
           "text": "心率探底 66.5 + HRV 55.2 + 今早压力 14 → 满电好状态",
@@ -543,13 +543,13 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "",
             "color": "#F5C438",
             "values": [
-              43,
               27,
               51,
               37,
               35,
               37,
-              14
+              14,
+              null
             ],
             "minY": 0,
             "maxY": 90,
@@ -561,25 +561,25 @@ window.COROS_DASHBOARD_DATA = {
             "unit": "bpm",
             "color": "#E62334",
             "values": [
-              69,
               72,
               67,
               67,
               70,
               68,
-              67
+              67,
+              null
             ],
             "minY": 58,
             "maxY": 76
           },
           "details": [
-            "ISHO 压力 43 · ISHO 夜间静息心率 68.6 bpm",
             "ISHO 压力 27 · ISHO 夜间静息心率 72.1 bpm（熬夜高点）",
             "高驰压力 51 · ISHO 夜间静息心率 66.8 bpm",
             "高驰压力 37 · ISHO 夜间静息心率 67.2 bpm · 完成 7.8 吨力量",
             "ISHO 压力 35 · ISHO 夜间静息心率 70.4 bpm",
             "ISHO 全天均压 37（下午至晚间有 3.5h 偏高压）· 夜间静息心率 67.9 bpm",
-            "ISHO 今早均压 14（0 分钟高压）· 夜间静息心率 66.5 bpm（7晚最低）· HRV 55.2ms"
+            "ISHO 今早均压 14（0 分钟高压）· 夜间静息心率 66.5 bpm（7晚最低）· HRV 55.2ms",
+            "等待 Mac 同步最新数据"
           ]
         },
         "metrics": [
